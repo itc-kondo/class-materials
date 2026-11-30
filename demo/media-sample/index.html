@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしのおすすめスポット：首里城公園</title>
+  <meta name="description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。">
+
+  <!-- ★⑤ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く -->
+  <meta property="og:title" content="わたしのおすすめスポット：首里城公園">
+  <meta property="og:description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itc-kondo.github.io/class-materials/demo/media-sample/">
+  <meta property="og:image" content="https://itc-kondo.github.io/class-materials/demo/media-sample/images/ogp.jpg">
+  <meta property="og:site_name" content="わたしのおすすめスポット">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ★① スポットの名前と紹介文を、自分のおすすめの場所に変える -->
+  <header class="site-header">
+    <h1>わたしのおすすめスポット</h1>
+    <p>首里城公園（那覇市）</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>どんな場所？</h2>
+      <p>首里城は、450年ほど続いた琉球王国のお城です。赤い瓦と石垣がきれいで、高台から那覇の街も見わたせます。正殿は復元工事が進んでいて、今しか見られない姿を見に行くのもおすすめです。</p>
+    </section>
+
+    <section>
+      <h2>地図</h2>
+      <!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る -->
+      <div class="map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"></iframe>
+      </div>
+    </section>
+
+    <section>
+      <h2>動画で見る</h2>
+      <!-- ★③ YouTube →「共有」→「埋め込む」→「コピー」して、ここに貼る -->
+      <div class="video">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/fMQFsWXdyEw" title="首里城公園PV（60s）" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="note">動画：首里城公園 公式チャンネル「首里城公園PV（60s）」</p>
+    </section>
+
+    <section>
+      <h2>お問い合わせ</h2>
+      <!-- ★④ 03-form で作ったフォームを持ってきてOK -->
+      <form class="contact" action="thanks.html" method="get">
+        <label for="name">お名前</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">メールアドレス</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">メッセージ</label>
+        <textarea id="message" name="message" rows="5"></textarea>
+
+        <button type="submit">送信する</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <small>&copy; 2026 わたしのおすすめスポット ／ 画像：ChatGPT で生成</small>
+  </footer>
+</body>
+</html>

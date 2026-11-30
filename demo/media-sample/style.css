@@ -1,0 +1,87 @@
+:root {
+  --main-color: #b91c1c;   /* 首里城の赤 */
+  --bg-color: #fff8f0;
+  --text-color: #222222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.8;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+.site-header,
+.site-footer {
+  background: var(--main-color);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+.site-header h1 {
+  margin: 0;
+}
+.site-header p {
+  margin: 4px 0 0;
+}
+
+.container {
+  max-width: 800px;
+  margin: 32px auto;
+  padding: 0 16px;
+}
+
+h2 {
+  border-left: 6px solid var(--main-color);
+  padding-left: 10px;
+}
+
+/* ===== 埋め込み（iframe）をレスポンシブにする ===== */
+/* ★⑥ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
+.map iframe,
+.video iframe {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map iframe {
+  aspect-ratio: 4 / 3;
+}
+.video iframe {
+  aspect-ratio: 16 / 9;
+}
+
+.note {
+  font-size: 0.85em;
+  color: #666666;
+}
+
+/* ===== お問い合わせフォーム ===== */
+.contact label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 8px;
+  font-size: 1em;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+.contact button {
+  margin-top: 16px;
+  padding: 10px 32px;
+  font-size: 1em;
+  color: #ffffff;
+  background: var(--main-color);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
