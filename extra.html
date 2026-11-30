@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>できた人用 追加課題 ― 競プロと Git の追加提出</title>
+  <title>できた人用 追加課題 ― 計算の速さを比べる ＆ Git で追加提出</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
 </head>
@@ -22,7 +22,7 @@
 </header>
 <div class="article-layout">
 <aside class="rail" aria-label="共有">
-  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fextra.html&amp;text=%E3%81%A7%E3%81%8D%E3%81%9F%E4%BA%BA%E7%94%A8%20%E8%BF%BD%E5%8A%A0%E8%AA%B2%E9%A1%8C%20%E2%80%95%20%E7%AB%B6%E3%83%97%E3%83%AD%E3%81%A8%20Git%20%E3%81%AE%E8%BF%BD%E5%8A%A0%E6%8F%90%E5%87%BA" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fextra.html&amp;text=%E3%81%A7%E3%81%8D%E3%81%9F%E4%BA%BA%E7%94%A8%20%E8%BF%BD%E5%8A%A0%E8%AA%B2%E9%A1%8C%20%E2%80%95%20%E8%A8%88%E7%AE%97%E3%81%AE%E9%80%9F%E3%81%95%E3%82%92%E6%AF%94%E3%81%B9%E3%82%8B%20%EF%BC%86%20Git%20%E3%81%A7%E8%BF%BD%E5%8A%A0%E6%8F%90%E5%87%BA" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
   <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fextra.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
   <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/extra.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
   <button type="button" data-copy title="URL をコピー">🔗</button>
@@ -30,12 +30,12 @@
 </aside>
 <main>
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
-  <div class="article-title"><h1>できた人用 追加課題 ― 競プロでアルゴリズムを変えてみる ＆ Git で追加提出</h1></div>
+  <div class="article-title"><h1>できた人用 追加課題 ― 言語とアルゴリズムで計算の速さを比べてみる ＆ Git で追加提出</h1></div>
   <ul class="tags"><li>競プロ</li><li>AtCoder</li><li>Python</li><li>C++</li><li>アルゴリズム</li><li>Git</li><li>課題</li></ul>
   <p class="article-dates"><span>投稿日 2026年11月30日</span></p>
 
   <p class="note"><strong>tile-site（こんなゲームあったらいいなサイト）が終わった人向けの追加課題です。</strong>2つあります。どちらからやってもOK。<br>
-  <strong>追加課題①</strong> 競プロ（AtCoder）の問題を <strong>Python と C++</strong> で解き、<strong>アルゴリズムを変えると速さがどう変わるか</strong>を確かめる → 新しいリポジトリ <code>atcoder</code><br>
+  <strong>追加課題①</strong> 競プロ（AtCoder）の問題を使って、<strong>言語のちがい（Python と C++）</strong>と<strong>アルゴリズムのちがい</strong>で、計算の速さがどう変わるかを<strong>自分の PC で体験</strong>する → 新しいリポジトリ <code>atcoder</code>（AtCoder のアカウントは作っても作らなくてもOK）<br>
   <strong>追加課題②</strong> tile-site を少しずつ改良して、<strong>Git で追加のコミットを3回以上</strong>する → コミットの履歴を提出</p>
 
   <!-- ===================================================== -->
@@ -45,7 +45,7 @@
     <figcaption>同じ問題でも、「全部ためす」か「かしこく絞る」かで、かかる時間がまったくちがう</figcaption>
   </figure>
   <p><strong>競技プログラミング（競プロ）</strong>は、出された問題を解くプログラムを書いて、<strong>正しさと速さ</strong>を競うものです。日本で一番有名なのが <a href="https://atcoder.jp/">AtCoder（アットコーダー）</a>。毎週のようにコンテストがあり、IT 企業の採用で実力の目安に使われることもあります。</p>
-  <p>プログラムを提出すると、AtCoder がたくさんのテスト入力で動かして、結果を返してくれます。</p>
+  <p>アカウントを作ってプログラムを提出すると、AtCoder がたくさんのテスト入力で動かして、結果を返してくれます。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>結果</th><th>意味</th></tr></thead>
     <tbody>
@@ -55,7 +55,8 @@
       <tr><td><strong style="color:#d97706">CE</strong>（Compilation Error）</td><td>コードに書きまちがいがあって動かない</td></tr>
     </tbody>
   </table></div>
-  <p>今回は同じ問題を2つの言語で解きます。</p>
+  <p class="note">今回のメインは<strong>提出することではなく、自分の PC で時間を計って比べること</strong>です。AtCoder の問題文と入力例を借りて、<strong>まずはアルゴリズムごとの計算の速さや、言語のちがいを体験してみよう！</strong> アカウントを作って提出してみるのは自由です。</p>
+  <p>同じ問題を2つの言語で解きます。</p>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>Python</th><th>C++</th></tr></thead>
     <tbody>
@@ -67,8 +68,8 @@
 
   <!-- ===================================================== -->
   <h2 id="setup">2. 準備</h2>
-  <h3 id="account">AtCoder のアカウントを作る</h3>
-  <p><a href="https://atcoder.jp/">atcoder.jp</a> 右上の「新規登録」から作ります（無料）。ユーザー名は<strong>あとから変えられない</strong>ので、GitHub と同じにしておくと分かりやすいです。</p>
+  <h3 id="account">AtCoder のアカウント（作っても作らなくてもOK）</h3>
+  <p>問題を読むだけなら<strong>アカウントは要りません</strong>。作ると、自分のコードを提出して AC や TLE の判定をもらえます。作る人は <a href="https://atcoder.jp/">atcoder.jp</a> 右上の「新規登録」から（無料）。ユーザー名は<strong>あとから変えられない</strong>ので、GitHub と同じにしておくと分かりやすいです。</p>
 
   <h3 id="tools">Python と C++ が動くか確かめる</h3>
   <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>python3 --version     # Python 3.x.x と出ればOK（Ubuntu には最初から入っている）
@@ -134,7 +135,7 @@ int main() {
   </table></div>
   <ol>
     <li>手元で2つとも動かし、入力例 <code>3 4</code> → <code>Even</code>、<code>1 21</code> → <code>Odd</code> になるのを確かめる</li>
-    <li>AtCoder の問題ページの下の「提出」で、言語に <strong>Python（CPython）</strong>を選んで提出 → <strong>AC</strong> を確認。C++（GCC）でも同じように提出</li>
+    <li>（アカウントを作った人は）問題ページの下の「提出」で、言語に <strong>Python（CPython）</strong>を選んで提出 → <strong>AC</strong> を確認。C++（GCC）でも同じように</li>
     <li>コミットして push
 <pre><code>git add .
 git commit -m "ABC086A を Python と C++ で解いた"
@@ -143,7 +144,7 @@ git push</code></pre></li>
 
   <!-- ===================================================== -->
   <h2 id="self">4. 自分で解く2問</h2>
-  <p>ここからは答えのコードはありません。<strong>Python と C++ の両方</strong>で解いて、どちらも AC にしましょう。<strong>1問解くごとに commit &amp; push</strong>。</p>
+  <p>ここからは答えのコードはありません。<strong>Python と C++ の両方</strong>で解いて、問題ページの<strong>入力例どおりに出れば OK</strong>（アカウントがある人は提出して AC を目指そう）。<strong>1問解くごとに commit &amp; push</strong>。</p>
   <h3 id="shift">ABC081 B - Shift only</h3>
   <p><a href="https://atcoder.jp/contests/abs/tasks/abc081_b">問題ページ</a>：黒板の数が全部偶数のあいだ、全部を2で割る。最大で何回できる？</p>
   <details class="quiz"><summary>ヒント1</summary><p>「全部偶数のあいだ、くり返す」は <code>while</code>。くり返すたびに回数を1増やす。</p></details>
@@ -195,7 +196,8 @@ int main() {
     <li><strong>一番重い入力</strong>で時間を計る。<code>2000 1000</code> は「ありえない」答えなので、最後まで全部ためすことになります
 <pre><code>time (echo "2000 1000" | python3 v1.py)
 time (echo "2000 1000" | ./v1)</code></pre></li>
-    <li>Python 版を AtCoder に出してみる → どうなる？ C++ 版は？</li>
+    <li><strong>N を 200 → 400 → 800 → 2000 と変えて</strong>、時間がどう増えるか測る（<code>echo "200 1000"</code> のように最初の数を変える）</li>
+    <li>（アカウントがある人は）Python 版を AtCoder に出してみる → どうなる？ C++ 版は？</li>
   </ol>
   <details class="quiz"><summary>考えよう：くり返しは何回？</summary><p>N = 2000 だと、3重ループの中身は<strong>約13億回</strong>（2000 × 2000 × 2000 ÷ 6）動きます。Coins の約13万回の <strong>1万倍</strong>です。</p></details>
 
@@ -215,9 +217,22 @@ time (echo "2000 1000" | ./v1)</code></pre></li>
     </tbody>
   </table></div>
   <ul>
-    <li>Python の v1 は<strong>制限時間2秒の約40倍</strong>。AtCoder では <strong>TLE（時間切れ）</strong>になります</li>
+    <li>Python の v1 は<strong>制限時間2秒の約40倍</strong>。AtCoder に出したら <strong>TLE（時間切れ）</strong>になる遅さです</li>
     <li>直し方は2つある：<strong>①速い言語（C++）に変える</strong> → 0.36秒。<strong>②アルゴリズムを変える</strong> → Python のままでも 0.27秒</li>
     <li>アルゴリズムを変えると<strong>約290倍</strong>速くなった。言語を変えるより効くこともある。<strong>両方やれば最強</strong></li>
+  </ul>
+  <h3 id="growth">N を2倍にすると、時間は何倍？</h3>
+  <p>Python の v1（3重ループ）で、N だけ変えて測った時間です（先生の Mac）。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>N</th><th>200</th><th>400</th><th>800</th><th>2000</th></tr></thead>
+    <tbody>
+      <tr><td>Python v1（3重ループ）</td><td>0.07 秒</td><td>0.52 秒</td><td>4.37 秒</td><td>77.65 秒</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>N が2倍になるたびに、時間は<strong>約8倍</strong>（2 × 2 × 2）。ループが3重だから、3回かけ算で効いてくる</li>
+    <li>では、2重ループの v2 なら N が2倍で何倍になるはず？ 自分の PC で確かめてみよう</li>
+    <li>⚠ 0.1秒より短い時間は、Python が起動するだけの時間（約0.03秒）がまざるので、差が見えにくい。<strong>大きい N で比べる</strong>のがコツ</li>
   </ul>
   <p class="note">「どの言語で書くか」より、<strong>「何回くり返すかを減らせないか」を先に考える</strong>のが、プログラマーの大事な考え方です。ゲームが重い時に、パソコンを買い替える前に処理の書き方を見直すのと同じです。</p>
 
@@ -227,11 +242,13 @@ time (echo "2000 1000" | ./v1)</code></pre></li>
 
 | 問題 | Python | C++ |
 |---|---|---|
-| ABC086A Product | AC | AC |
-| ABC081B Shift only | AC | AC |
-| ABC087B Coins | AC | AC |
-| ABC085C Otoshidama v1 | TLE（〇〇秒） | 〇〇（〇〇秒） |
-| ABC085C Otoshidama v2 | 〇〇（〇〇秒） | 〇〇（〇〇秒） |
+| ABC086A Product | 入力例OK | 入力例OK |
+| ABC081B Shift only | 入力例OK | 入力例OK |
+| ABC087B Coins | 入力例OK | 入力例OK |
+| ABC085C Otoshidama v1（N=2000） | 〇〇秒 | 〇〇秒 |
+| ABC085C Otoshidama v2（N=2000） | 〇〇秒 | 〇〇秒 |
+
+（AtCoder に提出した人は、AC や TLE も書こう）
 
 ## 分かったこと
 （自分の言葉で書く）</code></pre></div>
