@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>できた人用 追加課題 ― 競プロと Git の追加提出</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class" class="active">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fextra.html&amp;text=%E3%81%A7%E3%81%8D%E3%81%9F%E4%BA%BA%E7%94%A8%20%E8%BF%BD%E5%8A%A0%E8%AA%B2%E9%A1%8C%20%E2%80%95%20%E7%AB%B6%E3%83%97%E3%83%AD%E3%81%A8%20Git%20%E3%81%AE%E8%BF%BD%E5%8A%A0%E6%8F%90%E5%87%BA" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fextra.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/extra.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>できた人用 追加課題 ― 競プロでアルゴリズムを変えてみる ＆ Git で追加提出</h1></div>
+  <ul class="tags"><li>競プロ</li><li>AtCoder</li><li>Python</li><li>C++</li><li>アルゴリズム</li><li>Git</li><li>課題</li></ul>
+  <p class="article-dates"><span>投稿日 2026年11月30日</span></p>
+
+  <p class="note"><strong>tile-site（こんなゲームあったらいいなサイト）が終わった人向けの追加課題です。</strong>2つあります。どちらからやってもOK。<br>
+  <strong>追加課題①</strong> 競プロ（AtCoder）の問題を <strong>Python と C++</strong> で解き、<strong>アルゴリズムを変えると速さがどう変わるか</strong>を確かめる → 新しいリポジトリ <code>atcoder</code><br>
+  <strong>追加課題②</strong> tile-site を少しずつ改良して、<strong>Git で追加のコミットを3回以上</strong>する → コミットの履歴を提出</p>
+
+  <!-- ===================================================== -->
+  <h2 id="kyopro">1. 競プロってなに？</h2>
+  <figure>
+    <img src="img/extra/k1-algo.webp" alt="左では男の子が山のような箱を1つずつ開けて疲れていて、右では女の子がひらめいて少しの箱だけでゴールしているイラスト" width="1280" height="721" loading="lazy">
+    <figcaption>同じ問題でも、「全部ためす」か「かしこく絞る」かで、かかる時間がまったくちがう</figcaption>
+  </figure>
+  <p><strong>競技プログラミング（競プロ）</strong>は、出された問題を解くプログラムを書いて、<strong>正しさと速さ</strong>を競うものです。日本で一番有名なのが <a href="https://atcoder.jp/">AtCoder（アットコーダー）</a>。毎週のようにコンテストがあり、IT 企業の採用で実力の目安に使われることもあります。</p>
+  <p>プログラムを提出すると、AtCoder がたくさんのテスト入力で動かして、結果を返してくれます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>結果</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><strong style="color:#16a34a">AC</strong>（Accepted）</td><td>正解！</td></tr>
+      <tr><td><strong style="color:#d97706">WA</strong>（Wrong Answer）</td><td>答えがちがう</td></tr>
+      <tr><td><strong style="color:#d97706">TLE</strong>（Time Limit Exceeded）</td><td><strong>時間切れ</strong>。答えが正しくても、制限時間（多くは2秒）を過ぎるとダメ</td></tr>
+      <tr><td><strong style="color:#d97706">CE</strong>（Compilation Error）</td><td>コードに書きまちがいがあって動かない</td></tr>
+    </tbody>
+  </table></div>
+  <p>今回は同じ問題を2つの言語で解きます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Python</th><th>C++</th></tr></thead>
+    <tbody>
+      <tr><td>書きやすさ</td><td>◎ 短く書ける</td><td>△ 型やおまじないが多い</td></tr>
+      <tr><td>速さ</td><td>△ ゆっくり</td><td>◎ <strong>とても速い</strong>（競プロの上位の人の多くが使う）</td></tr>
+      <tr><td>動かし方</td><td>そのまま実行（インタプリタ）</td><td>先に<strong>コンパイル</strong>（機械語に翻訳）してから実行</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="setup">2. 準備</h2>
+  <h3 id="account">AtCoder のアカウントを作る</h3>
+  <p><a href="https://atcoder.jp/">atcoder.jp</a> 右上の「新規登録」から作ります（無料）。ユーザー名は<strong>あとから変えられない</strong>ので、GitHub と同じにしておくと分かりやすいです。</p>
+
+  <h3 id="tools">Python と C++ が動くか確かめる</h3>
+  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>python3 --version     # Python 3.x.x と出ればOK（Ubuntu には最初から入っている）
+g++ --version         # 出なければ、次の行で入れる
+sudo apt install g++</code></pre></div>
+
+  <h3 id="repo">リポジトリ「atcoder」を作る</h3>
+  <p>tile-site の時と同じです。フォルダは<strong>好きな場所でOK</strong>、ただし <strong>Git につながっているフォルダの中はダメ</strong>（<code>git status</code> で確かめる）。GitHub に <code>atcoder</code>（Public）を作って、最初の push までやっておきます（手順は <a href="tile-site.html#step1">tile-site の STEP 1</a> と同じ）。</p>
+  <p>中は<strong>問題ごとにフォルダ</strong>を分けます。</p>
+  <div class="code-frame"><span class="code-name">フォルダの形</span><pre><code>atcoder/
+├── README.md          ← 解いた問題と結果の表（後で書く）
+├── abc086_a/
+│   ├── a.py
+│   └── a.cpp
+├── abc081_b/
+│   ├── a.py
+│   └── a.cpp
+└── abc085_c/
+    ├── v1.py   v1.cpp ← 3重ループ
+    └── v2.py   v2.cpp ← 2重ループ（自分で作る）</code></pre></div>
+
+  <h3 id="run">手元で動かす</h3>
+  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code># Python
+python3 a.py                  # 実行して、入力を手で打って Enter
+echo "3 4" | python3 a.py     # 入力を流しこむ（毎回打たなくていい）
+
+# C++（コンパイルしてから実行）
+g++ -O2 -o a a.cpp            # a.cpp を翻訳して、実行ファイル a を作る
+echo "3 4" | ./a</code></pre></div>
+  <p class="note">C++ は<strong>コードを直したら、毎回 <code>g++</code> でコンパイルし直す</strong>のを忘れずに（忘れると、前のプログラムが動く）。実行ファイル <code>a</code> は GitHub に上げなくていいので、<code>.gitignore</code> というファイルに <code>a</code> と <code>v1</code> <code>v2</code> を1行ずつ書いておくと、<code>git add .</code> しても無視されます。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="warmup">3. ウォームアップ：2つの言語を見比べる</h2>
+  <p>問題：<a href="https://atcoder.jp/contests/abs/tasks/abc086_a">ABC086 A - Product</a>（2つの整数 a, b の積が偶数なら <code>Even</code>、奇数なら <code>Odd</code>）。答えのコードを両方載せます。</p>
+  <div class="code-frame"><span class="code-name">abc086_a/a.py</span><pre><code>a, b = map(int, input().split())
+
+if a * b % 2 == 0:
+    print("Even")
+else:
+    print("Odd")</code></pre></div>
+  <div class="code-frame"><span class="code-name">abc086_a/a.cpp</span><pre><code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a, b;
+    cin &gt;&gt; a &gt;&gt; b;
+    if (a * b % 2 == 0) {
+        cout &lt;&lt; "Even" &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Odd" &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>見比べるところ</th><th>Python</th><th>C++</th></tr></thead>
+    <tbody>
+      <tr><td>入力</td><td><code>input().split()</code></td><td><code>cin &gt;&gt; a &gt;&gt; b;</code></td></tr>
+      <tr><td>出力</td><td><code>print()</code></td><td><code>cout &lt;&lt; … &lt;&lt; endl;</code></td></tr>
+      <tr><td>変数</td><td>型を書かない</td><td><code>int</code>（整数）と<strong>型を書く</strong></td></tr>
+      <tr><td>まとまり</td><td><strong>字下げ</strong>で表す</td><td><code>{ }</code> で表す。文の最後に <code>;</code></td></tr>
+      <tr><td>はじまり</td><td>上から順に実行</td><td><code>main()</code> から実行</td></tr>
+    </tbody>
+  </table></div>
+  <ol>
+    <li>手元で2つとも動かし、入力例 <code>3 4</code> → <code>Even</code>、<code>1 21</code> → <code>Odd</code> になるのを確かめる</li>
+    <li>AtCoder の問題ページの下の「提出」で、言語に <strong>Python（CPython）</strong>を選んで提出 → <strong>AC</strong> を確認。C++（GCC）でも同じように提出</li>
+    <li>コミットして push
+<pre><code>git add .
+git commit -m "ABC086A を Python と C++ で解いた"
+git push</code></pre></li>
+  </ol>
+
+  <!-- ===================================================== -->
+  <h2 id="self">4. 自分で解く2問</h2>
+  <p>ここからは答えのコードはありません。<strong>Python と C++ の両方</strong>で解いて、どちらも AC にしましょう。<strong>1問解くごとに commit &amp; push</strong>。</p>
+  <h3 id="shift">ABC081 B - Shift only</h3>
+  <p><a href="https://atcoder.jp/contests/abs/tasks/abc081_b">問題ページ</a>：黒板の数が全部偶数のあいだ、全部を2で割る。最大で何回できる？</p>
+  <details class="quiz"><summary>ヒント1</summary><p>「全部偶数のあいだ、くり返す」は <code>while</code>。くり返すたびに回数を1増やす。</p></details>
+  <details class="quiz"><summary>ヒント2</summary><p>「全部偶数か？」を調べるには、1つずつ見て、<strong>1つでも奇数があったらやめる</strong>。Python なら <code>all()</code>、C++ なら <code>for</code> の中で <code>if (A[i] % 2 != 0)</code>。</p></details>
+  <h3 id="coins">ABC087 B - Coins</h3>
+  <p><a href="https://atcoder.jp/contests/abs/tasks/abc087_b">問題ページ</a>：500円玉 A 枚・100円玉 B 枚・50円玉 C 枚から、ちょうど X 円にする選び方は何通り？</p>
+  <details class="quiz"><summary>ヒント1</summary><p>500円玉を何枚使うか（0〜A）、100円玉を何枚（0〜B）、50円玉を何枚（0〜C）…を<strong>全部ためす</strong>＝3重ループ。合計が X なら数える。</p></details>
+  <details class="quiz"><summary>ヒント2（これで間に合う？）</summary><p>A, B, C は最大 50。全部ためしても 51 × 51 × 51 ＝ 約13万回。コンピュータなら一瞬なので、3重ループで大丈夫です。<strong>「何回くり返すか」を先に計算する</strong>クセをつけよう。次の章で、これが大事になります。</p></details>
+
+  <!-- ===================================================== -->
+  <h2 id="algo">5. メイン：アルゴリズムを変えてみる（お年玉）</h2>
+  <p>問題：<a href="https://atcoder.jp/contests/abs/tasks/abc085_c">ABC085 C - Otoshidama</a>。1万円札・5千円札・千円札が合わせて <strong>N 枚</strong>で、合計 <strong>Y 円</strong>。ありうる組み合わせを1つ答える（無理なら <code>-1 -1 -1</code>）。N は最大 2000、制限時間は <strong>2秒</strong>です。</p>
+
+  <h3 id="v1">v1：全部ためす（3重ループ）</h3>
+  <p>Coins と同じ考え方で、1万円札・5千円札・千円札の枚数を全部ためすコードです。これは載せます。</p>
+  <div class="code-frame"><span class="code-name">abc085_c/v1.py</span><pre><code># お年玉（ABC085C）v1：3重ループ ＝ 全部の組み合わせを試す
+N, Y = map(int, input().split())
+
+for x in range(N + 1):              # 10000円札の枚数
+    for y in range(N + 1 - x):      # 5000円札の枚数
+        for z in range(N + 1 - x - y):  # 1000円札の枚数
+            if x + y + z == N and 10000 * x + 5000 * y + 1000 * z == Y:
+                print(x, y, z)
+                exit()
+
+print(-1, -1, -1)</code></pre></div>
+  <div class="code-frame"><span class="code-name">abc085_c/v1.cpp</span><pre><code>// お年玉（ABC085C）v1：3重ループ
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int N, Y;
+    cin &gt;&gt; N &gt;&gt; Y;
+    for (int x = 0; x &lt;= N; x++) {
+        for (int y = 0; x + y &lt;= N; y++) {
+            for (int z = 0; x + y + z &lt;= N; z++) {
+                if (x + y + z == N &amp;&amp; 10000 * x + 5000 * y + 1000 * z == Y) {
+                    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y &lt;&lt; " " &lt;&lt; z &lt;&lt; endl;
+                    return 0;
+                }
+            }
+        }
+    }
+    cout &lt;&lt; "-1 -1 -1" &lt;&lt; endl;
+    return 0;
+}</code></pre></div>
+  <ol>
+    <li>入力例 <code>9 45000</code> で動くことを確かめる（答えは何通りもあるので、合計が合っていればOK）</li>
+    <li><strong>一番重い入力</strong>で時間を計る。<code>2000 1000</code> は「ありえない」答えなので、最後まで全部ためすことになります
+<pre><code>time (echo "2000 1000" | python3 v1.py)
+time (echo "2000 1000" | ./v1)</code></pre></li>
+    <li>Python 版を AtCoder に出してみる → どうなる？ C++ 版は？</li>
+  </ol>
+  <details class="quiz"><summary>考えよう：くり返しは何回？</summary><p>N = 2000 だと、3重ループの中身は<strong>約13億回</strong>（2000 × 2000 × 2000 ÷ 6）動きます。Coins の約13万回の <strong>1万倍</strong>です。</p></details>
+
+  <h3 id="v2">v2：自分でアルゴリズムを変える（2重ループ）</h3>
+  <p><strong>v1 を改造して、2重ループの v2 を自分で作りましょう。</strong>Python 版・C++ 版の両方。</p>
+  <details class="quiz"><summary>ヒント1</summary><p>1万円札が x 枚、5千円札が y 枚と決まったら、千円札の枚数 z は<strong>ためさなくても決まる</strong>のでは？ 合計で N 枚だから…</p></details>
+  <details class="quiz"><summary>ヒント2</summary><p><code>z = N - x - y</code>。だから一番内側の <code>for z</code> のループはいらない。条件の <code>x + y + z == N</code> も、いつも成り立つので要らなくなる。</p></details>
+  <details class="quiz"><summary>さらに挑戦：v3（1重ループ）</summary><p>x が決まったら、y も計算で決まります。「枚数の式」と「金額の式」の2つから y を求めてみよう（中学の連立方程式）。y が整数で 0 以上になる時だけが答え。</p></details>
+
+  <h3 id="result">結果を比べる（先生の PC で測った例）</h3>
+  <p>一番重い入力 <code>2000 1000</code> で、先生の Mac（Apple M3 Pro）で <code>time</code> を使って実際に測った時間です。自分の PC でも測って、README に表で書きましょう。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Python</th><th>C++</th></tr></thead>
+    <tbody>
+      <tr><td>v1：3重ループ（約13億回）</td><td><strong style="color:#dc2626">77.65 秒</strong></td><td>0.36 秒</td></tr>
+      <tr><td>v2：2重ループ（約200万回）</td><td>0.27 秒</td><td><strong style="color:#16a34a">0.01 秒未満</strong></td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>Python の v1 は<strong>制限時間2秒の約40倍</strong>。AtCoder では <strong>TLE（時間切れ）</strong>になります</li>
+    <li>直し方は2つある：<strong>①速い言語（C++）に変える</strong> → 0.36秒。<strong>②アルゴリズムを変える</strong> → Python のままでも 0.27秒</li>
+    <li>アルゴリズムを変えると<strong>約290倍</strong>速くなった。言語を変えるより効くこともある。<strong>両方やれば最強</strong></li>
+  </ul>
+  <p class="note">「どの言語で書くか」より、<strong>「何回くり返すかを減らせないか」を先に考える</strong>のが、プログラマーの大事な考え方です。ゲームが重い時に、パソコンを買い替える前に処理の書き方を見直すのと同じです。</p>
+
+  <h3 id="readme">README.md に結果をまとめる</h3>
+  <p><code>atcoder</code> フォルダに <code>README.md</code> を作って、こんな表を書きます（GitHub のリポジトリのトップに表示されます）。</p>
+  <div class="code-frame"><span class="code-name">README.md（例）</span><pre><code># AtCoder の練習
+
+| 問題 | Python | C++ |
+|---|---|---|
+| ABC086A Product | AC | AC |
+| ABC081B Shift only | AC | AC |
+| ABC087B Coins | AC | AC |
+| ABC085C Otoshidama v1 | TLE（〇〇秒） | 〇〇（〇〇秒） |
+| ABC085C Otoshidama v2 | 〇〇（〇〇秒） | 〇〇（〇〇秒） |
+
+## 分かったこと
+（自分の言葉で書く）</code></pre></div>
+  <p><strong>提出③</strong>：<code>https://github.com/自分のユーザー名/atcoder</code></p>
+  <p class="note">もっとやりたい人は、<a href="https://atcoder.jp/contests/abs">AtCoder Beginners Selection</a> の残りの問題（全部で11問）もどうぞ。解くたびにフォルダを足して commit。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="git">6. 追加課題②：Git で追加提出（tile-site を改良する）</h2>
+  <p>本物の開発は、1回で完成させて終わりではありません。<strong>少しずつ直して、そのたびにコミット</strong>します。GitHub には「いつ・だれが・何を変えたか」が全部残るので、チームで作る時も、失敗した時に戻る時も、この履歴が頼りになります。</p>
+  <p>tile-site（こんなゲームあったらいいなサイト）を<strong>3回以上</strong>改良して、<strong>1つ直すたびに1回コミット</strong>しましょう。</p>
+
+  <h3 id="ideas">改良のアイデア（1つ＝1コミット）</h3>
+  <ul>
+    <li>タイルを1枚足す（ゲームの新しい見どころ）</li>
+    <li>タイルにマウスを乗せると少し浮く（<code>:hover</code>・<code>transform</code>・<code>transition</code>）</li>
+    <li>スクロールしてもヘッダーが上に残る（<code>position: sticky</code>）</li>
+    <li>「遊んでみたい人の声」「よくある質問」などのセクションを足す</li>
+    <li>スマホで見た時の文字の大きさや余白を調整する</li>
+    <li>ブラウザのタブに出る小さいアイコン（favicon）を付ける</li>
+  </ul>
+
+  <h3 id="cycle">1回の改良でやること</h3>
+  <div class="code-frame"><span class="code-name">ターミナル（tile-site フォルダで）</span><pre><code>git status                 # どのファイルを変えたか見る
+git diff                   # 何をどう変えたか、1行ずつ見る（q で閉じる）
+git add .
+git commit -m "タイルにマウスを乗せると浮くようにした"
+git push</code></pre></div>
+  <h3 id="message">コミットメッセージの書き方</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td>✕ 何をしたか分からない</td><td><code>update</code>　<code>修正</code>　<code>aaa</code></td></tr>
+      <tr><td>◯ 1行で何をしたか分かる</td><td><code>ステージのタイルを1枚足した</code>　<code>ヘッダーをスクロールしても残るようにした</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>日本語でOK。<strong>半年後の自分やチームの人が読んで分かるか</strong>で考えます。</p>
+
+  <h3 id="history">履歴を見てみよう</h3>
+  <ul>
+    <li>ターミナルで <code>git log --oneline</code> → 自分のコミットが新しい順に並ぶ</li>
+    <li>GitHub の tile-site のページで、ファイル一覧の上にある <strong>「◯ Commits」</strong>を押す → 履歴の一覧</li>
+    <li>1つのコミットを押すと、<strong>消した行が赤・足した行が緑</strong>で表示される</li>
+  </ul>
+  <details class="quiz"><summary>失敗した時は？</summary><p>コミットする前なら <code>git restore ファイル名</code> で、そのファイルを最後のコミットの状態に戻せます（⚠ 書いた変更は消えます）。コミットした後なら <code>git revert コミットのID</code> で、「そのコミットを取り消すコミット」を新しく作れます。履歴は消さずに、取り消したことも記録に残るのが Git のやり方です。</p></details>
+  <p><strong>提出④</strong>：<code>https://github.com/自分のユーザー名/tile-site/commits/main</code>（GitHub の「◯ Commits」を押した先のページの URL）</p>
+
+  <!-- ===================================================== -->
+  <h2 id="submit">7. 提出</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>提出するもの</th><th>URL の例</th></tr></thead>
+    <tbody>
+      <tr><td>③</td><td>追加課題①：atcoder リポジトリ</td><td><code>https://github.com/h-kondo/atcoder</code></td></tr>
+      <tr><td>④</td><td>追加課題②：tile-site のコミット履歴</td><td><code>https://github.com/h-kondo/tile-site/commits/main</code></td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="check">提出前のチェックリスト</h3>
+  <ul>
+    <li>③ atcoder：ABC086A・081B・087B・085C（v1 と v2）が、Python と C++ の両方で入っている</li>
+    <li>③ atcoder：README.md に結果の表と「分かったこと」がある</li>
+    <li>③ atcoder：実行ファイル（<code>a</code> <code>v1</code> <code>v2</code>）は上げていない</li>
+    <li>④ tile-site：改良のコミットが3つ以上あり、メッセージを読めば何をしたか分かる</li>
+    <li>④ tile-site：公開ページ（GitHub Pages）にも改良が反映されている</li>
+  </ul>
+
+  <h2 id="ref">参考</h2>
+  <ul>
+    <li><a href="https://atcoder.jp/contests/abs">AtCoder Beginners Selection</a>（AtCoder 公式の練習用問題集）</li>
+    <li><a href="tile-site.html">tile-site の課題ページ</a></li>
+    <li><a href="vscode.html#git">VS Code 手順書：Git / GitHub と接続して課題を上げる</a></li>
+  </ul>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>
