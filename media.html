@@ -32,15 +32,14 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>外部メディアを利用する ― 地図・YouTube・SNS をページに埋め込んで、OGP でシェアを整えよう（課題 ch07）</h1></div>
   <ul class="tags"><li>HTML</li><li>iframe</li><li>Googleマップ</li><li>YouTube</li><li>OGP</li><li>課題</li></ul>
-  <p class="article-dates"><span>投稿日 2026年11月30日</span></p>
+  <p class="article-dates"><span>投稿日 2026年11月30日</span><span>更新日 2026年12月7日</span></p>
 
-  <p class="note">教科書 <strong>CHAPTER07「外部メディアを利用する」</strong>の内容です。<br>
-  ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？<br>
-  ② <strong>Google マップ</strong>と <strong>YouTube</strong> を埋め込む<br>
-  ③ <strong>SNS</strong>（Facebook・X）を埋め込む<br>
-  ④ 埋め込みを<strong>スマホでもはみ出さない</strong>ようにする（レスポンシブ）<br>
-  ⑤ シェアされた時のカードを作る <strong>OGP</strong><br>
-  ⑥ <strong>新しいリポジトリ <code>ch07</code></strong> に「わたしのおすすめスポット」ページを作って提出</p>
+  <p class="note">教科書 <strong>CHAPTER07「外部メディアを利用する」（p.269〜304）</strong>の内容です。<br>
+  ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong><br>
+  ③ 【復習】<strong>背景画像</strong>（7-2）　④ <strong>Google マップ</strong>（7-3）　⑤ <strong>メールのリンク mailto</strong>（7-4）<br>
+  ⑥ <strong>SNS</strong>（Instagram 7-5・X 7-6）　⑦ <strong>YouTube</strong>（7-7）　⑧ <strong>レスポンシブ</strong>（7-8）　⑨ <strong>OGP</strong>（7-9）<br>
+  ⑩ <strong>新しいリポジトリ <code>ch07</code></strong> に「わたしのおすすめスポット」ページを作って提出（できた人は 7-10 のマイマップへ）</p>
+  <p class="note">ところどころにある <strong>「☕ 余談」</strong>は、開くと「そのしくみは、そもそもどこで決まっているの？」という裏側の話が読めます。課題には必要ないので、気になった所だけどうぞ。</p>
 
   <!-- ===================================================== -->
   <h2 id="what">1. 外部メディアの「埋め込み」ってなに？</h2>
@@ -48,7 +47,7 @@
     <img src="img/media/m1-window.webp" alt="子どもの家の窓から、遠くの地図の建物と映像の建物から届いた地図と動画が見えているイラスト" width="1280" height="721" loading="lazy">
     <figcaption>埋め込みは、自分のページに開けた「窓」。窓の向こうに、よそのサービスの地図や動画が映る</figcaption>
   </figure>
-  <p>お店や観光地のサイトには、よく <strong>Google マップ</strong>や <strong>YouTube の動画</strong>がのっています。あれは自分で地図や動画プレーヤーを作っているのではなく、<strong>Google や YouTube のページを、自分のページの中に「窓」として表示</strong>しています。この窓を作るタグが <strong><code>&lt;iframe&gt;</code>（アイフレーム）</strong>です。</p>
+  <p>お店や観光地のサイトには、よく <strong>Google マップ</strong>や <strong>YouTube の動画</strong>がのっています。あれは自分で地図や動画プレーヤーを作っているのではなく、<strong>Google や YouTube のページを、自分のページの中に「窓」として表示</strong>しています。この窓を作るタグが <strong><code>&lt;iframe&gt;</code>（アイフレーム）</strong>です。教科書 7-1 の完成見本（WCB CAFE の Contact ページ）も、地図・Instagram・X・YouTube がすべて「よそから借りてきた窓」です。</p>
   <figure>
     <svg viewBox="0 0 760 300" role="img" aria-label="ブラウザは、自分のページを GitHub Pages から、地図を Google から、動画を YouTube から、それぞれ別々に取ってきて1枚の画面に並べる" font-size="13">
       <defs><marker id="me1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
@@ -75,7 +74,7 @@
       <rect x="588" y="128" width="136" height="132" rx="6" class="dg-main"/>
       <text x="656" y="190" text-anchor="middle" class="dg-ink">▶ 動画の窓</text>
       <text x="656" y="210" text-anchor="middle" font-size="11" class="dg-quiet">&lt;iframe&gt;</text>
-      <text x="380" y="292" text-anchor="middle" font-size="12" class="dg-quiet">ブラウザが iframe の src の URL に、もう1回取りに行っている（3章の「URL」・4章の「HTTPS」と同じしくみ）</text>
+      <text x="380" y="292" text-anchor="middle" font-size="12" class="dg-quiet">ブラウザが iframe の src の URL に、もう1回取りに行っている（くわしくは次の「2. 裏側」で）</text>
     </svg>
     <figcaption>iframe の中身は、自分のサーバーではなく Google や YouTube から直接届く</figcaption>
   </figure>
@@ -83,17 +82,117 @@
     <thead><tr><th>よいところ</th><th>気をつけるところ</th></tr></thead>
     <tbody><tr>
       <td>地図や動画プレーヤーを<strong>自分で作らなくていい</strong>。中身はいつも最新（お店の情報が変われば地図も変わる）</td>
-      <td>中身は<strong>よそのサービス次第</strong>。動画が消されたり、埋め込みが禁止されたりすると、自分のページでも見られなくなる</td>
+      <td>中身は<strong>よそのサービス次第</strong>。動画が消されたり、埋め込みが禁止されたりすると、自分のページでも見られなくなる。デザインも自由には変えられない（教科書 7-10）</td>
     </tr></tbody>
   </table></div>
-  <p class="note">埋め込みのコードは、<strong>そのサービスの「共有」「埋め込む」ボタンから取る</strong>のが基本です。どのサービスも、ボタンを押すと <code>&lt;iframe …&gt;</code> から始まるコードをくれます。それをコピーして、HTML に貼るだけです。</p>
+  <p class="note">埋め込みのコードは、<strong>そのサービスの「共有」「埋め込む」ボタンから取る</strong>のが基本です。どのサービスも、ボタンを押すと <code>&lt;iframe …&gt;</code> などから始まるコードをくれます。それをコピーして、HTML に貼るだけです。</p>
+
+  <details class="yodan">
+    <summary>☕ 余談：<code>&lt;iframe&gt;</code> の「説明書」は、そもそもどこにある？（Java の Javadoc みたいなもの）</summary>
+    <p>Java なら <strong>Javadoc</strong>（<code>String</code> の <code>length()</code> は何を返すか…が全部書いてある説明書）、Python なら <strong>Python ドキュメント</strong>がありましたね。HTML や CSS にも同じような「公式の説明書」があります。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>言語</th><th>公式の説明書</th><th>どんなもの？</th></tr></thead>
+      <tbody>
+        <tr><td>Java</td><td><a href="https://docs.oracle.com/en/java/javase/21/docs/api/">Javadoc（Java SE API）</a></td><td>クラス・メソッドごとの説明。Java のソースコードに書かれたコメントから自動で作られている</td></tr>
+        <tr><td>Python</td><td><a href="https://docs.python.org/ja/3/library/functions.html">Python ドキュメント（組み込み関数）</a></td><td><code>print()</code> や <code>len()</code> などの説明</td></tr>
+        <tr><td>HTML / CSS</td><td><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN：&lt;iframe&gt;</a></td><td><strong>使う人向けのわかりやすい説明書</strong>（日本語あり・例つき）。まず見るならここ</td></tr>
+        <tr><td>HTML</td><td><a href="https://html.spec.whatwg.org/multipage/iframe-embed-object.html#the-iframe-element">HTML Living Standard：the iframe element</a></td><td><strong>ブラウザを作る人向けの正式なルール（仕様書）</strong>。WHATWG という団体が決めていて、Chrome も Safari も Firefox もこれに合わせて作っている（英語）</td></tr>
+      </tbody>
+    </table></div>
+    <p>Java の <code>String</code> に「中身のソースコード」があるように、<strong>ブラウザにも iframe を動かしている本物のコード</strong>があります。Chrome のもとになっている Chromium は中身が公開されていて、たとえば iframe の処理は <a href="https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/html/html_iframe_element.cc">html_iframe_element.cc</a>（C++）に書かれています。開いてみると <code>allowfullscreen</code> や <code>loading</code> など、今日使う属性の名前が出てきます。</p>
+    <p>整理すると、<strong>仕様書＝「こう動くこと」という約束</strong>、<strong>ブラウザのコード＝その約束を実際に動かすもの</strong>、<strong>MDN＝使う人のための解説</strong>です。困ったら「<code>MDN iframe</code>」のように「MDN ＋ タグ名」で検索するのがおすすめです。</p>
+  </details>
 
   <!-- ===================================================== -->
-  <h2 id="map">2. Google マップを埋め込む（教科書 7-3）</h2>
+  <h2 id="behind">2. 【復習】ページを開いた時、裏側で何が起きている？</h2>
+  <p>03-form で「<strong>HTTPS で URL にアクセスすると、サーバーが <code>index.html</code> を返してくれる</strong>」という話をしました。では、地図や動画を埋め込んだページを開くと、その後どうなっているのでしょう。<strong>見本ページ</strong>を例に、順番に追ってみます。</p>
+  <figure>
+    <svg viewBox="0 0 760 420" role="img" aria-label="ブラウザが GitHub Pages から index.html と CSS を受け取り、HTML の中の iframe を見つけて、Google と YouTube にそれぞれ自分で取りに行く流れ" font-size="12.5">
+      <defs>
+        <marker id="me3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker>
+      </defs>
+      <rect x="30" y="20" width="120" height="40" rx="8" class="dg-main"/>
+      <text x="90" y="45" text-anchor="middle" font-weight="600" class="dg-ink">💻 ブラウザ</text>
+      <rect x="230" y="20" width="140" height="40" rx="8" class="dg-box"/>
+      <text x="300" y="45" text-anchor="middle" class="dg-ink">🐙 GitHub Pages</text>
+      <rect x="420" y="20" width="140" height="40" rx="8" class="dg-box"/>
+      <text x="490" y="45" text-anchor="middle" class="dg-ink">🗺 Google</text>
+      <rect x="610" y="20" width="130" height="40" rx="8" class="dg-box"/>
+      <text x="675" y="45" text-anchor="middle" class="dg-ink">▶ YouTube</text>
+      <path d="M90 60V410M300 60V410M490 60V410M675 60V410" class="dg-line" stroke-dasharray="3 5" fill="none"/>
+
+      <text x="195" y="88" text-anchor="middle" class="dg-ink">① GET /…/media-sample/（HTTPS）</text>
+      <path d="M92 96H296" class="dg-line" marker-end="url(#me3)"/>
+      <text x="195" y="120" text-anchor="middle" class="dg-quiet">index.html が返ってくる</text>
+      <path d="M298 128H94" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me3)"/>
+
+      <text x="195" y="158" text-anchor="middle" class="dg-ink">② style.css・背景画像も取りに行く</text>
+      <path d="M92 166H296" class="dg-line" marker-end="url(#me3)"/>
+
+      <text x="292" y="200" text-anchor="middle" class="dg-ink">③ HTML の中に iframe を見つけて、src の URL へ</text>
+      <path d="M92 208H486" class="dg-line" marker-end="url(#me3)"/>
+      <text x="292" y="232" text-anchor="middle" class="dg-quiet">地図のページ（HTML）が返ってくる</text>
+      <path d="M488 240H94" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me3)"/>
+      <text x="292" y="270" text-anchor="middle" class="dg-ink">④ 地図のページが、地図の絵やプログラムをさらに取りに行く（何十回も）</text>
+      <path d="M92 278H486" class="dg-line" marker-end="url(#me3)"/>
+
+      <text x="383" y="314" text-anchor="middle" class="dg-ink">⑤ もう1つの iframe（YouTube）へ</text>
+      <path d="M92 322H671" class="dg-line" marker-end="url(#me3)"/>
+      <text x="383" y="346" text-anchor="middle" class="dg-quiet">プレーヤー・サムネイル画像・広告まわりの通信</text>
+      <path d="M673 354H94" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me3)"/>
+
+      <text x="380" y="396" text-anchor="middle" font-size="12" class="dg-quiet">③〜⑤ を頼んでいるのは GitHub Pages ではなく「ブラウザ自身」。だから地図の通信は GitHub を通らない</text>
+    </svg>
+    <figcaption>サーバーが返すのは index.html だけ。そこに書かれた URL を、ブラウザが1つずつ取りに行っている</figcaption>
+  </figure>
+  <p>見本ページを1回開いた時の通信を、先生の PC で実際に数えてみました（数は開くたびに少し変わります）。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>通信の相手</th><th>回数</th><th>何を取ってきた？</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3">（計測中）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">自分で書いた HTML は1枚なのに、<strong>通信の9割以上はよその会社のサーバー</strong>とやりとりしています。地図を埋め込むと、地図の中身は「見に来た人のブラウザ」と Google の間で直接やりとりされます。</p>
+  <p class="note warn">裏を返すと、<strong>埋め込みのあるページを開いた人のブラウザは、Google や YouTube と通信している</strong>ということです。YouTube の通信の中には広告関係のサーバー（<code>doubleclick.net</code>）もありました。7章で出てくる <strong>プライバシー強化モード（<code>youtube-nocookie.com</code>）</strong>や、<code>referrerpolicy</code>（「どのページから来たか」をどこまで教えるか）は、このためにあります。見本の <code>strict-origin-when-cross-origin</code> だと、Google に伝わるのは <code>https://itc-kondo.github.io/</code> までで、ページの細かい場所までは伝わりません。</p>
+
+  <h3 id="devtools">やってみよう：開発ツールで通信を追いかける</h3>
   <ol>
-    <li><a href="https://www.google.com/maps">Google マップ</a>で、場所を検索して開く（例：首里城公園）</li>
+    <li>Chrome で<a href="demo/media-sample/" target="_blank" rel="noopener">見本ページ</a>を開く</li>
+    <li><kbd>F12</kbd>（または <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>）で開発ツールを開き、<strong>「ネットワーク（Network）」</strong>タブを選ぶ</li>
+    <li>開発ツールを開いたまま <kbd>Ctrl</kbd>+<kbd>R</kbd> で<strong>再読み込み</strong>（開く前の通信は記録されないため）。地図と動画のところまでスクロールする</li>
+    <li>一覧の見出し（「名前」など）を<strong>右クリック →「ドメイン」</strong>にチェック。どのサーバーと通信したかが一目でわかる</li>
+    <li>上のフィルタで<strong>「ドキュメント（Doc）」</strong>だけにすると、<strong>3行</strong>（ページ本体・地図・動画）になる。これが図の ①・③・⑤</li>
+    <li>地図の行（<code>embed?pb=…</code>）をクリック →「ヘッダー」で、<strong>リクエスト URL</strong> と、リクエストヘッダーの <strong><code>Referer</code></strong>（どのページから来たか）を見てみる</li>
+    <li>「<strong>要素（Elements）</strong>」タブで <code>&lt;iframe&gt;</code> の左の ▶ を開くと、<code>#document</code> の下に<strong>地図のページの HTML</strong>が丸ごと入っているのが見える。これが「窓の向こう」の正体</li>
+  </ol>
+  <details class="quiz">
+    <summary>Q. ③で地図を Google に頼んでいるのは、GitHub Pages？ ブラウザ？</summary>
+    <p><strong>ブラウザ</strong>です。ネットワークタブの「イニシエーター（Initiator）」列を見ると、地図のリクエストを出したのが <code>media-sample/</code> の HTML（を読んだブラウザ）だとわかります。GitHub Pages は index.html を渡したところで仕事が終わっています。</p>
+  </details>
+  <p>ほかのサイトでも同じことができます。たとえば <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN の iframe のページ</a>には、動く見本が iframe で埋め込まれています。<strong>ネットワークタブは「自分のブラウザが何をしたか」の記録を見るだけ</strong>なので、ふだん見ているサイトで試しても問題ありません（相手のサーバーに何か仕掛けるわけではない）。好きなサイトを開いて「どこと通信しているか」をのぞいてみましょう。</p>
+  <p class="note">開発ツールの使い方は、Chrome の公式ガイド <a href="https://developer.chrome.com/docs/devtools/network?hl=ja">「ネットワーク アクティビティを検査する」</a>にくわしく書いてあります。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="cover">3. 【復習】ページ上部に背景画像を設定しよう（教科書 7-2）</h2>
+  <p><a href="demo/media-sample/" target="_blank" rel="noopener">見本ページ</a>のいちばん上には、首里城の絵が<strong>背景画像</strong>として敷いてあり、その上に見出しの文字がのっています。教科書 7-2 でも、Contact ページの上部に背景画像を入れていました。</p>
+  <p><strong>ここはコードを載せません。</strong>CHAPTER04〜06 でやってきたことの復習なので、<strong>自分で思い出して書いてみてください</strong>。課題の見本コードでも、この部分（★⑦）は<strong>穴埋め</strong>になっています。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ヒント</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td><strong>教科書 p.277「CSSで装飾しよう」</strong>に書いてあるかも…（p.295 にも続きがあります）</td></tr>
+      <tr><td>②</td><td>画像の場所は「<strong>CSS ファイルから見た場所</strong>」で書く。教科書は CSS が <code>css</code> フォルダの中にあるので <code>../</code> が付いています。自分のフォルダの形はどうなっている？</td></tr>
+      <tr><td>③</td><td>画像が<strong>タイルのように繰り返される</strong>・<strong>端が切れる</strong>時は、<a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/background-image">MDN の background-image</a> のページから、関係するプロパティを探してみよう</td></tr>
+      <tr><td>④</td><td>文字が背景にまぎれて読みにくい時は？（色・影・背景を少し暗くする…など、いろいろな方法があります）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">見本ページを開発ツールの「要素」タブで見ると、答えのコードが見えてしまいます。<strong>まずは自分で書いて、うまくいかなかった時の答え合わせ</strong>に使いましょう。背景画像も ChatGPT で作ってOKです（横長・文字なしがおすすめ）。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="map">4. Google マップを埋め込む（教科書 7-3）</h2>
+  <ol>
+    <li><a href="https://www.google.com/maps">Google マップ</a>で、場所（住所や施設名）を検索して開く（例：首里城公園）</li>
     <li>左の情報の <strong>「共有」</strong> を押す</li>
-    <li><strong>「地図を埋め込む」</strong>のタブを選ぶ。大きさ（小・中・大）も選べる</li>
+    <li><strong>「地図を埋め込む」</strong>のタブを選ぶ。大きさは「小・中・大」のほか<strong>「カスタムサイズ」</strong>も選べる（教科書は 720 × 320）</li>
     <li><strong>「HTML をコピー」</strong>を押して、自分の HTML に貼る</li>
   </ol>
   <div class="code-frame"><span class="code-name">「地図を埋め込む」でもらえるコード（このように1行で出てくる）</span><pre><code>&lt;iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!…" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"&gt;&lt;/iframe&gt;</code></pre></div>
@@ -101,46 +200,116 @@
     <thead><tr><th>属性</th><th>意味</th></tr></thead>
     <tbody>
       <tr><td><code>src</code></td><td>窓に映すページの URL。<code>pb=</code> の後ろの暗号みたいな部分に、場所や縮尺が入っている（<strong>自分で書きかえない</strong>）</td></tr>
-      <tr><td><code>width</code> / <code>height</code></td><td>窓の幅と高さ（px）。<strong>このままだとスマホではみ出す</strong> → 5章で直す</td></tr>
+      <tr><td><code>width</code> / <code>height</code></td><td>窓の幅と高さ（px）。<strong>このままだとスマホではみ出す</strong> → 8章で直す</td></tr>
       <tr><td><code>style="border:0;"</code></td><td>窓のふちの線を消す</td></tr>
       <tr><td><code>allowfullscreen</code></td><td>全画面表示を許す</td></tr>
       <tr><td><code>loading="lazy"</code></td><td>画面の近くまでスクロールしてから読み込む（ページが速く開く）</td></tr>
-      <tr><td><code>referrerpolicy</code></td><td>「どのページから来たか」を相手にどこまで伝えるか</td></tr>
+      <tr><td><code>referrerpolicy</code></td><td>「どのページから来たか」を相手にどこまで伝えるか（2章の Referer）</td></tr>
     </tbody>
   </table></div>
-  <p class="note">自分で <code>title="〇〇の地図"</code> を足しておくと、画面の読み上げソフトが「何の窓か」を伝えられます。<code>img</code> の <code>alt</code> と同じ考え方です。</p>
+  <p>教科書では、地図の横に<strong>お店の情報（住所・電話・営業時間）の表</strong>を並べています。表はフッターに作った <code>&lt;table class="info"&gt;</code> をコピーして使い回していました。見本ページでも「住所・アクセス・開園時間」の表を地図の隣に置いています（横に並べるのは 8章）。</p>
+  <p class="note">貼っただけだと地図が枠からはみ出してお店の情報に重なることがあります。教科書は <code>iframe { width: 100%; }</code> で枠の中に収めていました（p.281）。また、自分で <code>title="〇〇の地図"</code> を足しておくと、読み上げソフトが「何の窓か」を伝えられます（<code>img</code> の <code>alt</code> と同じ考え方）。</p>
+  <details class="yodan">
+    <summary>☕ 余談：<code>pb=!1m17!1m12…</code> の暗号は、どこかに説明書があるの？</summary>
+    <p>実は <strong>この <code>pb=</code> の書き方は公開されていません</strong>。「共有」ボタン用に Google が中で使っている形式で、人が読み書きすることを想定していないからです。</p>
+    <p>一方で Google は、プログラマー向けに<strong>説明書つきの正式な方法</strong>も用意しています。<a href="https://developers.google.com/maps/documentation/embed/get-started">Maps Embed API</a> です。こちらは <code>https://www.google.com/maps/embed/v1/place?key=APIキー&amp;q=首里城公園</code> のように、<strong>読める URL</strong>で場所や地図の種類を指定できます（ただし Google Cloud で「API キー」という合言葉を発行する必要があります）。</p>
+    <p>「ボタンでもらう簡単な方法」と「説明書を読んで自由に組み立てる方法」の2つがある、というのは他のサービスでもよくある形です。</p>
+  </details>
 
   <!-- ===================================================== -->
-  <h2 id="youtube">3. YouTube 動画を埋め込む（教科書 7-6）</h2>
+  <h2 id="mailto">5. メールアドレス宛のリンク mailto（教科書 7-4）</h2>
+  <p>03-form で作ったフォームは、本当に受け取るには<strong>サーバー側のプログラム</strong>が必要でした。もっと手軽な方法が <strong><code>mailto:</code> リンク</strong>です。押すと、見ている人のメールアプリが開き、宛先が入った状態で書き始められます。</p>
+  <div class="code-frame"><span class="code-name">index.html（教科書 p.283 と同じ形）</span><pre><code>&lt;a class="btn" href="mailto:info@example.com"&gt;お問い合わせ&lt;/a&gt;</code></pre></div>
+  <p><code>href</code> を <code>https://…</code> ではなく <strong><code>mailto:メールアドレス</code></strong> にするだけです。<strong>半角スペースなどが入るとうまく動かないので、すき間なく詰めて書きます</strong>。</p>
+  <p>教科書のコラム（p.285）にあるように、<code>?</code> のあとに項目を足すと、件名や本文も最初から入れておけます。2つ以上は <code>&amp;</code> でつなぎます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>項目</th><th>書き方の例</th><th>入るところ</th></tr></thead>
+    <tbody>
+      <tr><td><code>subject</code></td><td><code>mailto:info@example.com?subject=予約について</code></td><td>件名</td></tr>
+      <tr><td><code>body</code></td><td><code>mailto:info@example.com?body=本文のテキスト</code></td><td>本文</td></tr>
+      <tr><td><code>cc</code></td><td><code>mailto:info@example.com?cc=a@example.com,b@example.com</code></td><td>CC（複数は <code>,</code> でつなぐ）</td></tr>
+      <tr><td><code>bcc</code></td><td><code>mailto:info@example.com?bcc=a@example.com</code></td><td>BCC（ほかの宛先から見えない）</td></tr>
+      <tr><td>組み合わせ</td><td><code>mailto:info@example.com?subject=予約&amp;body=お名前：</code></td><td>件名と本文の両方</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn"><code>example.com</code> は「説明用の例」専用に取っておかれたドメインで、メールは誰にも届きません。課題で <strong>自分の本物のメールアドレスを公開ページに書く必要はありません</strong>（公開すると迷惑メールが来る原因になります）。<code>example.com</code> のままでOKです。</p>
+  <details class="yodan">
+    <summary>☕ 余談：<code>mailto:</code> も URL の仲間。どこで決まっている？</summary>
+    <p>03-form でやった URL の分解を思い出してください。<code>https:</code> の部分は<strong>スキーム</strong>（どうやって取りに行くか）でした。<code>mailto:</code> もスキームの1つで、「メールを書く」という意味です。ほかにも <code>tel:090…</code>（電話をかける）などがあります。</p>
+    <p>mailto の正式なルールは、インターネットの約束ごとをまとめた <strong>RFC</strong> という文書の <a href="https://www.rfc-editor.org/rfc/rfc6068">RFC 6068「The 'mailto' URI Scheme」</a>に書かれています（英語）。そこには「スペースは <code>%20</code> に変換して書く」というルールもあります。教科書が「スペースを入れない」と言っているのはこのためです。</p>
+    <p>この変換（<strong>URL エンコード</strong>）は、Python なら <code>urllib.parse.quote()</code>、JavaScript なら <code>encodeURIComponent()</code> でできます。どちらも公式ドキュメントに説明があります。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="sns">6. SNS を埋め込む（教科書 7-5 Instagram・7-6 X）</h2>
+  <p>SNS も同じように、公式の「埋め込みコード」をもらって貼ります。ただし SNS のコードは <code>iframe</code> ではなく、<strong><code>&lt;blockquote&gt;</code> と <code>&lt;script&gt;</code> のセット</strong>になっています。<strong>script が、あとから blockquote を本物の投稿の表示に置きかえる</strong>しくみです。</p>
+
+  <h3 id="instagram">Instagram の投稿（7-5）</h3>
+  <ol>
+    <li>表示したい Instagram の投稿ページを開き、右上の <strong>「…」</strong> を押す</li>
+    <li><strong>「埋め込み」</strong>を押す。教科書は<strong>「キャプションを追加」のチェックを外して</strong>画像だけにしている</li>
+    <li><strong>「埋め込みコードをコピー」</strong>して、HTML に貼る</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">もらえるコードの形（長いので一部省略）</span><pre><code>&lt;blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/…/" …&gt;
+  …（投稿へのリンクなど）…
+&lt;/blockquote&gt;
+&lt;script async src="//www.instagram.com/embed.js"&gt;&lt;/script&gt;</code></pre></div>
+  <p class="note warn">自分の PC で <code>index.html</code> を直接開くと、<strong>枠は出るのに写真が出ない</strong>ことがあります。教科書 p.288 のとおり、最後の行を <code>src="<strong>https:</strong>//www.instagram.com/embed.js"</code> と <strong><code>https:</code> を足す</strong>と表示されます（GitHub Pages で公開した後なら、元のままでも表示されます）。</p>
+
+  <h3 id="x">X のタイムライン（7-6）</h3>
+  <ol>
+    <li><a href="https://publish.x.com/">X Publish（publish.x.com）</a>を開く（教科書の publish.twitter.com は、今はここに移っています）</li>
+    <li>入力欄に、X のアカウントの URL（<code>https://x.com/アカウント名</code>）を入れて <kbd>Enter</kbd></li>
+    <li><strong>「Embedded Timeline」</strong>を選ぶ</li>
+    <li>「set customization options」で高さ（教科書は <strong>520</strong>）などを決めて「Update」→「Copy Code」</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">もらえるコードの形</span><pre><code>&lt;a class="twitter-timeline" data-height="520" href="https://twitter.com/アカウント名?ref_src=twsrc%5Etfw"&gt;Tweets by アカウント名&lt;/a&gt;
+&lt;script async src="https://platform.twitter.com/widgets.js" charset="utf-8"&gt;&lt;/script&gt;</code></pre></div>
+  <p class="note">教科書の「Twitter」は今の「X」です。<strong>タイムラインの埋め込みは、見る人が X にログインしていないと表示されない</strong>ことがあります。Publish で「1つのポスト」の URL を入れて作る<strong>ポストの埋め込み</strong>の方が表示されやすいです。Facebook は<a href="https://developers.facebook.com/docs/plugins/page-plugin">ページプラグイン</a>で同じようにコードを作れます。</p>
+  <p class="note">今回の課題では SNS の埋め込みは<strong>挑戦（やってもやらなくてもOK）</strong>にしています。</p>
+  <details class="yodan">
+    <summary>☕ 余談：<code>//www.instagram.com/…</code> の頭に <code>https:</code> がないのはなぜ？／ script の中身はのぞける？</summary>
+    <p><code>//www.instagram.com/embed.js</code> のように <strong>スキームを省いた URL</strong> は、「<strong>今のページと同じスキームで取りに行って</strong>」という意味です。</p>
+    <ul>
+      <li>GitHub Pages（<code>https://…</code>）で開いた時 → <code>https://www.instagram.com/embed.js</code> になる → 取れる</li>
+      <li>自分の PC でファイルを直接開いた時（<code>file:///…</code>）→ <code>file://www.instagram.com/embed.js</code> になる → <strong>そんなファイルは PC にないので失敗</strong></li>
+    </ul>
+    <p>だから教科書は <code>https:</code> を足していたのです。03-form の URL の分解が、こんなところで効いてきます。</p>
+    <p>また、X の <code>widgets.js</code> はただの JavaScript ファイルなので、<a href="https://platform.twitter.com/widgets.js">https://platform.twitter.com/widgets.js</a> をブラウザで開けば<strong>中身が読めます</strong>。ぎゅっと詰めて書かれている（圧縮されている）ので読みにくいですが、開発ツールの「ソース」タブで開いて左下の <code>{}</code> を押すと、改行を入れて読みやすくしてくれます。「blockquote や a タグを見つけて、iframe に置きかえる」処理がどこかに入っています。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="youtube">7. YouTube 動画を埋め込む（教科書 7-7）</h2>
   <ol>
     <li>YouTube で動画を開き、下の<strong>「共有」</strong>を押す</li>
     <li><strong>「埋め込む」</strong>を押す</li>
-    <li>右下の<strong>「コピー」</strong>を押して、HTML に貼る</li>
+    <li>右下の<strong>「コピー」</strong>を押して、HTML に貼る（教科書では2本の動画を縦に並べています）</li>
   </ol>
   <div class="code-frame"><span class="code-name">「埋め込む」でもらえるコード（例：首里城公園 公式チャンネルの PV）</span><pre><code>&lt;iframe width="560" height="315" src="https://www.youtube.com/embed/fMQFsWXdyEw" title="首里城公園PV（60s）" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;</code></pre></div>
   <ul>
     <li><code>src</code> の <code>embed/</code> の後ろの11文字（<code>fMQFsWXdyEw</code>）が<strong>動画の ID</strong>。ふつうの URL <code>youtube.com/watch?v=fMQFsWXdyEw</code> の <code>v=</code> の後ろと同じ</li>
-    <li>「埋め込む」の画面で<strong>「開始位置」</strong>にチェックを入れると、<code>?start=秒数</code> が付いて、途中から再生できる</li>
-    <li><strong>「プライバシー強化モードを有効にする」</strong>にチェックすると、URL が <code>youtube-nocookie.com</code> になり、見る人の情報が記録されにくくなる</li>
-    <li>動画の持ち主が<strong>埋め込みを禁止</strong>していると、「共有」に「埋め込む」が出なかったり、再生できなかったりする</li>
+    <li>「埋め込む」の画面で<strong>「開始位置」</strong>にチェックを入れ、何分何秒からかを入れると、<code>?start=秒数</code> が付いて途中から再生できる（教科書 p.292 の POINT）</li>
+    <li><strong>「プライバシー強化モードを有効にする」</strong>にチェックすると、URL が <code>youtube-nocookie.com</code> になり、見る人の情報が記録されにくくなる（2章）</li>
+    <li>動画の持ち主が<strong>埋め込みを禁止</strong>していると、「埋め込む」が出なかったり、再生できなかったりする</li>
   </ul>
   <p class="note warn">埋め込みは、<strong>持ち主が「埋め込んでいいよ」と許可した動画</strong>を、YouTube のプレーヤーごと見せるしくみです。動画ファイルをダウンロードして自分のサイトに置くのとはちがいます（それは無断転載）。</p>
+  <details class="yodan">
+    <summary>☕ 余談：<code>?start=</code> のほかに、何を付けられる？</summary>
+    <p>YouTube の埋め込み URL の後ろに付けられる項目は、Google の開発者向けページ <a href="https://developers.google.com/youtube/player_parameters">「YouTube 埋め込みプレーヤーとプレーヤーのパラメータ」</a>に全部書いてあります。これが YouTube 版の「Javadoc」です。</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>付けるもの</th><th>どうなる</th></tr></thead>
+      <tbody>
+        <tr><td><code>?start=30</code></td><td>30秒目から再生</td></tr>
+        <tr><td><code>?end=60</code></td><td>60秒目で止まる</td></tr>
+        <tr><td><code>?mute=1</code></td><td>音を消した状態で始まる</td></tr>
+        <tr><td><code>?controls=0</code></td><td>再生ボタンなどのバーを出さない</td></tr>
+      </tbody>
+    </table></div>
+    <p>2つ以上は mailto と同じく <code>&amp;</code> でつなぎます（<code>?start=30&amp;mute=1</code>）。<code>?</code> と <code>&amp;</code> は、03-form の URL の「クエリ」そのものです。</p>
+  </details>
 
   <!-- ===================================================== -->
-  <h2 id="sns">4. SNS を埋め込む（教科書 7-4・7-5）</h2>
-  <p>SNS も同じように、公式の「埋め込みコード」をもらって貼ります。ただし、教科書が書かれた後に<strong>しくみが変わったもの</strong>もあります。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>SNS</th><th>どこでコードをもらう</th><th>今の注意</th></tr></thead>
-    <tbody>
-      <tr><td>Facebook</td><td><a href="https://developers.facebook.com/docs/plugins/page-plugin">ページプラグイン</a>のページで、Facebook ページの URL を入れてコードを作る</td><td>広告ブロックや追跡ブロックの設定によっては表示されない</td></tr>
-      <tr><td>X（旧 Twitter）</td><td><a href="https://publish.x.com/">X Publish</a>（publish.x.com）に、ポストの URL を入れてコードを作る</td><td>教科書の「Twitter」は今の「X」。<strong>タイムライン</strong>の埋め込みは、見る人が X にログインしていないと表示されないことがある。<strong>1つのポスト</strong>の埋め込みは表示されやすい</td></tr>
-    </tbody>
-  </table></div>
-  <p>SNS の埋め込みは <code>iframe</code> ではなく、<code>&lt;blockquote&gt;</code> と <code>&lt;script src="…"&gt;</code> のセットになっていることが多いです。<strong>script が、あとから blockquote を本物の表示に置きかえている</strong>しくみです（JavaScript が HTML を書きかえる、という前の授業の話と同じ）。</p>
-  <p class="note">今回の課題では SNS の埋め込みは<strong>挑戦（やってもやらなくてもOK）</strong>にしています。</p>
-
-  <!-- ===================================================== -->
-  <h2 id="responsive">5. スマホでもはみ出さないようにする（教科書 7-7）</h2>
+  <h2 id="responsive">8. レスポンシブに対応させる（教科書 7-7・7-8）</h2>
   <p>もらったコードには <code>width="600"</code> のように<strong>幅が px で決め打ち</strong>されています。スマホ（幅 375px くらい）で見ると、地図や動画が画面からはみ出してしまいます。</p>
   <figure>
     <svg viewBox="0 0 760 250" role="img" aria-label="直す前は幅600pxの動画がスマホの画面からはみ出す。直した後は幅100%で画面に収まり、高さは16対9の比率で決まる" font-size="12.5">
@@ -157,7 +326,8 @@
     </svg>
     <figcaption>幅は画面に合わせて 100%、高さは「比率」で決める</figcaption>
   </figure>
-  <div class="code-frame"><span class="code-name">style.css（iframe を div で包んで、class を付けておく）</span><pre><code>.video iframe {
+  <h3 id="ratio">① 動画と地図の大きさ（スマホ）</h3>
+  <div class="code-frame"><span class="code-name">style.css（この資料の書き方：iframe に直接比率を付ける）</span><pre><code>.video iframe {
   width: 100%;          /* 親の幅いっぱい（HTML の width="560" より CSS が勝つ） */
   height: auto;         /* 高さは決め打ちしない */
   aspect-ratio: 16 / 9; /* 横:縦 = 16:9 で高さを決める */
@@ -167,11 +337,42 @@
   height: auto;
   aspect-ratio: 4 / 3;
 }</code></pre></div>
-  <p class="note">少し前の資料では、iframe を包んだ div に <code>padding-top: 56.25%</code> を付けて比率を作る方法がよく出てきます（56.25% ＝ 9 ÷ 16）。<code>aspect-ratio</code> が使えるようになる前からある、昔ながらの書き方です。今は <code>aspect-ratio</code> の1行で同じことができます。どちらで書いてもOKです。</p>
+  <div class="code-frame"><span class="code-name">style.css（教科書 p.294 の書き方：包んだ div に比率、iframe は高さ 100%）</span><pre><code>.sns-youtube {
+  aspect-ratio: 16/9;
+}
+.sns-youtube iframe {
+  height: 100%;
+}</code></pre></div>
+  <p>どちらでも同じ見た目になります。<strong>やっていることは「幅は親に合わせる・高さは 16:9 で決める」</strong>で同じです。</p>
+  <p class="note">少し前の資料では、包んだ div に <code>padding-top: 56.25%</code> を付けて比率を作る方法もよく出てきます（56.25% ＝ 9 ÷ 16）。<code>aspect-ratio</code> が使えるようになる前からある、昔ながらの書き方です。</p>
+
+  <h3 id="pc">② PC では横並びにする（教科書 7-8）</h3>
+  <p>スマホでは縦に並べて、<strong>画面が広い PC の時だけ横に並べる</strong>のが教科書 7-8 です。メディアクエリ <code>@media (min-width: 800px)</code> の中に書きます（CHAPTER05・06 と同じ）。</p>
+  <div class="code-frame"><span class="code-name">style.css（教科書 p.296〜297 の要点）</span><pre><code>@media (min-width: 800px) {
+  .location {            /* お店の情報と地図を横並びに */
+    display: flex;
+    gap: 2rem;
+  }
+  .location-info { width: 32%; }
+  .location-map  { width: 64%; }
+
+  .sns {                 /* Instagram・X・YouTube を横並びに */
+    display: flex;
+    align-items: flex-start;   /* 上ぞろえ */
+    gap: 2rem;
+  }
+  .sns-item { flex: 1; }       /* 3つを同じ幅に */
+}</code></pre></div>
+  <p class="note"><code>display: flex</code> は、何も指定しないと<strong>横に並んだものの高さをそろえようとして引きのばします</strong>。YouTube の枠が縦長に伸びてかっこ悪くなるので、教科書は <code>align-items: flex-start;</code>（上ぞろえ）を足していました。見本ページの「表と地図」も同じ考え方で横並びにしています。</p>
+  <details class="yodan">
+    <summary>☕ 余談：<code>aspect-ratio</code> はいつからある？ どこで決まった？</summary>
+    <p>CSS のルールも HTML と同じく仕様書で決まっていて、<code>aspect-ratio</code> は W3C の「CSS Box Sizing Module Level 4」という仕様にあります。主要なブラウザで使えるようになったのは2021年ごろで、それより前は上の <code>padding-top: 56.25%</code> の技が定番でした。</p>
+    <p>「このプロパティはどのブラウザで使える？」は、<a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/aspect-ratio">MDN の aspect-ratio のページ</a>のいちばん下の<strong>「ブラウザーの互換性」</strong>の表で確かめられます。新しい CSS を使う前に見るクセをつけておくと安心です。</p>
+  </details>
 
   <!-- ===================================================== -->
-  <h2 id="ogp">6. OGP ― シェアされた時のカードを作る（教科書 7-8）</h2>
-  <p>LINE や X、Discord に URL を貼ると、<strong>画像とタイトルのついたカード</strong>が出ることがあります。あのカードの中身を決めるのが <strong>OGP（Open Graph Protocol）</strong>です。HTML の <code>&lt;head&gt;</code> に <code>&lt;meta&gt;</code> タグを書いておくと、SNS がそれを読んでカードを作ります。</p>
+  <h2 id="ogp">9. OGP ― シェアされた時のカードを作る（教科書 7-9）</h2>
+  <p>LINE や X、Discord に URL を貼ると、<strong>画像とタイトルのついたカード</strong>が出ることがあります。あのカードの中身を決めるのが <strong>OGP（Open Graph Protocol）</strong>です。教科書 p.298 の例のとおり、OGP がないと URL とタイトルだけの地味な表示になり、あると画像つきの目立つカードになります。HTML の <code>&lt;head&gt;</code> に <code>&lt;meta&gt;</code> タグを書いておくと、SNS がそれを読んでカードを作ります。</p>
   <figure>
     <svg viewBox="0 0 760 270" role="img" aria-label="head に書いた og:image、og:title、og:description が、チャットに URL を貼った時のカードの画像・タイトル・説明文になる" font-size="12.5">
       <defs><marker id="me2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
@@ -204,19 +405,41 @@
 &lt;meta property="og:site_name" content="わたしのおすすめスポット"&gt;
 &lt;meta name="twitter:card" content="summary_large_image"&gt;</code></pre></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>ポイント</th><th>理由</th></tr></thead>
+    <thead><tr><th>種類</th><th>説明（教科書 p.299 の表）</th></tr></thead>
     <tbody>
-      <tr><td><code>og:image</code> と <code>og:url</code> は <strong><code>https://</code> から全部</strong>書く</td><td>SNS のサーバーが取りに来るので、<code>images/ogp.jpg</code> のような書き方（相対パス）では場所が分からない</td></tr>
-      <tr><td>画像は <strong>横 1200 × 縦 630 px</strong> くらい、<strong>JPG か PNG</strong></td><td>多くの SNS のカードがこの比率（約 1.91:1）。WebP は読めない SNS がある</td></tr>
-      <tr><td><code>twitter:card</code> は <code>summary_large_image</code></td><td>X で大きい画像のカードになる（X は今も「twitter:」の名前のまま）</td></tr>
-      <tr><td>直してもカードが変わらない時は、少し待つ</td><td>SNS が前のカードを覚えている（キャッシュ）ことがある</td></tr>
+      <tr><td><code>og:url</code></td><td>Web ページの URL</td></tr>
+      <tr><td><code>og:type</code></td><td>ページの種類。<code>website</code>（Web サイト）または <code>article</code>（記事）</td></tr>
+      <tr><td><code>og:title</code></td><td>Web ページのタイトル</td></tr>
+      <tr><td><code>og:description</code></td><td>Web ページの説明文</td></tr>
+      <tr><td><code>og:image</code></td><td>シェアされた時に表示させたい画像</td></tr>
     </tbody>
   </table></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>つまずきポイント</th><th>理由</th></tr></thead>
+    <tbody>
+      <tr><td><code>og:image</code> と <code>og:url</code> は <strong><code>https://</code> から全部</strong>書く</td><td>SNS のサーバーが取りに来るので、<code>images/ogp.jpg</code> のような書き方（相対パス）では場所が分からない</td></tr>
+      <tr><td>画像は <strong>横 1200 × 縦 630 px</strong>、<strong>JPG か PNG</strong></td><td>Facebook が推奨しているサイズ（教科書 p.299）。多くの SNS のカードがこの比率。WebP は読めない SNS がある</td></tr>
+      <tr><td><code>twitter:card</code> は <code>summary_large_image</code></td><td>X で大きい画像のカードになる（X は今も「twitter:」の名前のまま）</td></tr>
+      <tr><td><strong>自分の PC の上では確認できない</strong></td><td>SNS のサーバーは、ネットに公開されたページしか読みに来られない。<strong>GitHub Pages に push してから</strong>確かめる（教科書 p.299 の POINT）</td></tr>
+      <tr><td>直してもカードが変わらない</td><td>SNS が前のカードを覚えている（キャッシュ）。X は最大7日ほど覚えていることがある</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="ogp-check">きちんと設定できたか確かめる（教科書 p.300）</h3>
+  <ul>
+    <li><strong>Meta（Facebook）</strong>：<a href="https://developers.facebook.com/tools/debug/">シェアデバッガー</a>に URL を入れて「デバッグ」。初めての URL は「新しい情報を取得」を押す（Facebook へのログインが必要）</li>
+    <li><strong>X</strong>：教科書の「Card validator」は、<strong>2022年8月にプレビュー機能がなくなりました</strong>。今は X の<strong>投稿画面に URL を貼る</strong>と、投稿する前にカードの見た目が表示されます（投稿はしなくてOK）</li>
+    <li>いちばん手軽なのは、<strong>自分だけの LINE（Keep メモ）や Discord</strong> に URL を貼ってみること</li>
+  </ul>
   <p class="note">OGP 画像も <strong>ChatGPT で作ってOK</strong>。「横長（横が縦の約1.9倍）」「文字を入れない」と頼むと作りやすいです。できた画像は JPG にして <code>images</code> フォルダへ（ファイル名は英小文字で）。</p>
+  <details class="yodan">
+    <summary>☕ 余談：OGP は誰が決めたルール？</summary>
+    <p>OGP は <strong>2010年に Facebook が発表した</strong>ルールです。もともとは「Facebook でシェアされた時の見え方」を決めるためのものでしたが、便利なので X・LINE・Discord・Slack など、ほとんどの SNS やチャットが同じ <code>og:</code> のタグを読むようになりました。</p>
+    <p>正式な説明書は <a href="https://ogp.me/">ogp.me（The Open Graph protocol）</a>にあります（英語）。<code>og:image:width</code> や <code>og:locale</code> など、教科書にない項目もたくさんのっています。<code>property="og:…"</code> という書き方の <code>og</code> は Open Graph の頭文字です。</p>
+  </details>
 
   <!-- ===================================================== -->
-  <h2 id="task">7. 課題：新しいリポジトリ「ch07」に、おすすめスポットのページを作る</h2>
-  <p><strong>テーマ：「わたしのおすすめスポット」</strong>。自分のおすすめの場所（お店・観光地・地元の好きな場所など）を紹介するページを作ります。<strong>地図・動画・お問い合わせフォーム・OGP</strong> の入った1ページです（教科書 7-1 の「お問い合わせページ」にあたります）。</p>
+  <h2 id="task">10. 課題：新しいリポジトリ「ch07」に、おすすめスポットのページを作る</h2>
+  <p><strong>テーマ：「わたしのおすすめスポット」</strong>。自分のおすすめの場所（お店・観光地・地元の好きな場所など）を紹介するページを作ります。<strong>背景画像・地図・動画・お問い合わせ・OGP</strong> の入った1ページです（教科書 7-1 の「お問い合わせページ」にあたります）。</p>
   <p>▶ <a href="demo/media-sample/" target="_blank" rel="noopener">見本ページを開く（demo/media-sample/）</a>　PC とスマホの幅（開発ツールの <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で見てみよう</p>
 
   <h3 id="rules">必ず入れるもの</h3>
@@ -224,10 +447,11 @@
     <thead><tr><th></th><th>内容</th></tr></thead>
     <tbody>
       <tr><td>リポジトリ</td><td>新しく <strong><code>ch07</code></strong>（Public）を作り、GitHub Pages で公開する</td></tr>
+      <tr><td>背景画像</td><td>ページ上部（ヘッダー）に背景画像。<strong>CSS は自分で書く</strong>（3章・教科書 p.277）</td></tr>
       <tr><td>紹介文</td><td>その場所の名前と、おすすめの理由</td></tr>
-      <tr><td>地図</td><td>Google マップの埋め込み（その場所）</td></tr>
+      <tr><td>地図</td><td>Google マップの埋め込み（その場所）。住所などの表を隣に置くとなおよい</td></tr>
       <tr><td>動画</td><td>その場所や、関係のある YouTube 動画の埋め込み（公式チャンネルの動画がおすすめ）。下に動画の出どころを書く</td></tr>
-      <tr><td>フォーム</td><td>お問い合わせフォーム（03-form で作ったものを持ってきてOK）</td></tr>
+      <tr><td>お問い合わせ</td><td>お問い合わせフォーム（03-form で作ったものを持ってきてOK）。<code>mailto</code> のボタンもあるとなおよい</td></tr>
       <tr><td>レスポンシブ</td><td>スマホの幅で、地図と動画がはみ出さない</td></tr>
       <tr><td>OGP</td><td><code>og:title</code>・<code>og:description</code>・<code>og:url</code>・<code>og:image</code>・<code>twitter:card</code></td></tr>
     </tbody>
@@ -243,7 +467,15 @@ code .</code></pre></div>
   <p>GitHub に <code>ch07</code>（Public・README なし）を作り、<code>index.html</code> を書いたら最初の push まで（手順は <a href="tile-site.html#step1">tile-site の STEP 1</a> と同じ。<code>tile-site</code> を <code>ch07</code> に読みかえる）。最後に Settings → Pages で公開します。</p>
 
   <h3 id="step2">STEP 2. ページを作る</h3>
-  <p><strong>見本のコードをもとに作ってOK</strong>です。「★」の場所を自分のおすすめスポットに変えていきましょう。もちろん、ゼロから書いてもOK。</p>
+  <p><strong>見本のコードをもとに作ってOK</strong>です。「★」の場所を自分のおすすめスポットに変えていきましょう。もちろん、ゼロから書いてもOK。ただし <strong>★⑦（背景画像）は穴埋め</strong>です。自分で書きましょう。</p>
+  <p>フォルダの形は、見本と同じなら次のとおりです（画像は <code>images</code> フォルダへ）。</p>
+  <div class="code-frame"><span class="code-name">フォルダの形</span><pre><code>ch07/
+├── index.html
+├── thanks.html
+├── style.css
+└── images/
+    ├── cover.webp   ← ヘッダーの背景画像（★⑦）
+    └── ogp.jpg      ← OGP 画像（★⑥）</code></pre></div>
   <div class="code-frame"><span class="code-name">index.html（見本）</span><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
 &lt;head&gt;
@@ -252,7 +484,7 @@ code .</code></pre></div>
   &lt;title&gt;わたしのおすすめスポット：首里城公園&lt;/title&gt;
   &lt;meta name="description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。"&gt;
 
-  &lt;!-- ★⑤ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く --&gt;
+  &lt;!-- ★⑥ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く --&gt;
   &lt;meta property="og:title" content="わたしのおすすめスポット：首里城公園"&gt;
   &lt;meta property="og:description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。"&gt;
   &lt;meta property="og:type" content="website"&gt;
@@ -264,7 +496,7 @@ code .</code></pre></div>
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;!-- ★① スポットの名前と紹介文を、自分のおすすめの場所に変える --&gt;
+  &lt;!-- ★① スポットの名前を、自分のおすすめの場所に変える（背景画像は ★⑦ で CSS から） --&gt;
   &lt;header class="site-header"&gt;
     &lt;h1&gt;わたしのおすすめスポット&lt;/h1&gt;
     &lt;p&gt;首里城公園（那覇市）&lt;/p&gt;
@@ -277,10 +509,18 @@ code .</code></pre></div>
     &lt;/section&gt;
 
     &lt;section&gt;
-      &lt;h2&gt;地図&lt;/h2&gt;
-      &lt;!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る --&gt;
-      &lt;div class="map"&gt;
-        &lt;iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"&gt;&lt;/iframe&gt;
+      &lt;h2&gt;場所と地図&lt;/h2&gt;
+      &lt;!-- PC では「表」と「地図」が横並び、スマホでは縦並び（CSS の @media） --&gt;
+      &lt;div class="location"&gt;
+        &lt;table class="info"&gt;
+          &lt;tr&gt;&lt;th&gt;住所&lt;/th&gt;&lt;td&gt;沖縄県那覇市首里金城町1-2&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;th&gt;アクセス&lt;/th&gt;&lt;td&gt;ゆいレール「首里駅」から歩いて約15分&lt;/td&gt;&lt;/tr&gt;
+          &lt;tr&gt;&lt;th&gt;開園時間&lt;/th&gt;&lt;td&gt;&lt;a href="https://www.oki-park.jp/shurijo/"&gt;公式サイト&lt;/a&gt;で確認&lt;/td&gt;&lt;/tr&gt;
+        &lt;/table&gt;
+        &lt;!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る --&gt;
+        &lt;div class="map"&gt;
+          &lt;iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"&gt;&lt;/iframe&gt;
+        &lt;/div&gt;
       &lt;/div&gt;
     &lt;/section&gt;
 
@@ -308,6 +548,9 @@ code .</code></pre></div>
 
         &lt;button type="submit"&gt;送信する&lt;/button&gt;
       &lt;/form&gt;
+
+      &lt;!-- ★⑤ mailto：押すとメールアプリが開く。example.com は「例」専用のドメインなので、実際には届かない --&gt;
+      &lt;p class="mail"&gt;メールでも受け付けています：&lt;a class="btn" href="mailto:info@example.com?subject=おすすめスポットについて"&gt;メールで問い合わせる&lt;/a&gt;&lt;/p&gt;
     &lt;/section&gt;
   &lt;/main&gt;
 
@@ -316,7 +559,7 @@ code .</code></pre></div>
   &lt;/footer&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
-  <div class="code-frame"><span class="code-name">style.css（見本）</span><pre><code>:root {
+  <div class="code-frame"><span class="code-name">style.css（見本・★⑦ は穴埋め）</span><pre><code>:root {
   --main-color: #b91c1c;   /* 首里城の赤 */
   --bg-color: #fff8f0;
   --text-color: #222222;
@@ -336,16 +579,23 @@ body {
 
 .site-header,
 .site-footer {
-  background: var(--main-color);
+  background-color: var(--main-color);
   color: #ffffff;
   text-align: center;
   padding: 24px 16px;
 }
 .site-header h1 {
   margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2.2rem); /* 画面が狭いほど小さく */
 }
 .site-header p {
   margin: 4px 0 0;
+}
+
+/* ★⑦ 穴埋め：ヘッダーに背景画像（images/cover.webp）を設定してみよう
+   ここは自分で書く！ ヒントは教科書 p.277（7-2「CSSで装飾しよう」） */
+.site-header {
+
 }
 
 .container {
@@ -359,8 +609,25 @@ h2 {
   padding-left: 10px;
 }
 
+/* ===== 場所の表 ===== */
+.info {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.info th,
+.info td {
+  border-bottom: 1px solid #e5d5c5;
+  padding: 8px;
+  text-align: left;
+  vertical-align: top;
+}
+.info th {
+  white-space: nowrap;
+}
+
 /* ===== 埋め込み（iframe）をレスポンシブにする ===== */
-/* ★⑥ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
+/* ★⑧ width="600" のままだと、スマホで画面からはみ出す。幅は 100%、高さは比率で決める */
 .map iframe,
 .video iframe {
   display: block;
@@ -393,7 +660,9 @@ h2 {
   border: 1px solid #cccccc;
   border-radius: 4px;
 }
-.contact button {
+.contact button,
+.btn {
+  display: inline-block;
   margin-top: 16px;
   padding: 10px 32px;
   font-size: 1em;
@@ -402,6 +671,25 @@ h2 {
   border: none;
   border-radius: 4px;
   cursor: pointer;
+  text-decoration: none;
+}
+.mail {
+  margin-top: 24px;
+}
+
+/* ===== PC（幅 800px 以上）では、表と地図を横並びに ===== */
+@media (min-width: 800px) {
+  .location {
+    display: flex;
+    gap: 4%;
+    align-items: flex-start;
+  }
+  .info {
+    width: 32%;
+  }
+  .map {
+    width: 64%;
+  }
 }</code></pre></div>
   <div class="code-frame"><span class="code-name">thanks.html（見本）</span><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
@@ -425,11 +713,13 @@ h2 {
     <thead><tr><th>目印</th><th>変えること</th></tr></thead>
     <tbody>
       <tr><td>★①</td><td>スポットの名前と紹介文（<code>title</code> と <code>description</code> も）</td></tr>
-      <tr><td>★②</td><td>Google マップで<strong>自分のスポット</strong>を開いて「地図を埋め込む」→ 見本の <code>&lt;iframe&gt;</code> と入れかえる</td></tr>
+      <tr><td>★②</td><td>Google マップで<strong>自分のスポット</strong>を開いて「地図を埋め込む」→ 見本の <code>&lt;iframe&gt;</code> と入れかえる。隣の表（住所など）も自分のスポットに</td></tr>
       <tr><td>★③</td><td>YouTube で<strong>自分のスポットの動画</strong>を探して「埋め込む」→ 入れかえる。下の出どころも直す</td></tr>
       <tr><td>★④</td><td>フォームの項目を自分のページに合わせる（03-form のフォームと入れかえてもOK）</td></tr>
-      <tr><td>★⑤</td><td>OGP の中身を、<strong>自分の URL</strong>（<code>https://自分のユーザー名.github.io/ch07/</code>）と自分の画像に</td></tr>
-      <tr><td>★⑥</td><td>スマホの幅（開発ツール）で地図と動画がはみ出さないか確かめる。<code>aspect-ratio</code> の数字を変えるとどうなる？</td></tr>
+      <tr><td>★⑤</td><td>mailto のボタン。件名（<code>subject</code>）を自分のページに合わせる。宛先は <code>example.com</code> のままでOK</td></tr>
+      <tr><td>★⑥</td><td>OGP の中身を、<strong>自分の URL</strong>（<code>https://自分のユーザー名.github.io/ch07/</code>）と自分の画像に</td></tr>
+      <tr><td>★⑦</td><td><strong>穴埋め</strong>：ヘッダーに背景画像を設定する。ヒントは<a href="#cover">3章</a>と教科書 p.277</td></tr>
+      <tr><td>★⑧</td><td>スマホの幅（開発ツール）で地図と動画がはみ出さないか確かめる。<code>aspect-ratio</code> の数字を変えるとどうなる？ PC の幅で表と地図が横に並ぶ？</td></tr>
     </tbody>
   </table></div>
 
@@ -438,9 +728,10 @@ h2 {
 git commit -m "おすすめスポットのページを作った"
 git push</code></pre></div>
   <ul>
-    <li>公開ページ（<code>https://自分のユーザー名.github.io/ch07/</code>）で、地図と動画が表示されるか</li>
+    <li>公開ページ（<code>https://自分のユーザー名.github.io/ch07/</code>）で、背景画像・地図・動画が表示されるか</li>
     <li>スマホでも開いて、はみ出さないか</li>
     <li>公開ページの URL を、<strong>自分だけの LINE（Keep メモ）や Discord</strong> に貼って、カードが出るか（OGP が効いているか）</li>
+    <li>余裕があれば、<a href="#devtools">2章</a>の方法で、自分のページがどこと通信しているか見てみる</li>
   </ul>
   <p class="note">地図や動画は、<strong>自分の PC で <code>index.html</code> を直接開いた時（<code>file://</code>）は表示されないことがあります</strong>。GitHub Pages で公開した URL（<code>https://</code>）で確かめましょう。</p>
 
@@ -455,6 +746,7 @@ git push</code></pre></div>
 
   <h3 id="check">提出前のチェックリスト</h3>
   <ul>
+    <li>ヘッダーに<strong>背景画像</strong>が出ていて、文字が読める</li>
     <li>地図に<strong>自分のスポット</strong>が表示される（見本の首里城のままになっていない）</li>
     <li>動画が再生できる。下に動画の出どころが書いてある</li>
     <li>フォームの部品に <code>name</code> と <code>label</code> がある</li>
@@ -464,8 +756,24 @@ git push</code></pre></div>
   </ul>
 
   <h3 id="extra">できた人は挑戦</h3>
+  <h4 id="mymaps">① Google マイマップで、地図をカスタマイズしよう（教科書 7-10）</h4>
+  <p>ふつうの Google マップの埋め込みは見た目を変えられませんが、<strong>Google マイマップ</strong>を使うと、ピンのアイコンや地図の色を<strong>コードを書かずに</strong>変えられます。</p>
   <ol>
-    <li><strong>SNS の埋め込み</strong>：そのスポットの公式アカウントの X のポストを、<a href="https://publish.x.com/">X Publish</a> で埋め込む</li>
+    <li><a href="https://www.google.com/maps/d/">Google マイマップ</a>を開き、<strong>「＋新しい地図を作成」</strong></li>
+    <li>「無題の地図」を押して、<strong>地図のタイトルと説明</strong>を書いて保存</li>
+    <li>上の検索欄で場所を検索 → ふき出しの<strong>「地図に追加」</strong></li>
+    <li>ふき出しの<strong>「スタイル」（バケツのアイコン）</strong>で、ピンの色や形を変える。「他のアイコン」→「カスタム アイコン」で<strong>自分の画像</strong>にもできる（ChatGPT で作ったアイコンでもOK）</li>
+    <li>左の<strong>「基本地図」</strong>の▼で、地図全体の見た目を9種類から選ぶ（教科書は「シンプルな地図」）</li>
+    <li><strong>「共有」</strong>で「このリンクを知っている人なら誰でも表示できる」と「インターネットで検索しているユーザーにこの地図を公開する」を<strong>オン</strong>にする（オフのままだと、埋め込んでも誰にも見えない）</li>
+    <li>タイトル右の<strong>「⋮」→「自分のサイトに埋め込む」</strong>でコードをコピーし、★② の地図と入れかえる</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">もらえるコードの形（教科書 p.304）</span><pre><code>&lt;iframe src="https://www.google.com/maps/d/embed?mid=…" width="640" height="480"&gt;&lt;/iframe&gt;</code></pre></div>
+  <p class="note">URL が <code>/maps/embed</code> ではなく <code>/maps/<strong>d</strong>/embed?mid=…</code> になっているのが、マイマップのしるしです。<code>mid</code> が地図の ID。幅と高さは8章と同じく CSS でレスポンシブにしましょう。学校のアカウントで「公開」が選べない時は、先生に相談してください。</p>
+
+  <h4 id="extra-more">② そのほかの挑戦</h4>
+  <ol>
+    <li><strong>SNS の埋め込み</strong>：そのスポットの公式アカウントの X のポストや Instagram の投稿を埋め込む（6章）</li>
+    <li><strong>PC では横長の背景画像に切りかえる</strong>：<code>@media (min-width: 800px)</code> の中で、背景画像を横長のものに変える（教科書 p.295）</li>
     <li><strong>本当に届くお問い合わせフォーム</strong>：Google フォームで問い合わせフォームを作り、「送信」→「&lt;&gt;（埋め込む）」のコードで埋め込む。GitHub Pages では受け取れなかったフォームの中身が、<strong>Google フォームなら本当に届く</strong></li>
     <li><strong>おすすめスポットを増やす</strong>：2つ目・3つ目のスポットを、tile-site のようにタイルで並べる</li>
     <li><strong>ファビコン</strong>：ブラウザのタブに出る小さいアイコンを付ける</li>
@@ -473,10 +781,12 @@ git push</code></pre></div>
 
   <h2 id="ref">参考</h2>
   <ul>
-    <li><a href="https://support.google.com/youtube/answer/171780?hl=ja">YouTube ヘルプ：動画と再生リストを埋め込む</a></li>
-    <li><a href="https://developers.facebook.com/docs/plugins/page-plugin">Facebook：ページプラグイン</a> ／ <a href="https://publish.x.com/">X Publish</a></li>
-    <li><a href="https://ogp.me/">The Open Graph protocol（OGP の仕様）</a></li>
-    <li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN：&lt;iframe&gt;</a> ／ <a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/aspect-ratio">MDN：aspect-ratio</a></li>
+    <li>教科書『1冊ですべて身につくHTML &amp; CSSとWebデザイン入門講座』CHAPTER07（p.269〜304）</li>
+    <li><a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN：&lt;iframe&gt;</a> ／ <a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/aspect-ratio">MDN：aspect-ratio</a> ／ <a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Properties/background-image">MDN：background-image</a></li>
+    <li><a href="https://support.google.com/youtube/answer/171780?hl=ja">YouTube ヘルプ：動画と再生リストを埋め込む</a> ／ <a href="https://developers.google.com/youtube/player_parameters">YouTube プレーヤーのパラメータ</a></li>
+    <li><a href="https://publish.x.com/">X Publish</a> ／ <a href="https://developers.facebook.com/docs/plugins/page-plugin">Facebook：ページプラグイン</a> ／ <a href="https://developers.facebook.com/tools/debug/">Meta：シェアデバッガー</a></li>
+    <li><a href="https://ogp.me/">The Open Graph protocol（OGP の仕様）</a> ／ <a href="https://gihyo.jp/article/2022/08/twitter-card-validator-preview-removal">gihyo.jp：Twitter、Card Validator からプレビュー機能を削除（2022年8月）</a></li>
+    <li><a href="https://developer.chrome.com/docs/devtools/network?hl=ja">Chrome DevTools：ネットワーク アクティビティを検査する</a></li>
     <li><a href="form-basics.html">フォームのしくみと、お問い合わせフォームを作ろう（03-form）</a></li>
   </ul>
 </main>

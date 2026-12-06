@@ -6,7 +6,7 @@
   <title>わたしのおすすめスポット：首里城公園</title>
   <meta name="description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。">
 
-  <!-- ★⑤ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く -->
+  <!-- ★⑥ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く -->
   <meta property="og:title" content="わたしのおすすめスポット：首里城公園">
   <meta property="og:description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。">
   <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- ★① スポットの名前と紹介文を、自分のおすすめの場所に変える -->
+  <!-- ★① スポットの名前を、自分のおすすめの場所に変える（背景画像は ★⑦ で CSS から） -->
   <header class="site-header">
     <h1>わたしのおすすめスポット</h1>
     <p>首里城公園（那覇市）</p>
@@ -31,10 +31,18 @@
     </section>
 
     <section>
-      <h2>地図</h2>
-      <!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る -->
-      <div class="map">
-        <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"></iframe>
+      <h2>場所と地図</h2>
+      <!-- PC では「表」と「地図」が横並び、スマホでは縦並び（CSS の @media） -->
+      <div class="location">
+        <table class="info">
+          <tr><th>住所</th><td>沖縄県那覇市首里金城町1-2</td></tr>
+          <tr><th>アクセス</th><td>ゆいレール「首里駅」から歩いて約15分</td></tr>
+          <tr><th>開園時間</th><td><a href="https://www.oki-park.jp/shurijo/">公式サイト</a>で確認</td></tr>
+        </table>
+        <!-- ★② Google マップ →「共有」→「地図を埋め込む」→「HTML をコピー」して、ここに貼る -->
+        <div class="map">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"></iframe>
+        </div>
       </div>
     </section>
 
@@ -62,6 +70,9 @@
 
         <button type="submit">送信する</button>
       </form>
+
+      <!-- ★⑤ mailto：押すとメールアプリが開く。example.com は「例」専用のドメインなので、実際には届かない -->
+      <p class="mail">メールでも受け付けています：<a class="btn" href="mailto:info@example.com?subject=おすすめスポットについて">メールで問い合わせる</a></p>
     </section>
   </main>
 

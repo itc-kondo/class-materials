@@ -420,6 +420,12 @@ details.quiz summary { cursor: pointer; font-weight: 700; }
 details.quiz[open] summary { margin-bottom: 8px; }
 details.quiz p { margin: 0; }
 
+/* 余談（開くと裏側の話が読める） */
+details.yodan { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 1.4em; }
+details.yodan > summary { cursor: pointer; font-weight: 700; color: var(--muted); }
+details.yodan[open] > summary { margin-bottom: 10px; color: inherit; }
+details.yodan > :last-child { margin-bottom: 0; }
+
 /* ---------- 目次（右） ---------- */
 .side { position: sticky; top: 24px; min-width: 0; max-height: calc(100vh - 48px); overflow-y: auto; }
 .toc { font-size: 14px; line-height: 1.55; }
