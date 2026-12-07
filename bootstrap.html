@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>フレームワークってなに？ ― Bootstrap 入門</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class" class="active">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fbootstrap.html&amp;text=%E3%83%95%E3%83%AC%E3%83%BC%E3%83%A0%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A3%E3%81%A6%E3%81%AA%E3%81%AB%EF%BC%9F%20%E2%80%95%20Bootstrap%20%E5%85%A5%E9%96%80" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fbootstrap.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/bootstrap.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>フレームワークってなに？ ― Bootstrap で「クラスを付けるだけ」のページづくり（課題 bootstrap-spot）</h1></div>
+  <ul class="tags"><li>Bootstrap</li><li>フレームワーク</li><li>CSS</li><li>グリッド</li><li>CDN</li><li>課題</li></ul>
+  <p class="article-dates"><span>投稿日 2026年12月7日</span></p>
+
+  <p class="note">今日から <strong>Bootstrap（ブートストラップ）</strong>を使います。この資料でやること：<br>
+  ① そもそも<strong>フレームワーク</strong>ってなに？（ライブラリとの違い）　② <strong>Bootstrap</strong> とは（歴史・どれくらい使われている？）<br>
+  ③ <strong>どう便利？</strong> 弱点は？（CH07 のページと CSS の量を比べる）　④ 【復習】<strong>CDN から読みこむ</strong>しくみと <code>integrity</code><br>
+  ⑤ はじめの1枚（<strong>スターターテンプレート</strong>）　⑥ <strong>グリッド</strong>（12マスとブレークポイント）　⑦ <strong>ユーティリティ</strong>（<code>m-3</code>・<code>ratio</code> など）<br>
+  ⑧ <strong>コンポーネント</strong>（ナビ・カード・フォーム）　⑨ <strong>自分の色にする</strong>（カスタマイズ）　⑩ 開発ツールで<strong>中身をのぞく</strong><br>
+  ⑪ 課題：CH07 の「おすすめスポット」を <strong>Bootstrap で作り直す</strong>（<code>bootstrap-spot</code>）</p>
+  <p class="note">CH07 と同じく、<strong>「☕ 余談」</strong>は開くと「そのしくみは、そもそもどこで決まっているの？」という裏側の話が読めます。課題には必要ないので、気になった所だけどうぞ。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="what">1. フレームワークってなに？</h2>
+  <p><strong>フレームワーク（framework）</strong>は、直訳すると<strong>「枠組み・骨組み」</strong>です。プログラミングでは、<strong>よく使う部品と「こう書けば動く」という決まりごとを、ひとまとめにしたもの</strong>を言います。</p>
+  <p>家づくりにたとえると、こうなります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>家づくりでいうと</th><th>Web ページでいうと</th></tr></thead>
+    <tbody>
+      <tr><td><strong>ぜんぶ自分で</strong></td><td>木を切って、柱もドアも窓も自分で作る</td><td>CH04〜07 でやってきたこと。CSS を1行ずつ自分で書く</td></tr>
+      <tr><td><strong>ライブラリ</strong></td><td>ホームセンターで<strong>ドアや窓（部品）</strong>を買ってきて、自分の好きな所に付ける</td><td>必要な所で、自分から部品を呼び出して使う</td></tr>
+      <tr><td><strong>フレームワーク</strong></td><td>ハウスメーカーの<strong>「骨組み」と「建て方のルール」</strong>に沿って建てる。間取りや壁紙は選べる</td><td>決められた書き方（クラス名・HTML の形）に沿って書くと、<strong>あとはフレームワークが動かしてくれる</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>ポイントは<strong>「だれが主導権を持っているか」</strong>です。ライブラリは<strong>自分が</strong>部品を呼び出します。フレームワークは<strong>フレームワークが</strong>全体の流れを決めていて、自分はルールに沿って「空いている所」を埋めます。</p>
+  <p>フレームワークは、Web 以外にも、いろいろな言語にあります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>言語・分野</th><th>代表的なフレームワーク</th><th>何をしてくれる？</th></tr></thead>
+    <tbody>
+      <tr><td>CSS（見た目）</td><td><strong>Bootstrap</strong>・Tailwind CSS</td><td>レイアウト・ボタン・フォームなどの見た目</td></tr>
+      <tr><td>JavaScript（画面の動き）</td><td>React・Vue.js・Next.js</td><td>ボタンを押したら画面が変わる…などの「動く画面」</td></tr>
+      <tr><td>Java（サーバー）</td><td>Spring Boot</td><td>フォームから送られたデータを受け取る、データベースにしまう</td></tr>
+      <tr><td>Python（サーバー）</td><td>Django・Flask</td><td>同上</td></tr>
+      <tr><td>PHP・Ruby（サーバー）</td><td>Laravel・Ruby on Rails</td><td>同上</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">03-form で、フォームの送り先（<code>action</code>）には「受け取るプログラム」が必要だという話をしました。そのプログラムを作る時に使うのが、下の3行のような<strong>サーバー側のフレームワーク</strong>です。今日の Bootstrap は、いちばん上の<strong>「見た目」のフレームワーク</strong>です。</p>
+
+  <details class="yodan">
+    <summary>☕ 余談：「主導権が逆になる」には名前がある（制御の反転）／Bootstrap の中で本当に起きていること</summary>
+    <p>ライブラリとフレームワークの違いは、昔から<strong>「制御の反転（Inversion of Control）」</strong>という言葉で説明されます。ソフトウェアの本で有名なマーティン・ファウラーが <a href="https://martinfowler.com/bliki/InversionOfControl.html">InversionOfControl</a> という記事で、ライブラリは「自分が呼ぶ」、フレームワークは「フレームワークが自分のコードを呼ぶ」ところが違う、と書いています。映画のオーディションの決まり文句から<strong>「ハリウッドの原則（Don't call us, we'll call you．こちらから連絡します）」</strong>と呼ぶこともあります。</p>
+    <p>Bootstrap にも、これがそのまま入っています。課題の見本で、スマホの ☰ ボタンを押すとメニューが開きますが、<strong>自分では JavaScript を1行も書いていません</strong>。書いたのは HTML の<strong>目印</strong>だけです。</p>
+    <div class="code-frame"><span class="code-name">自分が書いたもの（HTML の目印だけ）</span><pre><code>&lt;button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"&gt;…&lt;/button&gt;</code></pre></div>
+    <p>この目印を見て動いているのが、Bootstrap の中にある <a href="https://github.com/twbs/bootstrap/blob/v5.3.9/js/src/collapse.js">js/src/collapse.js</a> です（Bootstrap 5.3.9 の本物のソースコードから抜き出し）。</p>
+    <div class="code-frame"><span class="code-name">twbs/bootstrap v5.3.9：js/src/collapse.js（43行目・280〜289行目）</span><pre><code>const SELECTOR_DATA_TOGGLE = '[data-bs-toggle="collapse"]'
+…
+EventHandler.on(document, EVENT_CLICK_DATA_API, SELECTOR_DATA_TOGGLE, function (event) {
+  // preventDefault only for &lt;a&gt; elements (which change the URL) not inside the collapsible element
+  if (event.target.tagName === 'A' || (event.delegateTarget &amp;&amp; event.delegateTarget.tagName === 'A')) {
+    event.preventDefault()
+  }
+
+  for (const element of SelectorEngine.getMultipleElementsFromSelector(this)) {
+    Collapse.getOrCreateInstance(element, { toggle: false }).toggle()
+  }
+})</code></pre></div>
+    <p>読み方：「ページのどこかで、<code>data-bs-toggle="collapse"</code> が付いた物がクリックされたら、<code>data-bs-target</code> に書かれた物（<code>#menu</code>）の開け閉め（<code>toggle()</code>）をする」。<strong>自分は目印を置いただけで、呼び出しているのは Bootstrap</strong>。これが「制御の反転」です。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="bootstrap">2. Bootstrap とは</h2>
+  <p><strong>Bootstrap</strong> は、<strong>CSS（と少しの JavaScript）のフレームワーク</strong>です。HTML に決められた<strong>クラス名</strong>を付けるだけで、レイアウト・ボタン・フォーム・ナビゲーションなどの見た目が整い、<strong>スマホ対応（レスポンシブ）</strong>もしてくれます。<strong>無料（MIT ライセンス）</strong>で、商用のサイトにも使えます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>いつ</th><th>できごと</th></tr></thead>
+    <tbody>
+      <tr><td>2010年</td><td>Twitter（今の X）社のデザイナーと開発者（Mark Otto さん・Jacob Thornton さん）が、社内の道具の見た目をそろえるために作り始める（最初の名前は「Twitter Blueprint」）</td></tr>
+      <tr><td>2011年8月19日</td><td>オープンソースとして公開（v1）</td></tr>
+      <tr><td>2012年</td><td>v2：スマホ対応（レスポンシブ）が「おまけ」で付く</td></tr>
+      <tr><td>2013年8月</td><td>v3：<strong>スマホを先に考える（モバイルファースト）</strong>作りに書き直し</td></tr>
+      <tr><td>2018年1月</td><td>v4：レイアウトを <strong>Flexbox</strong> に（CH07 の 7-8 で使った <code>display: flex</code> と同じしくみ）</td></tr>
+      <tr><td>2021年5月</td><td>v5：jQuery（昔よく使われた JavaScript のライブラリ）が<strong>なくても動く</strong>ように</td></tr>
+      <tr><td>2026年11月</td><td><strong>v5.3.9</strong>（この資料で使う、いまの最新版）。次の v6 は、まだテスト版（alpha）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">歴史は Bootstrap 公式の <a href="https://getbootstrap.com/docs/5.3/about/overview/">About</a> と、GitHub の <a href="https://github.com/twbs/bootstrap/releases">リリース一覧</a>から。<strong>GitHub のスターは約17.5万</strong>（2026年12月7日）で、GitHub 全体でも有数の人気プロジェクトです。</p>
+  <p><strong>どれくらい使われている？</strong>　Web サイトの技術を調べている W3Techs の調査では、<strong>世界の Web サイトの 12.5%</strong> が Bootstrap を使っていて、<strong>CSS フレームワークを使っているサイトの約4分の3（74.9%）が Bootstrap</strong> でした（<a href="https://w3techs.com/technologies/overview/css_framework">W3Techs</a>・2026年12月7日）。</p>
+  <p class="note">ただし数え方には限界があります。たとえば <strong>Tailwind CSS</strong> は、この調査では 0.3% ですが、開発者のあいだではとても人気があります。Tailwind は「使ったクラスだけを集めた CSS」を自分のサイト用に作る方式なので、外から見て「Tailwind を使っている」と見分けにくい、という事情もあります。<strong>統計は「何を・どう数えたか」とセットで読みましょう。</strong></p>
+
+  <!-- ===================================================== -->
+  <h2 id="merit">3. どう便利？ 弱点は？</h2>
+  <p>CH07 の課題の見本ページ（首里城）を、<strong>Bootstrap で作り直してみました</strong>。中身（地図・動画・フォーム）は同じです。</p>
+  <p>▶ <a href="demo/media-sample/" target="_blank" rel="noopener">CH07 の見本（自分で CSS を書いた版）</a>　▶ <a href="demo/bootstrap-sample/" target="_blank" rel="noopener"><strong>Bootstrap 版の見本</strong></a></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>CH07 の見本</th><th>Bootstrap 版</th></tr></thead>
+    <tbody>
+      <tr><td>自分で書いた CSS（空行・コメントを除く）</td><td><strong>118行</strong></td><td><strong>20行</strong>（色と背景画像だけ）</td></tr>
+      <tr><td>スマホのメニュー（☰）</td><td>なし（作るなら JavaScript を自分で書く）</td><td>あり（JavaScript は0行）</td></tr>
+      <tr><td>PC で表と地図を横に並べる</td><td><code>@media</code> ＋ <code>display: flex</code> ＋ <code>width: 32%</code> / <code>64%</code> を自分で</td><td><code>class="col-md-4"</code> / <code>class="col-md-8"</code> と書くだけ</td></tr>
+      <tr><td>地図・動画を 16:9 や 4:3 に</td><td><code>aspect-ratio</code> を自分で</td><td><code>class="ratio ratio-16x9"</code></td></tr>
+      <tr><td>フォームの見た目</td><td>枠線・余白・角丸を自分で</td><td><code>class="form-control"</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>こうして見ると、便利なところと、気をつけるところは次のとおりです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>便利なところ</th><th>気をつけるところ</th></tr></thead>
+    <tbody>
+      <tr><td><strong>速く作れる</strong>。CSS をほとんど書かずに、それなりに整ったページになる</td><td><strong>みんな似た見た目</strong>になりがち（「いかにも Bootstrap」と言われる）。自分らしさは色・画像・余白で足す</td></tr>
+      <tr><td><strong>スマホ対応が最初から入っている</strong>。たくさんの機種・ブラウザで確かめられている</td><td><strong>使わない部品まで読みこむ</strong>。CSS は約 232KB（圧縮して送ると約31KB）。今回のページで使うのはごく一部</td></tr>
+      <tr><td><strong>チームで書き方がそろう</strong>。<code>btn btn-primary</code> を見れば、だれでも「ボタンだ」と分かる</td><td><strong>クラス名を覚える</strong>必要がある。最初は公式ドキュメントを見ながら書くことになる</td></tr>
+      <tr><td><strong>説明書（ドキュメント）と例がたくさん</strong>ある。困った時に検索すれば、だいたい答えが見つかる</td><td><strong>CSS が分からないと、思いどおりに直せない</strong>。Bootstrap の中身も、結局はふつうの CSS（<a href="#devtools">10章</a>）</td></tr>
+      <tr><td>アクセシビリティ（読み上げソフトへの配慮など）も考えて作られている</td><td><strong>バージョンが上がると書き方が変わる</strong>ことがある（v4 → v5 でクラス名がいくつか変わった）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn"><strong>「Bootstrap を使えば CSS は勉強しなくていい」わけではありません。</strong>むしろ逆で、CH04〜07 で CSS を自分で書いてきたから、Bootstrap が<strong>裏で何をしてくれているか</strong>が分かります。この資料では、ところどころで「Bootstrap の中身の CSS」と、これまで自分で書いた CSS を見比べます。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="cdn">4. 【復習】Bootstrap はどこから来る？（CDN と integrity）</h2>
+  <p>Bootstrap を使うには、<strong>Bootstrap の CSS と JavaScript のファイル</strong>を読みこみます。いちばん簡単なのは、<strong>CDN（シー・ディー・エヌ）</strong>から読みこむ方法です。CDN は、よく使われるファイルを<strong>世界中のサーバーに置いて配ってくれるサービス</strong>で、Bootstrap の公式は <strong>jsDelivr</strong> という CDN を案内しています。</p>
+  <div class="code-frame"><span class="code-name">&lt;head&gt; の中（公式の書き方。そのままコピーして使う）</span><pre><code>&lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"&gt;</code></pre></div>
+  <p>CH07 の「裏側の通信」を思い出してください。iframe の地図と同じで、<strong>ブラウザが自分で cdn.jsdelivr.net まで取りに行きます</strong>。自分の GitHub Pages には、Bootstrap のファイルは1つも置いていません。</p>
+  <figure>
+    <svg viewBox="0 0 760 250" role="img" aria-label="ブラウザが GitHub Pages から index.html と style.css を受け取り、link と script に書かれた URL を見て jsDelivr から Bootstrap の CSS と JavaScript を取りに行く" font-size="12.5">
+      <defs><marker id="bh1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="30" y="20" width="130" height="40" rx="8" class="dg-main"/>
+      <text x="95" y="45" text-anchor="middle" font-weight="600" class="dg-ink">💻 ブラウザ</text>
+      <rect x="290" y="20" width="160" height="40" rx="8" class="dg-box"/>
+      <text x="370" y="45" text-anchor="middle" class="dg-ink">🐙 GitHub Pages</text>
+      <rect x="560" y="20" width="170" height="40" rx="8" class="dg-box"/>
+      <text x="645" y="45" text-anchor="middle" class="dg-ink">📦 cdn.jsdelivr.net</text>
+      <path d="M95 60V240M370 60V240M645 60V240" class="dg-line" stroke-dasharray="3 5" fill="none"/>
+      <text x="232" y="88" text-anchor="middle" class="dg-ink">① index.html をください</text>
+      <path d="M97 96H366" class="dg-line" marker-end="url(#bh1)"/>
+      <path d="M368 112H99" class="dg-line" stroke-dasharray="6 4" marker-end="url(#bh1)"/>
+      <text x="232" y="138" text-anchor="middle" class="dg-ink">② 自分の style.css・画像</text>
+      <path d="M97 146H366" class="dg-line" marker-end="url(#bh1)"/>
+      <text x="370" y="180" text-anchor="middle" class="dg-ink">③ &lt;link&gt; と &lt;script&gt; の URL を見て、Bootstrap の CSS・JS を取りに行く</text>
+      <path d="M97 190H641" class="dg-line" marker-end="url(#bh1)"/>
+      <path d="M643 206H99" class="dg-line" stroke-dasharray="6 4" marker-end="url(#bh1)"/>
+      <text x="370" y="232" text-anchor="middle" font-size="12" class="dg-quiet">届いたファイルの「指紋」を integrity と照らし合わせてから使う</text>
+    </svg>
+    <figcaption>Bootstrap のファイルは、自分のサーバーではなく CDN から直接ブラウザに届く</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>書いてあること</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><code>bootstrap@5.3.9</code></td><td><strong>バージョンを固定</strong>している。勝手に新しい版に変わって、ページが崩れるのを防ぐ（<code>@5</code> と書くと、5系の最新に自動で変わる）</td></tr>
+      <tr><td><code>bootstrap.min.css</code></td><td><code>.min</code> は<strong>「縮めた版」</strong>（minify）。改行や空白を消して小さくしてある。中身は同じ</td></tr>
+      <tr><td><code>integrity="sha384-…"</code></td><td>ファイルの<strong>「指紋」</strong>。届いたファイルから計算した指紋がこれと合わなければ、ブラウザは<strong>使わない</strong></td></tr>
+      <tr><td><code>crossorigin="anonymous"</code></td><td>よそのサーバー（CDN）のファイルの指紋を確かめるために必要な決まりごと。Cookie などは送らない</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>なぜ指紋が必要？</strong>　もし CDN が乗っ取られて、Bootstrap のファイルに悪いプログラムが混ぜられたら、それを読みこんでいる<strong>世界中のサイトが一度に</strong>やられてしまいます。<code>integrity</code> があれば、1文字でも中身が変わったファイルは、ブラウザがはねてくれます（これを <strong>SRI：サブリソース完全性</strong>と言います）。</p>
+
+  <h3 id="sri">やってみよう：指紋を自分で計算する・わざと壊してみる</h3>
+  <p>Ubuntu のターミナルで、CDN から Bootstrap の CSS をダウンロードして、指紋（SHA-384）を自分で計算してみましょう。</p>
+  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>curl -s https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css | openssl dgst -sha384 -binary | openssl base64 -A</code></pre></div>
+  <p><code>yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX</code> と出れば、公式に書いてある <code>integrity</code> と<strong>まったく同じ</strong>です（先生の PC でも一致しました）。</p>
+  <p>次に、自分のページの <code>integrity</code> の<strong>先頭の1文字</strong>だけ変えて（<code>yEPZ…</code> → <code>xEPZ…</code>）、ブラウザで開いてみます。Bootstrap の見た目が<strong>全部消え</strong>、開発ツールのコンソールに、こう出ます（Chrome での実際の表示）。</p>
+  <div class="code-frame"><span class="code-name">コンソール</span><pre><code>Failed to find a valid digest in the 'integrity' attribute for resource
+'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css'
+with computed SHA-384 integrity 'yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX'.
+The resource has been blocked.</code></pre></div>
+  <p class="note">「届いたファイルの指紋は <code>yEPZ…</code> だった。でも <code>integrity</code> に書いてある指紋と合わないので、使うのをやめた（blocked）」という意味です。試したら、<strong>必ず元に戻しましょう</strong>。<code>integrity</code> は手で打たず、<strong>公式のページからコピー</strong>するのが基本です。</p>
+
+  <details class="yodan">
+    <summary>☕ 余談：CDN を使わずに、自分のリポジトリに置いてもいい？</summary>
+    <p>いいです。<a href="https://getbootstrap.com/docs/5.3/getting-started/download/">公式のダウンロード</a>から zip を取ってきて、<code>css/bootstrap.min.css</code> などを自分のリポジトリに入れ、<code>href="css/bootstrap.min.css"</code> のように読みこめば、<strong>インターネットにつながっていなくても</strong>動きます（その時は <code>integrity</code> はなくても大丈夫）。</p>
+    <p>仕事では、<strong>npm</strong>（JavaScript の部品を管理する道具）で Bootstrap を入れて、使う部品だけを自分用にまとめる（ビルドする）ことが多いです。授業では、いちばん手軽な CDN を使います。</p>
+    <p><code>integrity</code> のくわしい説明は <a href="https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity">MDN：サブリソース完全性</a>、jsDelivr にある Bootstrap の全ファイルは <a href="https://www.jsdelivr.com/package/npm/bootstrap">jsDelivr：bootstrap</a> で見られます。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="starter">5. はじめの1枚（スターターテンプレート）</h2>
+  <p>Bootstrap 公式の<a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">「はじめに」</a>のページにある形を、日本語のページ用にしたものです。<strong>新しく Bootstrap のページを作る時は、まずこれをコピー</strong>しましょう。</p>
+  <div class="code-frame"><span class="code-name">starter.html</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;はじめての Bootstrap&lt;/title&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="container py-5"&gt;
+    &lt;h1&gt;こんにちは、Bootstrap！&lt;/h1&gt;
+    &lt;p class="lead"&gt;CSS を1行も書かずに、見た目が整いました。&lt;/p&gt;
+    &lt;button type="button" class="btn btn-primary"&gt;ボタン&lt;/button&gt;
+    &lt;button type="button" class="btn btn-outline-secondary"&gt;もう1つ&lt;/button&gt;
+    &lt;div class="alert alert-info mt-4"&gt;お知らせの枠も、クラスを付けるだけ。&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <p>▶ <a href="demo/bootstrap-sample/starter.html" target="_blank" rel="noopener">このスターターを動かしてみる</a></p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>場所</th><th>大事なこと</th></tr></thead>
+    <tbody>
+      <tr><td><code>&lt;meta name="viewport" …&gt;</code></td><td><strong>必ず入れる</strong>。ないと、スマホで PC 用の画面が小さく縮んで表示され、Bootstrap のスマホ対応が効かない（これまでの課題のページにも入れてきた1行）</td></tr>
+      <tr><td>Bootstrap の <code>&lt;link&gt;</code></td><td><code>&lt;head&gt;</code> の中。<strong>自分の CSS を足す時は、Bootstrap の「後」</strong>に書く（<a href="#custom">9章</a>）</td></tr>
+      <tr><td>Bootstrap の <code>&lt;script&gt;</code></td><td><strong><code>&lt;/body&gt;</code> の直前</strong>。ページの部品が全部できてから読みこむため。<code>bundle</code> 版は、ふきだし（ポップアップ）の位置を計算する部品（Popper）も入った全部入り</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <img src="img/bootstrap/starter-compare.webp" alt="左は Bootstrap なし：見出しと灰色のボタンだけの素っ気ない画面。右は同じ HTML に Bootstrap を読みこんだ画面：青いボタン、余白、水色のお知らせ枠がついている" width="1803" height="340" loading="lazy">
+    <figcaption>同じ HTML でも、Bootstrap の CSS を読みこむだけでここまで変わる（先生の PC で撮影）</figcaption>
+  </figure>
+
+  <!-- ===================================================== -->
+  <h2 id="grid">6. グリッド ― 画面を「12マス」に分けて並べる</h2>
+  <p>Bootstrap のいちばんの目玉が<strong>グリッド</strong>です。画面の横幅を<strong>12マス</strong>に分けて、「この箱は何マスぶん使う」をクラスで決めます。入れ物は必ず <strong><code>container</code> → <code>row</code> → <code>col</code></strong> の3段です。</p>
+  <div class="code-frame"><span class="code-name">グリッドの基本の形</span><pre><code>&lt;div class="container"&gt;          ← ① 外枠：画面の幅に合わせて、ちょうどいい横幅にしてくれる
+  &lt;div class="row"&gt;              ← ② 行：中の col を横に並べる（中身は display: flex）
+    &lt;div class="col-md-4"&gt;…&lt;/div&gt;   ← ③ 列：md（768px）以上の時、12マスのうち 4マス
+    &lt;div class="col-md-8"&gt;…&lt;/div&gt;   ←    12マスのうち 8マス（4 + 8 = 12）
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+  <p><strong><code>col-md-4</code> の読み方</strong>は「<strong>md</strong>（768px）<strong>以上の幅</strong>なら <strong>4マス</strong>」です。それより狭い時（スマホ）は指定がないので<strong>12マスぜんぶ＝1列</strong>になります。<strong>スマホが基本で、広くなったら並べる</strong>（モバイルファースト）という考え方です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>記号</th><th>幅（これ以上）</th><th>だいたいの機器</th><th><code>container</code> の横幅</th></tr></thead>
+    <tbody>
+      <tr><td>（なし）</td><td>0px〜</td><td>スマホ（縦）</td><td>画面いっぱい</td></tr>
+      <tr><td><code>sm</code></td><td>576px〜</td><td>スマホ（横）</td><td>540px</td></tr>
+      <tr><td><code>md</code></td><td>768px〜</td><td>タブレット</td><td>720px</td></tr>
+      <tr><td><code>lg</code></td><td>992px〜</td><td>ノート PC</td><td>960px</td></tr>
+      <tr><td><code>xl</code></td><td>1200px〜</td><td>PC</td><td>1140px</td></tr>
+      <tr><td><code>xxl</code></td><td>1400px〜</td><td>大きい PC 画面</td><td>1320px</td></tr>
+    </tbody>
+  </table></div>
+  <p>下は、4つの箱すべてに <code>class="col-12 col-md-6 col-lg-3"</code>（スマホ 1列 → md で2列 → lg で4列）を付けたデモです。<strong>ブラウザの幅を変えたり、開発ツールのデバイスモード（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で幅を変えたりすると、並び方が切りかわります。</strong></p>
+  <figure>
+    <iframe src="demo/bootstrap-sample/grid.html" title="グリッドのデモ" loading="lazy" style="width:100%;height:340px;border:1px solid #ddd;border-radius:8px;background:#fff"></iframe>
+    <figcaption>↑ 本物のデモ（iframe で埋め込み）。<a href="demo/bootstrap-sample/grid.html" target="_blank" rel="noopener">別のタブで開いて</a>幅を変えるのがおすすめ</figcaption>
+  </figure>
+  <figure>
+    <img src="img/bootstrap/grid-390.webp" alt="幅390pxのスマホでは、4つの箱が縦に1列で並ぶ" width="390" height="330" loading="lazy" style="max-width:300px">
+    <img src="img/bootstrap/grid-1100.webp" alt="幅1100pxのPCでは、4つの箱が横に4列で並ぶ" width="1100" height="140" loading="lazy">
+    <figcaption>同じ HTML を、スマホの幅（上）と PC の幅（下）で開いたところ</figcaption>
+  </figure>
+
+  <h3 id="grid-vs-ch07">【復習】CH07 で自分で書いた CSS と比べる</h3>
+  <p>CH07 の見本では、PC の時だけ「表 32%・地図 64%」で横に並べるために、こう書きました。</p>
+  <div class="code-frame"><span class="code-name">CH07 の style.css（自分で書いた）</span><pre><code>@media (min-width: 800px) {
+  .location { display: flex; gap: 4%; align-items: flex-start; }
+  .info { width: 32%; }
+  .map { width: 64%; }
+}</code></pre></div>
+  <p>Bootstrap 版では、HTML に <code>class="row"</code>・<code>class="col-md-4"</code>・<code>class="col-md-8"</code> と書いただけです。では、<strong>Bootstrap の中には何が書いてあるのか</strong>。実際の <code>bootstrap.css</code>（5.3.9・縮める前の版）から抜き出してみました。</p>
+  <div class="code-frame"><span class="code-name">bootstrap.css 5.3.9 の中身（抜き出し）</span><pre><code>.row {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 0;
+  display: flex;
+  flex-wrap: wrap;
+  …
+}
+
+@media (min-width: 768px) {
+  .col-md-4 {
+    flex: 0 0 auto;
+    width: 33.33333333%;
+  }
+  …
+}</code></pre></div>
+  <p><strong>やっていることは、CH07 で自分で書いたのとほとんど同じ</strong>です。<code>display: flex</code> で横に並べ、<code>@media (min-width: …)</code> で幅が広い時だけ、<code>width</code> を「12分の4（33.33…%）」にしています。<strong>Bootstrap は魔法ではなく、よく使う CSS を、名前を付けて全部用意しておいてくれたもの</strong>です。</p>
+
+  <details class="yodan">
+    <summary>☕ 余談：<code>col-md-4</code> は、だれが書いた？（Sass という「CSS を作るプログラム」）／なぜ12マス？</summary>
+    <p><code>bootstrap.css</code> は 12,064 行もありますが、人が1行ずつ書いたものではありません。<strong>Sass（サス）</strong>という「CSS を作るための言語」で書かれたプログラムから、<strong>自動で作られて</strong>います（Java の Javadoc がソースコードのコメントから自動で作られるのと似ています）。</p>
+    <p>本物のソースの <a href="https://github.com/twbs/bootstrap/blob/v5.3.9/scss/_variables.scss">scss/_variables.scss</a> には、こんな設定があります。</p>
+    <div class="code-frame"><span class="code-name">twbs/bootstrap v5.3.9：scss/_variables.scss（抜き出し）</span><pre><code>$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+) !default;
+…
+$grid-columns:                12 !default;</code></pre></div>
+    <p>そして <a href="https://github.com/twbs/bootstrap/blob/v5.3.9/scss/mixins/_grid.scss">scss/mixins/_grid.scss</a> で、「<code>$size</code> マスぶんの幅 ＝ <code>$size ÷ 12</code> を % にしたもの」と計算しています。</p>
+    <div class="code-frame"><span class="code-name">twbs/bootstrap v5.3.9：scss/mixins/_grid.scss（30〜39行目）</span><pre><code>@mixin make-col($size: false, $columns: $grid-columns) {
+  @if $size {
+    flex: 0 0 auto;
+    width: percentage(divide($size, $columns));
+
+  } @else {
+    flex: 1 1 0;
+    max-width: 100%;
+  }
+}</code></pre></div>
+    <p>これを「マス 1〜12 × ブレークポイント 6種類」の分だけくり返して、<code>.col-4</code>・<code>.col-md-4</code>・<code>.col-lg-4</code>… が全部作られます。<strong><code>$grid-columns</code> を 12 から変えると、グリッドのマスの数も変えられる</strong>、というわけです。</p>
+    <p><strong>なぜ12なのか？</strong>　12 は <strong>1・2・3・4・6・12</strong> で割り切れるからです。<strong>半分（6マス）・3等分（4マス）・4等分（3マス）</strong>のどれもきれいに作れます。10マスだと3等分ができません。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="utilities">7. ユーティリティ ― 「1つのクラス ＝ 1つの CSS」</h2>
+  <p>グリッドと並んでよく使うのが、<strong>ユーティリティ</strong>と呼ばれる小さなクラスです。ほとんどが<strong>「CSS 1〜2行ぶん」</strong>に名前を付けたものです。</p>
+  <h3 id="spacing">余白：<code>m</code>（margin）と <code>p</code>（padding）</h3>
+  <p>名前は <strong>「何を」＋「どこに」-「どれくらい」</strong> の組み合わせです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>何を</th><th>どこに</th><th>どれくらい</th></tr></thead>
+    <tbody>
+      <tr><td><code>m</code> = margin（外側の余白）<br><code>p</code> = padding（内側の余白）</td><td><code>t</code> = 上（top）　<code>b</code> = 下（bottom）<br><code>s</code> = 左（start）　<code>e</code> = 右（end）<br><code>x</code> = 左右　<code>y</code> = 上下<br>（なし）= 4方向ぜんぶ</td><td><code>0</code> = 0　<code>1</code> = 0.25rem　<code>2</code> = 0.5rem<br><code>3</code> = 1rem　<code>4</code> = 1.5rem　<code>5</code> = 3rem<br><code>auto</code> = 自動</td></tr>
+    </tbody>
+  </table></div>
+  <p>たとえば <code>mt-3</code> は「上の margin を 1rem」、<code>px-4</code> は「左右の padding を 1.5rem」です。<code>bootstrap.css</code> の中身はこうなっています。</p>
+  <div class="code-frame"><span class="code-name">bootstrap.css 5.3.9 の中身（抜き出し）</span><pre><code>.mt-3 {
+  margin-top: 1rem !important;
+}
+.p-4 {
+  padding: 1.5rem !important;
+}</code></pre></div>
+  <p class="note">左右が <code>l</code>・<code>r</code>（left・right）ではなく <strong><code>s</code>・<code>e</code>（start・end）</strong>なのは、アラビア語のように<strong>右から左に書く言語</strong>でも同じクラスで使えるようにするためです（v5 から）。古い記事の <code>ml-3</code> は、今の Bootstrap では <code>ms-3</code> です。</p>
+
+  <h3 id="more-utilities">よく使うユーティリティ</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>クラス</th><th>中身の CSS（だいたい）</th></tr></thead>
+    <tbody>
+      <tr><td><code>text-center</code></td><td><code>text-align: center</code></td></tr>
+      <tr><td><code>text-white</code>・<code>text-danger</code></td><td>文字の色（白・赤）</td></tr>
+      <tr><td><code>bg-light</code>・<code>bg-dark</code></td><td>背景の色</td></tr>
+      <tr><td><code>fw-bold</code></td><td><code>font-weight: bold</code></td></tr>
+      <tr><td><code>d-flex</code>・<code>gap-2</code></td><td><code>display: flex</code>・<code>gap: 0.5rem</code></td></tr>
+      <tr><td><code>d-none d-md-block</code></td><td>スマホでは隠して、md 以上で表示（グリッドのデモの「いまの幅」は、これで作っている）</td></tr>
+      <tr><td><code>rounded</code>・<code>shadow-sm</code></td><td>角を丸く・うすい影</td></tr>
+      <tr><td><code>img-fluid</code></td><td><code>max-width: 100%; height: auto</code>（画像がはみ出さない）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ratio">【復習】<code>ratio</code>：地図や動画を 16:9 にする</h3>
+  <p>CH07 では、YouTube の iframe をスマホではみ出させないために <code>aspect-ratio: 16 / 9</code>（または昔の「<code>padding-top: 56.25%</code>」）を自分で書きました。Bootstrap では、iframe を <code>ratio</code> の箱に入れるだけです。</p>
+  <div class="code-frame"><span class="code-name">HTML</span><pre><code>&lt;div class="ratio ratio-16x9"&gt;
+  &lt;iframe src="https://www.youtube.com/embed/…" title="…" allowfullscreen&gt;&lt;/iframe&gt;
+&lt;/div&gt;</code></pre></div>
+  <p>中身をのぞくと、<a href="media.html#ratio">CH07 の資料の8章</a>で「昔ながらの方法」として出てきた<strong>「<code>padding-top: 56.25%</code>」（56.25% ＝ 9 ÷ 16）の方法そのもの</strong>でした。</p>
+  <div class="code-frame"><span class="code-name">bootstrap.css 5.3.9 の中身（抜き出し）</span><pre><code>.ratio {
+  position: relative;
+  width: 100%;
+}
+.ratio::before {
+  display: block;
+  padding-top: var(--bs-aspect-ratio);
+  content: "";
+}
+.ratio > * {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+.ratio-16x9 {
+  --bs-aspect-ratio: 56.25%;
+}</code></pre></div>
+
+  <!-- ===================================================== -->
+  <h2 id="components">8. コンポーネント ― 決まった形の HTML をコピーして使う</h2>
+  <p>ボタン・カード・ナビゲーションバーのような<strong>まとまった部品</strong>を、Bootstrap では<strong>コンポーネント</strong>と呼びます。使い方はどれも同じで、<strong>公式ドキュメントの例をコピーして、文字を書きかえる</strong>だけです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>部品</th><th>いちばん短い書き方</th><th>公式の説明</th></tr></thead>
+    <tbody>
+      <tr><td>ボタン</td><td><code>&lt;a class="btn btn-primary" href="…"&gt;</code><br>色：<code>primary</code>（青）・<code>secondary</code>（灰）・<code>success</code>（緑）・<code>danger</code>（赤）・<code>warning</code>（黄）など。<code>btn-outline-…</code> で枠だけ</td><td><a href="https://getbootstrap.com/docs/5.3/components/buttons/">Buttons</a></td></tr>
+      <tr><td>カード</td><td><code>&lt;div class="card"&gt;&lt;div class="card-body"&gt;…&lt;/div&gt;&lt;/div&gt;</code></td><td><a href="https://getbootstrap.com/docs/5.3/components/card/">Cards</a></td></tr>
+      <tr><td>フォーム</td><td><code>&lt;label class="form-label"&gt;</code> ＋ <code>&lt;input class="form-control"&gt;</code></td><td><a href="https://getbootstrap.com/docs/5.3/forms/form-control/">Form controls</a></td></tr>
+      <tr><td>お知らせ</td><td><code>&lt;div class="alert alert-info"&gt;</code></td><td><a href="https://getbootstrap.com/docs/5.3/components/alerts/">Alerts</a></td></tr>
+      <tr><td>表</td><td><code>&lt;table class="table"&gt;</code></td><td><a href="https://getbootstrap.com/docs/5.3/content/tables/">Tables</a></td></tr>
+      <tr><td>ナビゲーションバー</td><td>下のコード（少し長い）</td><td><a href="https://getbootstrap.com/docs/5.3/components/navbar/">Navbar</a></td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="navbar">ナビゲーションバー（スマホでは ☰ にたたまれる）</h3>
+  <div class="code-frame"><span class="code-name">課題の見本のナビ（★②）</span><pre><code>&lt;nav class="navbar navbar-expand-md navbar-dark bg-shuri sticky-top"&gt;
+  &lt;div class="container"&gt;
+    &lt;a class="navbar-brand fw-bold" href="#"&gt;わたしのおすすめスポット&lt;/a&gt;
+    &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+            aria-controls="menu" aria-expanded="false" aria-label="メニューを開く"&gt;
+      &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;div class="collapse navbar-collapse" id="menu"&gt;
+      &lt;ul class="navbar-nav ms-auto"&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#about"&gt;どんな場所？&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#map"&gt;場所と地図&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>クラス・属性</th><th>役割</th></tr></thead>
+    <tbody>
+      <tr><td><code>navbar-expand-md</code></td><td>md（768px）以上では横に広げる。それより狭いと ☰ にたたむ</td></tr>
+      <tr><td><code>navbar-dark</code></td><td>背景が暗い色の時に、文字と ☰ を白っぽくする</td></tr>
+      <tr><td><code>sticky-top</code></td><td>スクロールしても、画面の上にくっついて残る</td></tr>
+      <tr><td><code>data-bs-target="#menu"</code> と <code>id="menu"</code></td><td>☰ ボタンを押した時に開け閉めする相手。<strong>名前が合っていないと開かない</strong></td></tr>
+      <tr><td><code>ms-auto</code></td><td>左の margin を自動に＝メニューを右に寄せる（7章のユーティリティ）</td></tr>
+      <tr><td><code>aria-…</code></td><td>画面読み上げソフトに「これはメニューを開くボタン」と伝えるためのもの。見た目は変わらない</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn">☰ ボタンを押しても開かない時は、まず <strong><code>&lt;/body&gt;</code> の前に Bootstrap の <code>&lt;script&gt;</code> を入れたか</strong>を確かめましょう。CSS だけでは見た目しか作れず、<strong>開け閉めは JavaScript の仕事</strong>です（1章の余談）。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="custom">9. 自分の色にする（カスタマイズ）</h2>
+  <p>Bootstrap の青いボタンのままだと「いかにも Bootstrap」になります。<strong>自分の CSS ファイルを、Bootstrap の後に読みこんで</strong>上書きしましょう。課題の見本の <code>style.css</code> は、これで全部です。</p>
+  <div class="code-frame"><span class="code-name">demo/bootstrap-sample/style.css（自分で書いた CSS はこれだけ）</span><pre><code>/* 自分で書いた CSS はこれだけ。残りは全部 Bootstrap のクラス */
+
+/* 首里城の赤（Bootstrap に無い色なので自分で作る） */
+.bg-shuri {
+  background-color: #b91c1c;
+}
+
+/* ボタンの色は「変数」を上書きすると、ホバーの色までまとめて変わる */
+.btn-shuri {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #b91c1c;
+  --bs-btn-border-color: #b91c1c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #991b1b;
+  --bs-btn-hover-border-color: #991b1b;
+}
+
+/* ヒーローの背景画像（CH07 の ★⑦ と同じ書き方） */
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(images/cover.webp);
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* 上に固定したナビの裏に、見出しが隠れないように */
+section {
+  scroll-margin-top: 72px;
+}</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ポイント</th><th>なぜ？</th></tr></thead>
+    <tbody>
+      <tr><td><strong>自分の CSS は Bootstrap の後</strong>に <code>&lt;link&gt;</code> する</td><td>同じ強さのルールなら、<strong>後に書いた方が勝つ</strong>（CSS のカスケード）。先に書くと、Bootstrap に上書きされて効かない</td></tr>
+      <tr><td><strong>Bootstrap のクラスを直接書きかえない</strong>（<code>.btn-primary</code> の色を変える…など）で、<strong>自分のクラス</strong>（<code>.btn-shuri</code>）を作る</td><td>どこが自分の工夫か、後から見て分かる。Bootstrap のバージョンを上げても壊れにくい</td></tr>
+      <tr><td>ボタンの色は <code>--bs-btn-bg</code> などの<strong>変数</strong>を上書きする</td><td>Bootstrap 5.3 のボタンは、色を変数で受け取っている（下の中身）。変数を変えれば、ホバーした時の色までまとめて変わる</td></tr>
+      <tr><td>ユーティリティ（<code>mt-3</code> など）の値は上書きしにくい</td><td>7章で見たとおり <code>!important</code> が付いているため。余白を変えたい時は、<strong>クラスの数字を変える</strong>（<code>mt-3</code> → <code>mt-5</code>）方が早い</td></tr>
+    </tbody>
+  </table></div>
+  <div class="code-frame"><span class="code-name">bootstrap.css 5.3.9 の .btn-primary（抜き出し）</span><pre><code>.btn-primary {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #0d6efd;
+  --bs-btn-border-color: #0d6efd;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #0b5ed7;
+  --bs-btn-hover-border-color: #0a58ca;
+  …
+}</code></pre></div>
+  <h3 id="dark">おまけ：ダークモードは「属性1つ」</h3>
+  <p>Bootstrap 5.3 からは、<code>&lt;html lang="ja" <strong>data-bs-theme="dark"</strong>&gt;</code> と書くだけで、ページ全体が<strong>暗い色の見た目</strong>になります（<a href="https://getbootstrap.com/docs/5.3/customize/color-modes/">Color modes</a>）。自分で作った <code>.bg-shuri</code> のような色は変わらないので、そこは自分で調整します。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="devtools">10. やってみよう：開発ツールで Bootstrap の中身をのぞく</h2>
+  <ol>
+    <li>Chrome で <a href="demo/bootstrap-sample/" target="_blank" rel="noopener">Bootstrap 版の見本</a>を開き、<kbd>F12</kbd> で開発ツールを開く</li>
+    <li><strong>「要素（Elements）」</strong>タブで、地図の左の表（<code>&lt;div class="col-md-4"&gt;</code>）をクリック</li>
+    <li>右の<strong>「スタイル（Styles）」</strong>に、<code>@media (min-width: 768px)</code> と <code>.col-md-4 { flex: 0 0 auto; width: 33.33333333%; }</code> が出る。横に <code>bootstrap.min.css</code> と書いてあれば、<strong>CDN から来た CSS</strong>が効いている</li>
+    <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>（デバイスモード）で幅を <strong>767px</strong> と <strong>768px</strong> に切りかえる。768px の時だけ <code>.col-md-4</code> のルールが効き、表と地図が横に並ぶ</li>
+    <li><code>width: 33.33333333%</code> のチェックを外してみる → 表が横幅いっぱいに広がる。<strong>Bootstrap も、ただの CSS</strong></li>
+    <li><strong>「ネットワーク（Network）」</strong>タブで再読み込み（<kbd>Ctrl</kbd>+<kbd>R</kbd>）→ <code>bootstrap.min.css</code> と <code>bootstrap.bundle.min.js</code> の行の「ドメイン」が <code>cdn.jsdelivr.net</code> になっているのを確かめる（4章の図の ③）</li>
+  </ol>
+  <details class="quiz">
+    <summary>Q. 自分の PC で <code>index.html</code> を直接開いた時（<code>file://</code>）も、Bootstrap は効く？</summary>
+    <p><strong>インターネットにつながっていれば、効きます</strong>（先生の PC の Chrome で確かめました）。ブラウザは <code>file://</code> のページからでも、<code>https://cdn.jsdelivr.net/…</code> に取りに行くからです。逆に、<strong>ネットが切れていると Bootstrap の見た目が全部消えます</strong>（ファイルが自分の PC に無いため）。授業中に Wi-Fi が不安定な時は、4章の余談のように自分のリポジトリに置く方法もあります。</p>
+  </details>
+
+  <!-- ===================================================== -->
+  <h2 id="task">11. 課題：おすすめスポットのページを Bootstrap で作り直す</h2>
+  <p>CH07 で作った<strong>「わたしのおすすめスポット」を、Bootstrap で作り直します</strong>。中身（文章・地図・動画）は CH07 のものをそのまま使ってOK。<strong>自分で書く CSS を、どれだけ減らせるか</strong>に挑戦しましょう。</p>
+  <p>▶ <a href="demo/bootstrap-sample/" target="_blank" rel="noopener">完成見本を開く（demo/bootstrap-sample/）</a>　PC とスマホの幅で見てみよう（スマホでは ☰ を押してみる）</p>
+
+  <h3 id="rules">必ず入れるもの</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>リポジトリ</td><td>新しく <strong><code>bootstrap-spot</code></strong> を作って、GitHub Pages で公開する</td></tr>
+      <tr><td>Bootstrap</td><td>5.3.9 を CDN から読みこむ（CSS と JavaScript の両方。<code>integrity</code> 付き）</td></tr>
+      <tr><td>ナビ</td><td><code>navbar</code>。スマホの幅で ☰ にたたまれ、押すと開く</td></tr>
+      <tr><td>グリッド</td><td><code>container</code> → <code>row</code> → <code>col-md-…</code> を使って、<strong>PC では横に並び、スマホでは縦に並ぶ</strong>所を1か所以上</td></tr>
+      <tr><td>カード</td><td><code>card</code> を3つ以上（見どころ・おすすめメニュー・行き方…など）</td></tr>
+      <tr><td>地図・動画</td><td>CH07 の地図と YouTube を <code>ratio</code> に入れる（<code>aspect-ratio</code> は自分で書かない）</td></tr>
+      <tr><td>フォーム</td><td><code>form-label</code>・<code>form-control</code>・<code>btn</code> を使ったお問い合わせフォーム</td></tr>
+      <tr><td>自分らしさ</td><td>自分の <code>style.css</code> で、<strong>色（自分のクラス）と背景画像</strong>を足す。Bootstrap の青のままにしない</td></tr>
+      <tr><td>提出</td><td>Classroom に <strong>URL を2つ</strong>（リポジトリ・公開ページ）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="step1">STEP 1. リポジトリを作って、スターターから始める</h3>
+  <ol>
+    <li>GitHub で新しいリポジトリ <code>bootstrap-spot</code> を作る（Public）</li>
+    <li>tile-site の時と同じように、手元にフォルダを作って <code>git init</code> → <code>git remote add origin …</code>（<a href="vscode.html#git">手順はこちら</a>）</li>
+    <li><a href="#starter">5章のスターター</a>を <code>index.html</code> としてコピーする。CH07 の <code>images/</code> フォルダ（背景画像・OGP 画像）も持ってくる</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">フォルダの形</span><pre><code>bootstrap-spot/
+├── index.html
+├── thanks.html     ← フォームの送り先（CH07 のものを Bootstrap 化）
+├── style.css       ← 自分の CSS（色と背景画像くらい）
+└── images/
+    ├── cover.webp
+    └── ogp.jpg</code></pre></div>
+
+  <h3 id="step2">STEP 2. 見本を参考に、部品を組み立てる</h3>
+  <p>見本の HTML は下のとおりです。<strong>★の順に、自分のページに組み立てていきましょう</strong>。丸ごとコピーして書きかえてもOKですが、<strong>1つずつ足して、そのたびにブラウザで確かめる</strong>方が、どのクラスが何をしているか分かります。</p>
+  <div class="code-frame"><span class="code-name">demo/bootstrap-sample/index.html（見本）</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;わたしのおすすめスポット：首里城公園（Bootstrap 版）&lt;/title&gt;
+  &lt;meta name="description" content="CH07 のおすすめスポットのページを、Bootstrap で作り直した見本です。"&gt;
+
+  &lt;meta property="og:title" content="わたしのおすすめスポット：首里城公園（Bootstrap 版）"&gt;
+  &lt;meta property="og:description" content="CH07 のおすすめスポットのページを、Bootstrap で作り直した見本です。"&gt;
+  &lt;meta property="og:type" content="website"&gt;
+  &lt;meta property="og:url" content="https://itc-kondo.github.io/class-materials/demo/bootstrap-sample/"&gt;
+  &lt;meta property="og:image" content="https://itc-kondo.github.io/class-materials/demo/bootstrap-sample/images/ogp.jpg"&gt;
+  &lt;meta name="twitter:card" content="summary_large_image"&gt;
+
+  &lt;!-- ★① Bootstrap の CSS（CDN から読みこむ）。自分の CSS より「先」に書く --&gt;
+  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"&gt;
+  &lt;!-- 自分の CSS は「後」。同じ強さなら後に書いた方が勝つので、Bootstrap の見た目を上書きできる --&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- ★② ナビゲーションバー（スマホでは ☰ ボタンにたたまれる） --&gt;
+  &lt;nav class="navbar navbar-expand-md navbar-dark bg-shuri sticky-top"&gt;
+    &lt;div class="container"&gt;
+      &lt;a class="navbar-brand fw-bold" href="#"&gt;わたしのおすすめスポット&lt;/a&gt;
+      &lt;button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="メニューを開く"&gt;
+        &lt;span class="navbar-toggler-icon"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="collapse navbar-collapse" id="menu"&gt;
+        &lt;ul class="navbar-nav ms-auto"&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#about"&gt;どんな場所？&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#map"&gt;場所と地図&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#video"&gt;動画&lt;/a&gt;&lt;/li&gt;
+          &lt;li class="nav-item"&gt;&lt;a class="nav-link" href="#contact"&gt;お問い合わせ&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+
+  &lt;!-- ★③ ヒーロー（背景画像は style.css。文字の配置は Bootstrap のクラス） --&gt;
+  &lt;header class="hero text-white text-center py-5"&gt;
+    &lt;div class="container py-5"&gt;
+      &lt;h1 class="display-5 fw-bold"&gt;首里城公園&lt;/h1&gt;
+      &lt;p class="lead mb-4"&gt;琉球王国のお城（那覇市）&lt;/p&gt;
+      &lt;a class="btn btn-light btn-lg" href="#map"&gt;場所を見る&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;main class="container my-5"&gt;
+    &lt;section id="about" class="mb-5"&gt;
+      &lt;h2 class="h3 border-start border-4 border-danger ps-2 mb-3"&gt;どんな場所？&lt;/h2&gt;
+      &lt;p&gt;首里城は、450年ほど続いた琉球王国のお城です。赤い瓦と石垣がきれいで、高台から那覇の街も見わたせます。正殿は復元工事が進んでいて、今しか見られない姿を見に行くのもおすすめです。&lt;/p&gt;
+
+      &lt;!-- ★④ グリッド ＋ カード：スマホは1列、md（768px〜）で3列 --&gt;
+      &lt;div class="row g-4 mt-1"&gt;
+        &lt;div class="col-md-4"&gt;
+          &lt;div class="card h-100 shadow-sm"&gt;
+            &lt;div class="card-body"&gt;
+              &lt;span class="badge text-bg-danger mb-2"&gt;見どころ 1&lt;/span&gt;
+              &lt;h3 class="card-title h5"&gt;守礼門&lt;/h3&gt;
+              &lt;p class="card-text"&gt;2000円札にものっている門。首里城の入口で、記念写真の定番スポットです。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-4"&gt;
+          &lt;div class="card h-100 shadow-sm"&gt;
+            &lt;div class="card-body"&gt;
+              &lt;span class="badge text-bg-danger mb-2"&gt;見どころ 2&lt;/span&gt;
+              &lt;h3 class="card-title h5"&gt;西のアザナ&lt;/h3&gt;
+              &lt;p class="card-text"&gt;城の西のはしにある物見台。那覇の街と海がいちばんよく見える場所です。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-4"&gt;
+          &lt;div class="card h-100 shadow-sm"&gt;
+            &lt;div class="card-body"&gt;
+              &lt;span class="badge text-bg-danger mb-2"&gt;見どころ 3&lt;/span&gt;
+              &lt;h3 class="card-title h5"&gt;復元工事の見学&lt;/h3&gt;
+              &lt;p class="card-text"&gt;正殿を建て直している様子を見学できます。完成したら見られない「今だけ」の景色です。&lt;/p&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="map" class="mb-5"&gt;
+      &lt;h2 class="h3 border-start border-4 border-danger ps-2 mb-3"&gt;場所と地図&lt;/h2&gt;
+      &lt;!-- ★⑤ CH07 の「表 32%・地図 64%」を、col-md-4 / col-md-8 で（12 マスのうち 4 と 8） --&gt;
+      &lt;div class="row g-4"&gt;
+        &lt;div class="col-md-4"&gt;
+          &lt;table class="table"&gt;
+            &lt;tbody&gt;
+              &lt;tr&gt;&lt;th scope="row" class="text-nowrap"&gt;住所&lt;/th&gt;&lt;td&gt;沖縄県那覇市首里金城町1-2&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row" class="text-nowrap"&gt;アクセス&lt;/th&gt;&lt;td&gt;ゆいレール「首里駅」から歩いて約15分&lt;/td&gt;&lt;/tr&gt;
+              &lt;tr&gt;&lt;th scope="row" class="text-nowrap"&gt;開園時間&lt;/th&gt;&lt;td&gt;&lt;a href="https://www.oki-park.jp/shurijo/"&gt;公式サイト&lt;/a&gt;で確認&lt;/td&gt;&lt;/tr&gt;
+            &lt;/tbody&gt;
+          &lt;/table&gt;
+        &lt;/div&gt;
+        &lt;div class="col-md-8"&gt;
+          &lt;!-- ★⑥ ratio：中の iframe を 4:3 にしてくれる（CH07 で自分で書いた aspect-ratio の代わり） --&gt;
+          &lt;div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm"&gt;
+            &lt;iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"&gt;&lt;/iframe&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section id="video" class="mb-5"&gt;
+      &lt;h2 class="h3 border-start border-4 border-danger ps-2 mb-3"&gt;動画で見る&lt;/h2&gt;
+      &lt;div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm"&gt;
+        &lt;iframe src="https://www.youtube.com/embed/fMQFsWXdyEw" title="首里城公園PV（60s）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen&gt;&lt;/iframe&gt;
+      &lt;/div&gt;
+      &lt;p class="small text-body-secondary mt-2"&gt;動画：首里城公園 公式チャンネル「首里城公園PV（60s）」&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="contact" class="mb-5"&gt;
+      &lt;h2 class="h3 border-start border-4 border-danger ps-2 mb-3"&gt;お問い合わせ&lt;/h2&gt;
+      &lt;!-- ★⑦ フォーム：form-label・form-control を付けるだけで整う --&gt;
+      &lt;form action="thanks.html" method="get" class="card card-body shadow-sm"&gt;
+        &lt;div class="mb-3"&gt;
+          &lt;label for="name" class="form-label"&gt;お名前&lt;/label&gt;
+          &lt;input type="text" class="form-control" id="name" name="name" required&gt;
+        &lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+          &lt;label for="email" class="form-label"&gt;メールアドレス&lt;/label&gt;
+          &lt;input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required&gt;
+          &lt;div class="form-text"&gt;練習用のページなので、本当には届きません。&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="mb-3"&gt;
+          &lt;label for="message" class="form-label"&gt;メッセージ&lt;/label&gt;
+          &lt;textarea class="form-control" id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+        &lt;div class="d-flex flex-wrap gap-2"&gt;
+          &lt;button type="submit" class="btn btn-shuri px-4"&gt;送信する&lt;/button&gt;
+          &lt;a class="btn btn-outline-secondary" href="mailto:info@example.com?subject=おすすめスポットについて"&gt;メールで問い合わせる&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer class="bg-shuri text-white text-center py-3"&gt;
+    &lt;small&gt;&amp;copy; 2026 わたしのおすすめスポット ／ 画像：ChatGPT で生成&lt;/small&gt;
+  &lt;/footer&gt;
+
+  &lt;!-- ★⑧ Bootstrap の JavaScript（☰ ボタンを動かすのに必要）。body の最後に置く --&gt;
+  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>目印</th><th>やること</th><th>ヒント</th></tr></thead>
+    <tbody>
+      <tr><td>★①</td><td>Bootstrap の CSS ＋ 自分の CSS を読みこむ</td><td>順番は Bootstrap が先（<a href="#custom">9章</a>）</td></tr>
+      <tr><td>★②</td><td>ナビゲーションバー</td><td><code>data-bs-target</code> と <code>id</code> をそろえる（<a href="#navbar">8章</a>）</td></tr>
+      <tr><td>★③</td><td>ヒーロー（大きな見出しと背景画像）</td><td>文字の配置は Bootstrap（<code>text-center</code>・<code>py-5</code>・<code>display-5</code>）、背景画像は自分の CSS</td></tr>
+      <tr><td>★④</td><td>カード3つをグリッドで並べる</td><td><code>row g-4</code> の <code>g-4</code> は、カードどうしのすき間（gutter）</td></tr>
+      <tr><td>★⑤</td><td>表と地図を、PC では横並び</td><td><code>col-md-4</code> ＋ <code>col-md-8</code> で、合計12マス</td></tr>
+      <tr><td>★⑥</td><td>地図・動画を <code>ratio</code> に入れる</td><td>CH07 の iframe から <code>width</code>・<code>height</code> を消して、<code>ratio</code> の箱に入れる</td></tr>
+      <tr><td>★⑦</td><td>フォーム</td><td>CH07 のフォームに <code>form-label</code>・<code>form-control</code>・<code>mb-3</code> を足す</td></tr>
+      <tr><td>★⑧</td><td>Bootstrap の JavaScript</td><td><code>&lt;/body&gt;</code> の直前。ないと ☰ が開かない</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">「こういう部品がほしい」と思ったら、<a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">公式ドキュメント</a>の左のメニュー（Components）から探すのが近道です。英語が読みにくい人は、有志による<a href="https://getbootstrap.jp/docs/5.3/getting-started/introduction/">日本語訳</a>もあります（公式より更新が遅れることがあります）。</p>
+
+  <h3 id="step3">STEP 3. push して、Pages で公開して、提出する</h3>
+  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>git add .
+git commit -m "Bootstrap でおすすめスポットのページを作った"
+git push</code></pre></div>
+  <ol>
+    <li>GitHub の <code>bootstrap-spot</code> → <strong>Settings → Pages</strong> → <code>main</code> / <code>/(root)</code> → <strong>Save</strong></li>
+    <li>数分待って <code>https://自分のユーザー名.github.io/bootstrap-spot/</code> を開き、スマホでも確かめる</li>
+    <li>Classroom に、<strong>リポジトリの URL</strong>と<strong>公開ページの URL</strong>の2つを提出</li>
+  </ol>
+
+  <h3 id="check">提出前のチェックリスト</h3>
+  <ul>
+    <li>スマホの幅で ☰ が出て、押すとメニューが開く</li>
+    <li>PC の幅で横に並ぶ所が、スマホの幅では縦に並ぶ</li>
+    <li>カードが3つ以上ある</li>
+    <li>地図と動画が、スマホの幅ではみ出さない（<code>ratio</code> を使っている）</li>
+    <li>ボタンやナビの色が、Bootstrap の青のままになっていない</li>
+    <li>自分の <code>style.css</code> が、Bootstrap の <code>&lt;link&gt;</code> より<strong>後</strong>にある</li>
+    <li>開発ツールのコンソールに、赤いエラー（<code>integrity</code> など）が出ていない</li>
+  </ul>
+
+  <h3 id="extra">できた人は挑戦</h3>
+  <ol>
+    <li><strong>ダークモードの切りかえボタン</strong>：<code>data-bs-theme</code> を JavaScript で <code>light</code> ⇔ <code>dark</code> に切りかえる（<a href="https://getbootstrap.com/docs/5.3/customize/color-modes/">Color modes</a>）</li>
+    <li><strong>カルーセル</strong>：写真がスライドで切りかわる部品（<a href="https://getbootstrap.com/docs/5.3/components/carousel/">Carousel</a>）。ChatGPT で作った画像を3枚並べてみよう</li>
+    <li><strong>モーダル</strong>：ボタンを押すと、画面の上に小さな窓が開く（<a href="https://getbootstrap.com/docs/5.3/components/modal/">Modal</a>）。「送信してよろしいですか？」などに</li>
+    <li><strong>アイコン</strong>：<a href="https://icons.getbootstrap.com/">Bootstrap Icons</a>（無料・2000種類以上）で、ナビやボタンにアイコンを付ける</li>
+    <li><strong>CSS の量をくらべる</strong>：CH07 の <code>style.css</code> と、今回の <code>style.css</code> の行数を数えて、README に書いてみる</li>
+    <li><strong>公式の作例を読む</strong>：<a href="https://getbootstrap.com/docs/5.3/examples/">Examples</a> には、Bootstrap だけで作ったいろいろなページがある。開発ツールで、どのクラスを使っているかのぞいてみよう</li>
+  </ol>
+
+  <h2 id="ref">参考</h2>
+  <ul>
+    <li><a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">Bootstrap 5.3 公式ドキュメント（Get started）</a> ／ <a href="https://getbootstrap.jp/docs/5.3/getting-started/introduction/">日本語訳（有志）</a></li>
+    <li><a href="https://getbootstrap.com/docs/5.3/layout/grid/">Grid system</a> ／ <a href="https://getbootstrap.com/docs/5.3/layout/breakpoints/">Breakpoints</a> ／ <a href="https://getbootstrap.com/docs/5.3/utilities/spacing/">Spacing</a> ／ <a href="https://getbootstrap.com/docs/5.3/helpers/ratio/">Ratios</a></li>
+    <li><a href="https://getbootstrap.com/docs/5.3/about/overview/">Bootstrap：About（歴史）</a> ／ <a href="https://github.com/twbs/bootstrap">GitHub：twbs/bootstrap（ソースコード）</a></li>
+    <li><a href="https://w3techs.com/technologies/overview/css_framework">W3Techs：CSS フレームワークの利用率</a></li>
+    <li><a href="https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity">MDN：サブリソース完全性（integrity）</a></li>
+    <li><a href="https://martinfowler.com/bliki/InversionOfControl.html">Martin Fowler：InversionOfControl</a></li>
+    <li><a href="media.html">外部メディアを利用する（CH07）</a> ／ <a href="form-basics.html">フォームのしくみ（03-form）</a></li>
+  </ul>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>

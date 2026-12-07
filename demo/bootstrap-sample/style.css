@@ -1,0 +1,29 @@
+/* 自分で書いた CSS はこれだけ。残りは全部 Bootstrap のクラス */
+
+/* 首里城の赤（Bootstrap に無い色なので自分で作る） */
+.bg-shuri {
+  background-color: #b91c1c;
+}
+
+/* ボタンの色は「変数」を上書きすると、ホバーの色までまとめて変わる */
+.btn-shuri {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #b91c1c;
+  --bs-btn-border-color: #b91c1c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #991b1b;
+  --bs-btn-hover-border-color: #991b1b;
+}
+
+/* ヒーローの背景画像（CH07 の ★⑦ と同じ書き方） */
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(images/cover.webp);
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* 上に固定したナビの裏に、見出しが隠れないように */
+section {
+  scroll-margin-top: 72px;
+}

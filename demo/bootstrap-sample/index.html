@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしのおすすめスポット：首里城公園（Bootstrap 版）</title>
+  <meta name="description" content="CH07 のおすすめスポットのページを、Bootstrap で作り直した見本です。">
+
+  <meta property="og:title" content="わたしのおすすめスポット：首里城公園（Bootstrap 版）">
+  <meta property="og:description" content="CH07 のおすすめスポットのページを、Bootstrap で作り直した見本です。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://itc-kondo.github.io/class-materials/demo/bootstrap-sample/">
+  <meta property="og:image" content="https://itc-kondo.github.io/class-materials/demo/bootstrap-sample/images/ogp.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- ★① Bootstrap の CSS（CDN から読みこむ）。自分の CSS より「先」に書く -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <!-- 自分の CSS は「後」。同じ強さなら後に書いた方が勝つので、Bootstrap の見た目を上書きできる -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ★② ナビゲーションバー（スマホでは ☰ ボタンにたたまれる） -->
+  <nav class="navbar navbar-expand-md navbar-dark bg-shuri sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">わたしのおすすめスポット</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="メニューを開く">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">どんな場所？</a></li>
+          <li class="nav-item"><a class="nav-link" href="#map">場所と地図</a></li>
+          <li class="nav-item"><a class="nav-link" href="#video">動画</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">お問い合わせ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ★③ ヒーロー（背景画像は style.css。文字の配置は Bootstrap のクラス） -->
+  <header class="hero text-white text-center py-5">
+    <div class="container py-5">
+      <h1 class="display-5 fw-bold">首里城公園</h1>
+      <p class="lead mb-4">琉球王国のお城（那覇市）</p>
+      <a class="btn btn-light btn-lg" href="#map">場所を見る</a>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <section id="about" class="mb-5">
+      <h2 class="h3 border-start border-4 border-danger ps-2 mb-3">どんな場所？</h2>
+      <p>首里城は、450年ほど続いた琉球王国のお城です。赤い瓦と石垣がきれいで、高台から那覇の街も見わたせます。正殿は復元工事が進んでいて、今しか見られない姿を見に行くのもおすすめです。</p>
+
+      <!-- ★④ グリッド ＋ カード：スマホは1列、md（768px〜）で3列 -->
+      <div class="row g-4 mt-1">
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-danger mb-2">見どころ 1</span>
+              <h3 class="card-title h5">守礼門</h3>
+              <p class="card-text">2000円札にものっている門。首里城の入口で、記念写真の定番スポットです。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-danger mb-2">見どころ 2</span>
+              <h3 class="card-title h5">西のアザナ</h3>
+              <p class="card-text">城の西のはしにある物見台。那覇の街と海がいちばんよく見える場所です。</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-danger mb-2">見どころ 3</span>
+              <h3 class="card-title h5">復元工事の見学</h3>
+              <p class="card-text">正殿を建て直している様子を見学できます。完成したら見られない「今だけ」の景色です。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="mb-5">
+      <h2 class="h3 border-start border-4 border-danger ps-2 mb-3">場所と地図</h2>
+      <!-- ★⑤ CH07 の「表 32%・地図 64%」を、col-md-4 / col-md-8 で（12 マスのうち 4 と 8） -->
+      <div class="row g-4">
+        <div class="col-md-4">
+          <table class="table">
+            <tbody>
+              <tr><th scope="row" class="text-nowrap">住所</th><td>沖縄県那覇市首里金城町1-2</td></tr>
+              <tr><th scope="row" class="text-nowrap">アクセス</th><td>ゆいレール「首里駅」から歩いて約15分</td></tr>
+              <tr><th scope="row" class="text-nowrap">開園時間</th><td><a href="https://www.oki-park.jp/shurijo/">公式サイト</a>で確認</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-8">
+          <!-- ★⑥ ratio：中の iframe を 4:3 にしてくれる（CH07 で自分で書いた aspect-ratio の代わり） -->
+          <div class="ratio ratio-4x3 rounded overflow-hidden shadow-sm">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3579.37!2d127.71938!3d26.216999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2s!5e0!3m2!1sja!2sjp!4v1796004996259!5m2!1sja!2sjp" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="首里城公園の地図"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="video" class="mb-5">
+      <h2 class="h3 border-start border-4 border-danger ps-2 mb-3">動画で見る</h2>
+      <div class="ratio ratio-16x9 rounded overflow-hidden shadow-sm">
+        <iframe src="https://www.youtube.com/embed/fMQFsWXdyEw" title="首里城公園PV（60s）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <p class="small text-body-secondary mt-2">動画：首里城公園 公式チャンネル「首里城公園PV（60s）」</p>
+    </section>
+
+    <section id="contact" class="mb-5">
+      <h2 class="h3 border-start border-4 border-danger ps-2 mb-3">お問い合わせ</h2>
+      <!-- ★⑦ フォーム：form-label・form-control を付けるだけで整う -->
+      <form action="thanks.html" method="get" class="card card-body shadow-sm">
+        <div class="mb-3">
+          <label for="name" class="form-label">お名前</label>
+          <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">メールアドレス</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" required>
+          <div class="form-text">練習用のページなので、本当には届きません。</div>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">メッセージ</label>
+          <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="submit" class="btn btn-shuri px-4">送信する</button>
+          <a class="btn btn-outline-secondary" href="mailto:info@example.com?subject=おすすめスポットについて">メールで問い合わせる</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="bg-shuri text-white text-center py-3">
+    <small>&copy; 2026 わたしのおすすめスポット ／ 画像：ChatGPT で生成</small>
+  </footer>
+
+  <!-- ★⑧ Bootstrap の JavaScript（☰ ボタンを動かすのに必要）。body の最後に置く -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
