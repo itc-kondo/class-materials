@@ -35,7 +35,7 @@
   <p class="article-dates"><span>投稿日 2026年11月30日</span><span>更新日 2026年12月7日</span></p>
 
   <p class="note">教科書 <strong>CHAPTER07「外部メディアを利用する」（p.269〜304）</strong>の内容です。<br>
-  ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong><br>
+  ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong>（<strong>iframe の中身</strong>も）<br>
   ③ 【復習】<strong>背景画像</strong>（7-2）　④ <strong>Google マップ</strong>（7-3）　⑤ <strong>メールのリンク mailto</strong>（7-4）<br>
   ⑥ <strong>SNS</strong>（Instagram 7-5・X 7-6）　⑦ <strong>YouTube</strong>（7-7）　⑧ <strong>レスポンシブ</strong>（7-8）　⑨ <strong>OGP</strong>（7-9）<br>
   ⑩ 先生のリポジトリ <strong><code>itc-kondo/ch07</code> を Fork</strong> して「わたしのおすすめスポット」ページを作り、<strong>Pages で公開して URL を提出</strong>（できた人は 7-10 のマイマップへ）</p>
@@ -175,6 +175,92 @@
   </details>
   <p>ほかのサイトでも同じことができます。たとえば <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN の iframe のページ</a>には、動く見本が iframe で埋め込まれています。<strong>ネットワークタブは「自分のブラウザが何をしたか」の記録を見るだけ</strong>なので、ふだん見ているサイトで試しても問題ありません（相手のサーバーに何か仕掛けるわけではない）。好きなサイトを開いて「どこと通信しているか」をのぞいてみましょう。</p>
   <p class="note">開発ツールの使い方は、Chrome の公式ガイド <a href="https://developer.chrome.com/docs/devtools/network?hl=ja">「ネットワーク アクティビティを検査する」</a>にくわしく書いてあります。</p>
+
+  <h3 id="inside">iframe の「窓の向こう」は、そもそも何なのか</h3>
+  <p>iframe は「画像をはめこむ」のとは違います。<strong>ページの中に、もう1つ小さなブラウザ（タブ）を開いている</strong>ようなものです。窓の向こうには、自分のページとは別の</p>
+  <ul>
+    <li><strong>HTML（<code>document</code>）</strong>…… Google が返した、地図のページそのもの</li>
+    <li><strong>JavaScript の世界（<code>window</code>）</strong>…… 地図を動かすプログラムが、そこで動いている</li>
+    <li><strong>URL と「戻る」の履歴</strong>…… 窓の中だけで別に持っている</li>
+  </ul>
+  <p>が丸ごとあります。仕様書ではこれを<strong>「入れ子のブラウジング コンテキスト（nested browsing context）」</strong>と呼んでいます。開発ツールの「要素」タブで iframe の下に <code>#document</code> がもう1つ出てくるのは、このためです。</p>
+
+  <h4>本物をのぞく①：地図の iframe に届く HTML</h4>
+  <p>見本ページの地図の <code>src</code>（<code>https://www.google.com/maps/embed?pb=…</code>）に、iframe と同じようにアクセスしてみると、返ってきたのは <strong>たった 1.4KB の HTML</strong> でした（2026年12月7日・先生の PC で取得。長い部分は「…」で省略）。</p>
+  <div class="code-frame"><span class="code-name">https://www.google.com/maps/embed?pb=… が返す HTML（実物）</span><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;style type="text/css"&gt;
+      html, body, #mapDiv {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id="mapDiv"&gt;&lt;/div&gt;          ← 地図が入る「空っぽの箱」
+
+    &lt;script nonce="…"&gt;
+      function onEmbedLoad() {
+        initEmbed([…,["ja","jp"],…,[[[3579.37,127.71938,26.216999],[0,0,0],null,13.1…],…]);
+      }                                   ↑ 首里城の経度・緯度（pb= の中に書いてあった数字）
+      function onApiLoad() {
+        var embed = document.createElement('script');
+        embed.src = "https://maps.gstatic.com/maps-api-v3/embed/js/…/init_embed.js";
+        document.body.appendChild(embed);
+      }
+    &lt;/script&gt;
+    &lt;script src="https://maps.googleapis.com/maps/api/js?key=…&amp;language=ja&amp;region=jp&amp;callback=onApiLoad" async defer&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <p>中身は<strong>空っぽの <code>&lt;div&gt;</code> と、JavaScript を読みこむ <code>&lt;script&gt;</code> だけ</strong>です。地図の絵は HTML には1枚も書かれていません。</p>
+  <ol>
+    <li>ブラウザがこの HTML を受け取る</li>
+    <li><code>&lt;script src="…maps/api/js…"&gt;</code> で、Google マップのプログラム（JavaScript）を取りに行く</li>
+    <li>読みこめたら <code>onApiLoad</code> が呼ばれ、さらに <code>init_embed.js</code> を取りに行く</li>
+    <li>そのプログラムが <code>initEmbed(…)</code> に書かれた経度・緯度・ズームを読んで、<strong>必要な地図の絵（タイル）を取りに行き</strong>、<code>#mapDiv</code> の中に並べる</li>
+  </ol>
+  <p>だから地図1つで <strong>60回以上</strong>も通信していたわけです（上の表）。<code>pb=</code> の長い文字列は、この「どこを・どのくらいの大きさで・何語で」を Google のサーバーに伝えるためのものでした。</p>
+
+  <h4>本物をのぞく②：YouTube の iframe に届く HTML</h4>
+  <p>YouTube の <code>https://www.youtube.com/embed/fMQFsWXdyEw</code> は、<strong>約 155KB</strong> と地図の100倍以上ありました。それでも骨組みは同じで、<code>&lt;body&gt;</code> の最初は <code>&lt;div id="player"&gt;&lt;/div&gt;</code> という<strong>空っぽの箱</strong>です。残りのほとんどは、15個の <code>&lt;script&gt;</code>（プレーヤー本体の <code>base.js</code> など）と、ボタンの日本語の文字（「字幕がオンになりました」など）でした。再生ボタンもシークバーも、<strong>JavaScript が後から箱の中に作っている</strong>のです。</p>
+
+  <h4>窓には「ガラス」がある：外から中はさわれない</h4>
+  <p>窓の向こうが別のサイト（<strong>別のオリジン</strong>）の時、<strong>自分のページの JavaScript から窓の中を読むことはできません</strong>。これを<strong>同一オリジンポリシー</strong>と言います。見本ページの開発ツールの「コンソール」で、実際に試してみましょう。</p>
+  <div class="code-frame"><span class="code-name">コンソール（見本ページで実行・Chrome での実際の結果）</span><pre><code>document.querySelector('.map iframe').contentDocument
+// → null（中の HTML は見せてもらえない）
+
+document.querySelector('.map iframe').contentWindow.location.href
+// → SecurityError: … Blocked a frame with origin "https://itc-kondo.github.io"
+//   from accessing a cross-origin frame.（別のオリジンの窓をのぞこうとしたのでブロック）</code></pre></div>
+  <p>もしこれが読めてしまったら、<strong>悪いサイトが銀行のページを iframe で開いて、中の残高やパスワードを読む</strong>ことができてしまいます。ガラスがあるから、安心して埋め込みが使えるのです。</p>
+  <p class="note">開発ツールで中を見られるのは、<strong>開発ツールがブラウザそのものの機能</strong>だからです（ページの JavaScript ではない）。コンソールの左上の <code>top</code> と書かれた▼を押すと、<code>www.google.com</code> などの窓を選んで、<strong>窓の中でコマンドを実行</strong>することもできます。</p>
+
+  <h4>窓の向こうは「別のプログラム」で動いている</h4>
+  <p>Chrome は、別のサイトの iframe を<strong>別のプロセス（別のプログラム）</strong>で動かしています（<strong>サイト分離</strong>）。地図のプログラムが重くなったり落ちたりしても、自分のページは巻きこまれにくく、メモリの中を盗み見されるような攻撃も防げます。</p>
+  <p>Chrome で見本ページを開いたまま、<kbd>Shift</kbd>+<kbd>Esc</kbd> で<strong>タスク マネージャー</strong>を開くと、「<strong>サブフレーム: https://google.com</strong>」「<strong>サブフレーム: https://youtube.com</strong>」のような行が出てきます（出る名前は Chrome のバージョンで少し変わります）。これが窓の向こうで動いているプログラムです。</p>
+
+  <h4>埋め込みを「断る」サイトもある</h4>
+  <p>試しに <code>&lt;iframe src="https://www.google.com/"&gt;</code> と書いても、Google のトップページは表示されません。<strong>サーバーが返事の中で「よそのページの窓に入れないで」と言っている</strong>からです（他人のサイトを窓に入れて、透明なボタンを重ねてクリックさせる<strong>クリックジャッキング</strong>という攻撃を防ぐため）。返事のヘッダーを実際に見てみました（2026年12月7日）。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>返事のヘッダー</th><th>iframe に入る？</th></tr></thead>
+    <tbody>
+      <tr><td><code>https://www.google.com/</code></td><td><code>X-Frame-Options: SAMEORIGIN</code>（同じサイトの中だけ OK）</td><td>✕</td></tr>
+      <tr><td><code>https://www.youtube.com/</code></td><td><code>X-Frame-Options: SAMEORIGIN</code></td><td>✕</td></tr>
+      <tr><td><code>https://github.com/</code></td><td><code>X-Frame-Options: deny</code>（どこでもダメ）</td><td>✕</td></tr>
+      <tr><td><code>https://www.google.com/maps/embed?…</code></td><td>（<code>X-Frame-Options</code> なし）</td><td>○</td></tr>
+      <tr><td><code>https://www.youtube.com/embed/…</code></td><td>（<code>X-Frame-Options</code> なし）</td><td>○</td></tr>
+    </tbody>
+  </table></div>
+  <p>だから埋め込みには、ふつうのページの URL ではなく、<strong>「埋め込む」ボタンがくれる専用の URL（<code>/embed</code>）</strong>を使うのです。開発ツールのネットワークタブで、ページの行 →「ヘッダー」→「レスポンス ヘッダー」を見ると、自分でも確かめられます。</p>
+
+  <details class="yodan">
+    <summary>☕ 余談：窓の中と外が「会話」する方法（postMessage）</summary>
+    <p>ガラスがあるとはいえ、まったく話せないわけではありません。<strong><code>postMessage()</code></strong> という「手紙」を窓ごしに渡す方法があり、受け取る側が「この相手からの手紙なら読む」と決めて返事をします。中身をのぞくのではなく、<strong>相手が許したことだけ</strong>ができるしくみです。</p>
+    <p>YouTube の <a href="https://developers.google.com/youtube/iframe_api_reference?hl=ja">IFrame Player API</a> を使うと、自分のページのボタンで動画を再生・一時停止できますが、裏ではこの <code>postMessage</code> で「再生して」と手紙を送っています。説明書は <a href="https://developer.mozilla.org/ja/docs/Web/API/Window/postMessage">MDN：Window.postMessage()</a>、同一オリジンポリシーは <a href="https://developer.mozilla.org/ja/docs/Web/Security/Defenses/Same-origin_policy">MDN：同一オリジンポリシー</a>、埋め込みを断るしくみは <a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Headers/X-Frame-Options">MDN：X-Frame-Options</a> にあります。</p>
+    <p>逆に、埋め込む側が「この窓の中では、これをさせない」と決める <code>sandbox</code> 属性もあります（例：<code>&lt;iframe sandbox src="…"&gt;</code> と書くと、窓の中の JavaScript もフォームの送信も止まる）。</p>
+  </details>
 
   <!-- ===================================================== -->
   <h2 id="cover">3. 【復習】ページ上部に背景画像を設定しよう（教科書 7-2）</h2>
