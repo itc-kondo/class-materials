@@ -39,7 +39,8 @@
   ③ <strong>どう便利？</strong> 弱点は？（CH07 のページと CSS の量を比べる）　④ 【復習】<strong>CDN から読みこむ</strong>しくみと <code>integrity</code><br>
   ⑤ はじめの1枚（<strong>スターターテンプレート</strong>）　⑥ <strong>グリッド</strong>（12マスとブレークポイント）　⑦ <strong>ユーティリティ</strong>（<code>m-3</code>・<code>ratio</code> など）<br>
   ⑧ <strong>コンポーネント</strong>（ナビ・カード・フォーム）　⑨ <strong>自分の色にする</strong>（カスタマイズ）　⑩ 開発ツールで<strong>中身をのぞく</strong><br>
-  ⑪ 課題：CH07 の「おすすめスポット」を <strong>Bootstrap で作り直す</strong>（<code>bootstrap-spot</code>）</p>
+  ⑪ 【復習】<strong>説明書（Javadoc）と本物のコード</strong>：Java の <code>==</code> と <code>equals</code> はなぜ結果が変わる？ Bootstrap ではどこ？<br>
+  ⑫ 課題：CH07 の「おすすめスポット」を <strong>Bootstrap で作り直す</strong>（<code>bootstrap-spot</code>）</p>
   <p class="note">CH07 と同じく、<strong>「☕ 余談」</strong>は開くと「そのしくみは、そもそもどこで決まっているの？」という裏側の話が読めます。課題には必要ないので、気になった所だけどうぞ。</p>
 
   <!-- ===================================================== -->
@@ -487,7 +488,203 @@ section {
   </details>
 
   <!-- ===================================================== -->
-  <h2 id="task">11. 課題：おすすめスポットのページを Bootstrap で作り直す</h2>
+  <h2 id="docs">11. 【復習】説明書（Javadoc）と「本物のコード」はどこにある？</h2>
+  <p>CH07 の余談で、Java には <strong>Javadoc</strong> という公式の説明書がある、という話をしました。Java では、クラスの中に書く関数のことを<strong>メソッド</strong>と呼び、Javadoc には<strong>メソッドごとに「何を渡すと、何が返ってくるか」</strong>が書いてあります。ここでは、</p>
+  <ul>
+    <li>その説明書は、<strong>どうやって作られている</strong>のか</li>
+    <li>説明書の向こうにある<strong>本物のコード</strong>は、どこにあるのか</li>
+    <li>それを読むと、たとえば<strong>「同じイコールなのに結果が変わる」</strong>理由まで分かる</li>
+  </ul>
+  <p>を、Java で確かめてから、<strong>Bootstrap ではどうなっているか</strong>を比べます。</p>
+
+  <h3 id="javadoc">Java：説明書は「ソースコードのコメント」から自動で作られる</h3>
+  <p>たとえば、文字列を比べる <code>String</code> の <code>equals</code> メソッド。Javadoc では <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)">String.equals（Java 21 の Javadoc）</a>にあります。</p>
+  <p>そして<strong>本物のコード</strong>は、Java を作っている <strong>OpenJDK</strong> が GitHub で公開しています。<a href="https://github.com/openjdk/jdk21u/blob/jdk-21%2B35/src/java.base/share/classes/java/lang/String.java#L1839-L1864">String.java の 1839〜1864 行目</a>がそれです。</p>
+  <div class="code-frame"><span class="code-name">openjdk/jdk21u（jdk-21+35）：src/java.base/share/classes/java/lang/String.java 1839〜1864行目</span><pre><code>    /**
+     * Compares this string to the specified object.  The result is {@code
+     * true} if and only if the argument is not {@code null} and is a {@code
+     * String} object that represents the same sequence of characters as this
+     * object.
+     *
+     * &lt;p&gt;For finer-grained String comparison, refer to
+     * {@link java.text.Collator}.
+     *
+     * @param  anObject
+     *         The object to compare this {@code String} against
+     *
+     * @return  {@code true} if the given object represents a {@code String}
+     *          equivalent to this string, {@code false} otherwise
+     *
+     * @see  #compareTo(String)
+     * @see  #equalsIgnoreCase(String)
+     */
+    public boolean equals(Object anObject) {
+        if (this == anObject) {
+            return true;
+        }
+        return (anObject instanceof String aString)
+                &amp;&amp; (!COMPACT_STRINGS || this.coder == aString.coder)
+                &amp;&amp; StringLatin1.equals(value, aString.value);
+    }</code></pre></div>
+  <p>上半分の <strong><code>/** … */</code> のコメントが、そのまま Javadoc のページの文章になっています</strong>。<code>javadoc</code> という道具がソースコードを読んで、このコメントを集めて HTML の説明書を作っているのです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>コメントの書き方</th><th>Javadoc のページでは</th></tr></thead>
+    <tbody>
+      <tr><td><code>/**</code> の後の最初の文</td><td>メソッドの一覧に出る、ひとことの説明</td></tr>
+      <tr><td><code>@param 名前 説明</code></td><td>「パラメータ」＝ 何を渡すか</td></tr>
+      <tr><td><code>@return 説明</code></td><td>「戻り値」＝ 何が返ってくるか</td></tr>
+      <tr><td><code>@see</code>・<code>{@link …}</code></td><td>「関連項目」＝ ほかのメソッドへのリンク</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="javadoc-try">やってみよう：自分のクラスの Javadoc を作る</h4>
+  <p>Javadoc は Oracle だけのものではありません。<strong>JDK（Java の開発キット）に入っている <code>javadoc</code> コマンドで、だれでも作れます</strong>。</p>
+  <div class="code-frame"><span class="code-name">Spot.java</span><pre><code>/**
+ * おすすめスポットを表すクラス。
+ */
+public class Spot {
+    private String name;
+
+    /**
+     * スポットを作る。
+     *
+     * @param name スポットの名前（例：首里城公園）
+     */
+    public Spot(String name) {
+        this.name = name;
+    }
+
+    /**
+     * 紹介文を返す。
+     *
+     * @param reason おすすめの理由
+     * @return 「○○は、△△ のでおすすめです。」という文
+     */
+    public String introduce(String reason) {
+        return name + "は、" + reason + "のでおすすめです。";
+    }
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">ターミナル（Spot.java のあるフォルダで）</span><pre><code>javadoc -encoding UTF-8 -docencoding UTF-8 -charset UTF-8 -d docs Spot.java
+xdg-open docs/Spot.html      # Ubuntu でブラウザが開く</code></pre></div>
+  <figure>
+    <img src="img/bootstrap/javadoc-spot.webp" alt="javadoc コマンドで作った Spot クラスの説明書。コンストラクタ Spot(String name) は「スポットを作る。」、メソッド introduce(String reason) は「紹介文を返す。」と、コメントに書いた文がそのまま出ている" width="1100" height="760" loading="lazy">
+    <figcaption>先生の PC（Java 23・日本語の環境）で作った Spot の説明書。コメントに書いた文が、そのまま表に入っている</figcaption>
+  </figure>
+  <p class="note">画面の下に、<strong>「クラスから継承されたメソッド java.lang.Object」</strong>として <code>equals</code> が出ています。<code>Spot</code> では <code>equals</code> を書いていないのに、です。これが次の話につながります。</p>
+
+  <h3 id="equals">同じ「イコール」なのに、なぜ結果が変わる？（<code>==</code> と <code>equals</code>）</h3>
+  <p>Java で、次のプログラムを実行してみました（先生の PC・Java 23）。</p>
+  <div class="code-frame"><span class="code-name">Main.java</span><pre><code>public class Main {
+    public static void main(String[] args) {
+        String a = "hello";
+        String b = "hello";
+        String c = new String("hello");
+        System.out.println(a == b);       // ①
+        System.out.println(a == c);       // ②
+        System.out.println(a.equals(c));  // ③
+
+        Integer x = 127, y = 127;
+        Integer p = 128, q = 128;
+        System.out.println(x == y);       // ④
+        System.out.println(p == q);       // ⑤
+        System.out.println(p.equals(q));  // ⑥
+    }
+}</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>比べたもの</th><th>結果</th><th>なぜ？</th></tr></thead>
+    <tbody>
+      <tr><td>①</td><td><code>a == b</code></td><td><strong>true</strong></td><td><code>"hello"</code> と直接書いた文字列は、Java が<strong>1つだけ作って使い回す</strong>。a と b は<strong>同じ物</strong>を指している</td></tr>
+      <tr><td>②</td><td><code>a == c</code></td><td><strong>false</strong></td><td><code>new String(…)</code> は<strong>新しい物を作る</strong>。中身は同じ "hello" でも、<strong>別の物</strong></td></tr>
+      <tr><td>③</td><td><code>a.equals(c)</code></td><td><strong>true</strong></td><td><code>equals</code> は<strong>中身の文字</strong>を1文字ずつ比べる</td></tr>
+      <tr><td>④</td><td><code>x == y</code>（127）</td><td><strong>true</strong></td><td>-128〜127 の <code>Integer</code> は、Java が<strong>用意しておいた物を使い回す</strong>（下で説明）</td></tr>
+      <tr><td>⑤</td><td><code>p == q</code>（128）</td><td><strong>false</strong></td><td>128 は用意されていないので、<strong>そのたびに新しく作る</strong>。別の物</td></tr>
+      <tr><td>⑥</td><td><code>p.equals(q)</code></td><td><strong>true</strong></td><td>中身の数字は同じ</td></tr>
+    </tbody>
+  </table></div>
+  <p>つまり、<strong><code>==</code> は「同じ物か」</strong>、<strong><code>equals</code> は「中身が同じか」</strong>を比べています。同じ教科書を2冊持っている時、「中身は同じ（<code>equals</code>）」だけど「同じ1冊（<code>==</code>）」ではない、というのと同じです。<strong>文字列やオブジェクトを比べる時は <code>equals</code> を使う</strong>のが Java の決まりです。</p>
+  <p class="note warn">①と④が <code>true</code> になるので、<strong>テストでたまたまうまく動いてしまう</strong>のがこわいところです。127 までは動いていたのに、128 になったとたん <code>false</code> になる…というバグは、本当によく起きます。</p>
+
+  <h4>本物のコードで確かめる</h4>
+  <p><strong>なぜ 127 と 128 で変わるのか</strong>は、説明書と本物のコードに、ちゃんと書いてあります。<code>Integer x = 127;</code> と書くと、Java は裏で <code>Integer.valueOf(127)</code> を呼んでいます（コンパイルしたものを <code>javap -c Main</code> で見ると、<code>Integer.valueOf</code> が4回出てきます）。その <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Integer.html#valueOf(int)">Integer.valueOf の Javadoc</a> と、<a href="https://github.com/openjdk/jdk21u/blob/jdk-21%2B35/src/java.base/share/classes/java/lang/Integer.java#L1051-L1071">本物のコード（Integer.java 1051〜1071行目）</a>がこれです。</p>
+  <div class="code-frame"><span class="code-name">openjdk/jdk21u（jdk-21+35）：Integer.java 1051〜1071行目</span><pre><code>    /**
+     * Returns an {@code Integer} instance representing the specified
+     * {@code int} value.  If a new {@code Integer} instance is not
+     * required, this method should generally be used in preference to
+     * the constructor {@link #Integer(int)}, as this method is likely
+     * to yield significantly better space and time performance by
+     * caching frequently requested values.
+     *
+     * This method will always cache values in the range -128 to 127,
+     * inclusive, and may cache other values outside of this range.
+     *
+     * @param  i an {@code int} value.
+     * @return an {@code Integer} instance representing {@code i}.
+     * @since  1.5
+     */
+    @IntrinsicCandidate
+    public static Integer valueOf(int i) {
+        if (i &gt;= IntegerCache.low &amp;&amp; i &lt;= IntegerCache.high)
+            return IntegerCache.cache[i + (-IntegerCache.low)];
+        return new Integer(i);
+    }</code></pre></div>
+  <p>Javadoc に <strong>「-128 から 127 の値は必ずキャッシュする（用意しておいた物を返す）」</strong>と書いてあり、コードでも <strong>範囲内なら <code>IntegerCache.cache[…]</code>（用意しておいた物）、範囲外なら <code>new Integer(i)</code>（新しく作る）</strong>になっています。これが④と⑤の正体です。</p>
+  <p>もう1つ。<code>String</code> の <code>equals</code>（上のコード）は、<strong>最初に <code>this == anObject</code>（同じ物なら、中身を見るまでもなく true）</strong>を確かめてから、中身を比べていました。そして、<code>Spot</code> のように <code>equals</code> を書いていないクラスが受け継いでいる <code>Object</code> の <code>equals</code> は、<a href="https://github.com/openjdk/jdk21u/blob/jdk-21%2B35/src/java.base/share/classes/java/lang/Object.java#L163-L165">本物のコード</a>を見ると、たった1行です。</p>
+  <div class="code-frame"><span class="code-name">openjdk/jdk21u（jdk-21+35）：Object.java 163〜165行目</span><pre><code>    public boolean equals(Object obj) {
+        return (this == obj);
+    }</code></pre></div>
+  <p><strong>自分で <code>equals</code> を書かないと、<code>equals</code> も <code>==</code> と同じ「同じ物か」になる</strong>ということです。<code>String</code> や <code>Integer</code> は、「中身で比べる」<code>equals</code> を自分で書き直して（オーバーライドして）いるから、中身で比べられるのです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>知りたいこと</th><th>どこを見る？</th></tr></thead>
+    <tbody>
+      <tr><td>このメソッドは<strong>どう使う</strong>？</td><td><strong>Javadoc</strong>（使う人向けの説明書）</td></tr>
+      <tr><td><strong>本当は中で何をしている</strong>？</td><td><strong>OpenJDK のソースコード</strong>（GitHub）</td></tr>
+      <tr><td><code>==</code> は<strong>言語のルールとして</strong>どう決まっている？</td><td><strong>Java 言語仕様（JLS）</strong>：<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-15.html#jls-15.21.3">15.21.3 参照の等価演算子</a>・<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-3.html#jls-3.10.5">3.10.5 文字列リテラル</a>・<a href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-5.html#jls-5.1.7">5.1.7 ボクシング変換</a>（英語）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">CH07 の余談の「<strong>MDN（使う人向け）・Chromium のコード（本物）・WHATWG の仕様書（ルール）</strong>」と、まったく同じ3段の形です。言語が変わっても、調べ方は同じです。</p>
+
+  <h3 id="js-equals">JavaScript にも「2つのイコール」がある（Bootstrap の中で）</h3>
+  <p>Bootstrap の JavaScript を、もう一度見てみます。1章の余談の <code>collapse.js</code> には <code>event.target.tagName === 'A'</code> と、<strong>イコールが3つ</strong>の <code>===</code> がありました。JavaScript にも2種類のイコールがあり、<strong>Java とは意味が違います</strong>。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>式</th><th><code>==</code>（2つ）</th><th><code>===</code>（3つ）</th></tr></thead>
+    <tbody>
+      <tr><td><code>1 ? '1'</code>（数字の1と、文字の'1'）</td><td><strong>true</strong></td><td><strong>false</strong></td></tr>
+      <tr><td><code>0 ? ''</code>（0と、空の文字）</td><td><strong>true</strong></td><td><strong>false</strong></td></tr>
+      <tr><td><code>null ? undefined</code></td><td><strong>true</strong></td><td><strong>false</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">（先生の PC の Node.js で実行した結果）<code>==</code> は、<strong>型がちがうと、勝手に型をそろえてから比べる</strong>ので、思わぬ物が <code>true</code> になります。<code>===</code> は<strong>型も含めて同じか</strong>を比べます。<strong>Bootstrap の <code>collapse.js</code> の中は <code>===</code> が5回、<code>==</code> は0回</strong>でした。迷ったら <code>===</code> を使うのが今のふつうです（<a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness">MDN：等価性の比較と同一性</a>）。</p>
+
+  <h3 id="bs-docs">Bootstrap の「Javadoc」と「本物のコード」はどこ？</h3>
+  <p>Bootstrap の JavaScript にも、Java と同じように<strong>メソッド</strong>があります。☰ のメニューを開け閉めしているのは <code>Collapse</code> の <code>toggle()</code> です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>Java（String.equals）</th><th>Bootstrap（Collapse.toggle）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>説明書</strong></td><td><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html#equals(java.lang.Object)">Javadoc</a></td><td><a href="https://getbootstrap.com/docs/5.3/components/collapse/#methods">公式ドキュメントの Collapse → Methods</a>（<code>toggle</code>・<code>show</code>・<code>hide</code>・<code>getOrCreateInstance</code> など）</td></tr>
+      <tr><td><strong>元の文</strong></td><td>ソースコードの <code>/** … */</code> コメント（同じファイル）</td><td><strong>別のファイル</strong>に人が書いている：<a href="https://github.com/twbs/bootstrap/blob/v5.3.9/site/src/content/docs/components/collapse.mdx?plain=1#L193">site/src/content/docs/components/collapse.mdx 193行目</a></td></tr>
+      <tr><td><strong>コード</strong></td><td><a href="https://github.com/openjdk/jdk21u/blob/jdk-21%2B35/src/java.base/share/classes/java/lang/String.java#L1839-L1864">String.java 1839〜1864行目</a></td><td><a href="https://github.com/twbs/bootstrap/blob/v5.3.9/js/src/collapse.js#L103-L109">js/src/collapse.js 103〜109行目</a></td></tr>
+      <tr><td><strong>テスト</strong></td><td>OpenJDK の <code>test</code> フォルダ</td><td><a href="https://github.com/twbs/bootstrap/blob/v5.3.9/js/tests/unit/collapse.spec.js">js/tests/unit/collapse.spec.js</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="code-frame"><span class="code-name">twbs/bootstrap v5.3.9：js/src/collapse.js 103〜109行目（toggle の本体）</span><pre><code>  toggle() {
+    if (this._isShown()) {
+      this.hide()
+    } else {
+      this.show()
+    }
+  }</code></pre></div>
+  <p>「開いていたら <code>hide()</code>、閉じていたら <code>show()</code>」という、思ったよりずっと短いコードです。<strong>説明書に書いてある名前（<code>toggle</code>）で検索すれば、本物のコードにたどり着ける</strong>のは、Java も Bootstrap も同じです。</p>
+
+  <h4 id="bs-try">やってみよう：説明書のメソッドを、自分で呼んでみる</h4>
+  <ol>
+    <li><a href="demo/bootstrap-sample/" target="_blank" rel="noopener">Bootstrap 版の見本</a>を開き、開発ツールのデバイスモード（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で<strong>スマホの幅</strong>にする（☰ が出る幅）</li>
+    <li>「コンソール」に、説明書に書いてあるとおりに打ちこむ</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">コンソール</span><pre><code>bootstrap.Collapse.getOrCreateInstance('#menu').toggle()</code></pre></div>
+  <p>☰ を押していないのに、<strong>メニューが開きます</strong>（もう一度打つと閉じる）。<code>data-bs-toggle</code> の目印でボタンが押された時、Bootstrap が裏でやっているのは<strong>これと同じこと</strong>でした（1章の余談の <code>Collapse.getOrCreateInstance(element, …).toggle()</code>）。先生の PC でも、実行するとメニューに <code>show</code> クラスが付いて開くのを確かめました。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="task">12. 課題：おすすめスポットのページを Bootstrap で作り直す</h2>
   <p>CH07 で作った<strong>「わたしのおすすめスポット」を、Bootstrap で作り直します</strong>。中身（文章・地図・動画）は CH07 のものをそのまま使ってOK。<strong>自分で書く CSS を、どれだけ減らせるか</strong>に挑戦しましょう。</p>
   <p>▶ <a href="demo/bootstrap-sample/" target="_blank" rel="noopener">完成見本を開く（demo/bootstrap-sample/）</a>　PC とスマホの幅で見てみよう（スマホでは ☰ を押してみる）</p>
 
