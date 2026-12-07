@@ -38,7 +38,7 @@
   ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong><br>
   ③ 【復習】<strong>背景画像</strong>（7-2）　④ <strong>Google マップ</strong>（7-3）　⑤ <strong>メールのリンク mailto</strong>（7-4）<br>
   ⑥ <strong>SNS</strong>（Instagram 7-5・X 7-6）　⑦ <strong>YouTube</strong>（7-7）　⑧ <strong>レスポンシブ</strong>（7-8）　⑨ <strong>OGP</strong>（7-9）<br>
-  ⑩ 先生のリポジトリ <strong><code>itc-kondo/ch07</code> を Fork</strong> して「わたしのおすすめスポット」ページを作り、<strong>プルリクエストで提出</strong>（できた人は 7-10 のマイマップへ）</p>
+  ⑩ 先生のリポジトリ <strong><code>itc-kondo/ch07</code> を Fork</strong> して「わたしのおすすめスポット」ページを作り、<strong>Pages で公開して URL を提出</strong>（できた人は 7-10 のマイマップへ）</p>
   <p class="note">ところどころにある <strong>「☕ 余談」</strong>は、開くと「そのしくみは、そもそもどこで決まっているの？」という裏側の話が読めます。課題には必要ないので、気になった所だけどうぞ。</p>
 
   <!-- ===================================================== -->
@@ -447,11 +447,11 @@
   <p>▶ <a href="demo/media-sample/" target="_blank" rel="noopener">完成見本を開く（demo/media-sample/）</a>　PC とスマホの幅（開発ツールの <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で見てみよう<br>
   ▶ <a href="https://github.com/itc-kondo/ch07">課題のひな形（GitHub：itc-kondo/ch07）</a>　← ここを Fork してスタート</p>
 
-  <h3 id="flow">今回の進め方：Fork（フォーク）とプルリクエスト</h3>
+  <h3 id="flow">今回の進め方：Fork（フォーク）</h3>
   <p>今回は自分でゼロからリポジトリを作るのではなく、<strong>先生のリポジトリ <code>itc-kondo/ch07</code> を「Fork（フォーク）」して</strong>始めます。Fork は、<strong>人のリポジトリを、自分のアカウントにまるごとコピーする</strong>機能です。コピーなので、自分の Fork をいくら書きかえても先生のリポジトリは変わりません。</p>
-  <p>できたら、先生のリポジトリに<strong>「プルリクエスト（PR）」</strong>を送って提出します。PR は「わたしの変更を見てください（取りこんでください）」というお願いのことで、実際のチーム開発やオープンソースでも、この <strong>Fork → 変更 → PR</strong> の流れで人のプロジェクトに参加します。</p>
+  <p>できたら自分の Fork を <strong>GitHub Pages で公開</strong>し、<strong>Classroom に URL を2つ</strong>（リポジトリと公開ページ）提出します。tile-site と同じ出し方です。</p>
   <figure>
-    <svg viewBox="0 0 760 300" role="img" aria-label="先生の itc-kondo/ch07 を Fork して自分の ch07 を作り、clone して PC で編集し、push して Pages で公開し、最後にプルリクエストで先生に提出する流れ" font-size="12.5">
+    <svg viewBox="0 0 760 300" role="img" aria-label="先生の itc-kondo/ch07 を Fork して自分の ch07 を作り、clone して PC で編集し、push して Pages で公開する流れ" font-size="12.5">
       <defs><marker id="me4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
       <text x="20" y="22" font-weight="600" class="dg-ink">GitHub（インターネット上）</text>
       <rect x="20" y="36" width="220" height="70" rx="10" class="dg-box"/>
@@ -462,8 +462,6 @@
       <text x="620" y="86" text-anchor="middle" font-size="11.5" class="dg-quiet">自分の Fork（コピー）</text>
       <path d="M240 60H498" class="dg-line" marker-end="url(#me4)"/>
       <text x="370" y="52" text-anchor="middle" class="dg-ink">① Fork（コピー）</text>
-      <path d="M498 92H242" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
-      <text x="370" y="112" text-anchor="middle" class="dg-ink">⑥ プルリクエスト＝提出</text>
       <rect x="500" y="150" width="240" height="50" rx="10" class="dg-zone"/>
       <text x="620" y="180" text-anchor="middle" class="dg-ink">🌐 https://ユーザー名.github.io/ch07/</text>
       <path d="M620 106V148" class="dg-line" marker-end="url(#me4)"/>
@@ -476,7 +474,7 @@
       <path d="M472 270C560 270 580 230 590 202" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
       <text x="560" y="290" class="dg-ink">④ push</text>
     </svg>
-    <figcaption>自分が書きかえるのは「自分の Fork」だけ。先生のリポジトリには PR で「見てください」と送る</figcaption>
+    <figcaption>自分が書きかえるのは「自分の Fork」だけ。先生のリポジトリは何も変わらない</figcaption>
   </figure>
 
   <h3 id="rules">必ず入れるもの</h3>
@@ -491,7 +489,7 @@
       <tr><td>お問い合わせ</td><td>お問い合わせフォーム（03-form で作ったものを持ってきてOK）。<code>mailto</code> のボタンもあるとなおよい</td></tr>
       <tr><td>レスポンシブ</td><td>スマホの幅で、地図と動画がはみ出さない</td></tr>
       <tr><td>OGP</td><td><code>og:title</code>・<code>og:description</code>・<code>og:url</code>・<code>og:image</code>・<code>twitter:card</code></td></tr>
-      <tr><td>提出</td><td>先生のリポジトリへの<strong>プルリクエスト</strong></td></tr>
+      <tr><td>提出</td><td>Classroom に <strong>URL を2つ</strong>（自分の Fork・公開ページ）</td></tr>
     </tbody>
   </table></div>
 
@@ -517,8 +515,6 @@ code .</code></pre></div>
 ├── thanks.html
 ├── style.css
 ├── README.md
-├── .github/
-│   └── pull_request_template.md   ← 提出（PR）の時に出るチェックリスト
 └── images/
     ├── cover.webp   ← ヘッダーの背景画像（★⑦）。自分の画像に差しかえてOK
     └── ogp.jpg      ← OGP 画像（★⑥）</code></pre></div>
@@ -769,7 +765,7 @@ h2 {
       <tr><td>★⑧</td><td>スマホの幅（開発ツール）で地図と動画がはみ出さないか確かめる。<code>aspect-ratio</code> の数字を変えるとどうなる？ PC の幅で表と地図が横に並ぶ？</td></tr>
     </tbody>
   </table></div>
-  <p class="note">少し進むたびに <code>git add</code> → <code>git commit</code> → <code>git push</code> しておくと安心です（コミットの履歴は、PR の画面で先生も見られます）。</p>
+  <p class="note">少し進むたびに <code>git add</code> → <code>git commit</code> → <code>git push</code> しておくと安心です（コミットの履歴は、先生も自分の Fork のページから見られます）。</p>
 
   <h3 id="step3">STEP 3. push して、Pages で公開する</h3>
   <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>git add .
@@ -788,24 +784,16 @@ git push</code></pre></div>
   </ul>
   <p class="note">10分たっても公開されない時は、<strong>Actions</strong> タブを開いて赤い ✕ が出ていないか見てみよう。何か1行直して、もう一度 push すると動き出すこともあります。また、地図や動画は<strong>自分の PC で <code>index.html</code> を直接開いた時（<code>file://</code>）は表示されないことがあります</strong>。公開した URL（<code>https://</code>）で確かめましょう。</p>
 
-  <h3 id="submit">STEP 4. プルリクエストで提出する</h3>
-  <ol>
-    <li>自分の Fork のページで、ファイル一覧の上の <strong>「Contribute」→「Open pull request」</strong></li>
-    <li>上に <code>itc-kondo/ch07 ← 自分のユーザー名/ch07</code>（base：先生の <code>main</code> ← compare：自分の <code>main</code>）と出ていることを確かめる</li>
-    <li>タイトルを <strong><code>ch07 提出：自分の名前</code></strong> にする</li>
-    <li>本文には<strong>チェックリストのひな形</strong>が最初から入っている。名前・公開ページの URL を書き、できた項目の <code>[ ]</code> を <code>[x]</code> にする</li>
-    <li><strong>「Create pull request」</strong>で提出完了</li>
-  </ol>
-  <p class="note">PR を出した後に直したくなったら、<strong>自分の Fork にそのまま push するだけ</strong>で、PR の中身も自動で新しくなります（PR を出し直さなくてOK）。先生からのコメントも PR の画面に届きます。</p>
-  <p>Classroom には、次の3つの URL を提出します。</p>
+  <h3 id="submit">STEP 4. Classroom に URL を提出する</h3>
+  <p>Classroom には、次の<strong>2つの URL</strong> を提出します。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>提出するもの</th><th>URL の例</th></tr></thead>
     <tbody>
       <tr><td>① 自分の Fork（コード）</td><td><code>https://github.com/h-kondo/ch07</code></td></tr>
       <tr><td>② GitHub Pages（完成画面）</td><td><code>https://h-kondo.github.io/ch07/</code></td></tr>
-      <tr><td>③ プルリクエスト</td><td><code>https://github.com/itc-kondo/ch07/pull/番号</code></td></tr>
     </tbody>
   </table></div>
+  <p class="note">提出した後に直したくなったら、<strong>自分の Fork にそのまま push するだけ</strong>で OK です。URL は変わらないので、出し直さなくて大丈夫です。</p>
 
   <h3 id="check">提出前のチェックリスト</h3>
   <ul>
@@ -816,7 +804,7 @@ git push</code></pre></div>
     <li>スマホの幅で、地図と動画が画面からはみ出さない</li>
     <li><code>og:url</code> と <code>og:image</code> が <strong>自分の</strong> <code>https://…/ch07/</code> になっている（<code>ユーザー名</code> のままになっていない）</li>
     <li>公開ページの URL を貼ると、カードに自分の画像とタイトルが出る</li>
-    <li>プルリクエストのチェックリストを埋めた</li>
+    <li>Classroom に URL を2つ（Fork・公開ページ）貼った</li>
   </ul>
 
   <h3 id="extra">できた人は挑戦</h3>
