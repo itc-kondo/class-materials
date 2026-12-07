@@ -145,11 +145,15 @@
     </svg>
     <figcaption>サーバーが返すのは index.html だけ。そこに書かれた URL を、ブラウザが1つずつ取りに行っている</figcaption>
   </figure>
-  <p>見本ページを1回開いた時の通信を、先生の PC で実際に数えてみました（数は開くたびに少し変わります）。</p>
+  <p>見本ページを1回開いた時の通信を、先生の PC（Chrome・2026年12月7日）で実際に数えてみました。数は開くたびに少し変わります（何回か開くと 83〜89 件でした）。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>通信の相手</th><th>回数</th><th>何を取ってきた？</th></tr></thead>
     <tbody>
-      <tr><td colspan="3">（計測中）</td></tr>
+      <tr><td><code>itc-kondo.github.io</code>（自分の GitHub Pages）</td><td>3</td><td><code>index.html</code>・<code>style.css</code>・背景画像 <code>cover.webp</code></td></tr>
+      <tr><td>Google マップ関係（<code>www.google.com</code>・<code>maps.googleapis.com</code>・<code>maps.gstatic.com</code>・<code>fonts.gstatic.com</code> など）</td><td>62</td><td>地図のページ（1回）、地図を動かすプログラム（JavaScript）、地図の絵やアイコン、文字のフォント。うち28件は、地図のプログラムがブラウザの中で作った小さな画像（<code>data:</code>）</td></tr>
+      <tr><td>YouTube 関係（<code>www.youtube.com</code>・<code>i.ytimg.com</code>・<code>doubleclick.net</code> など）</td><td>18</td><td>プレーヤーのページ（1回）、プレーヤーのプログラム、サムネイル画像（<code>i.ytimg.com</code>）、広告関係（<code>doubleclick.net</code>）</td></tr>
+      <tr><td><strong>合計</strong></td><td><strong>83</strong></td><td>自分のサーバーとの通信は、たったの3件</td></tr>
+
     </tbody>
   </table></div>
   <p class="note">自分で書いた HTML は1枚なのに、<strong>通信の9割以上はよその会社のサーバー</strong>とやりとりしています。地図を埋め込むと、地図の中身は「見に来た人のブラウザ」と Google の間で直接やりとりされます。</p>
