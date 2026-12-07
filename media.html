@@ -31,14 +31,14 @@
 <main>
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>外部メディアを利用する ― 地図・YouTube・SNS をページに埋め込んで、OGP でシェアを整えよう（課題 ch07）</h1></div>
-  <ul class="tags"><li>HTML</li><li>iframe</li><li>Googleマップ</li><li>YouTube</li><li>OGP</li><li>課題</li></ul>
+  <ul class="tags"><li>HTML</li><li>iframe</li><li>Googleマップ</li><li>YouTube</li><li>OGP</li><li>Fork</li><li>課題</li></ul>
   <p class="article-dates"><span>投稿日 2026年11月30日</span><span>更新日 2026年12月7日</span></p>
 
   <p class="note">教科書 <strong>CHAPTER07「外部メディアを利用する」（p.269〜304）</strong>の内容です。<br>
   ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong><br>
   ③ 【復習】<strong>背景画像</strong>（7-2）　④ <strong>Google マップ</strong>（7-3）　⑤ <strong>メールのリンク mailto</strong>（7-4）<br>
   ⑥ <strong>SNS</strong>（Instagram 7-5・X 7-6）　⑦ <strong>YouTube</strong>（7-7）　⑧ <strong>レスポンシブ</strong>（7-8）　⑨ <strong>OGP</strong>（7-9）<br>
-  ⑩ <strong>新しいリポジトリ <code>ch07</code></strong> に「わたしのおすすめスポット」ページを作って提出（できた人は 7-10 のマイマップへ）</p>
+  ⑩ 先生のリポジトリ <strong><code>itc-kondo/ch07</code> を Fork</strong> して「わたしのおすすめスポット」ページを作り、<strong>プルリクエストで提出</strong>（できた人は 7-10 のマイマップへ）</p>
   <p class="note">ところどころにある <strong>「☕ 余談」</strong>は、開くと「そのしくみは、そもそもどこで決まっているの？」という裏側の話が読めます。課題には必要ないので、気になった所だけどうぞ。</p>
 
   <!-- ===================================================== -->
@@ -442,15 +442,48 @@
   </details>
 
   <!-- ===================================================== -->
-  <h2 id="task">10. 課題：新しいリポジトリ「ch07」に、おすすめスポットのページを作る</h2>
+  <h2 id="task">10. 課題：先生のリポジトリを Fork して、おすすめスポットのページを作る</h2>
   <p><strong>テーマ：「わたしのおすすめスポット」</strong>。自分のおすすめの場所（お店・観光地・地元の好きな場所など）を紹介するページを作ります。<strong>背景画像・地図・動画・お問い合わせ・OGP</strong> の入った1ページです（教科書 7-1 の「お問い合わせページ」にあたります）。</p>
-  <p>▶ <a href="demo/media-sample/" target="_blank" rel="noopener">見本ページを開く（demo/media-sample/）</a>　PC とスマホの幅（開発ツールの <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で見てみよう</p>
+  <p>▶ <a href="demo/media-sample/" target="_blank" rel="noopener">完成見本を開く（demo/media-sample/）</a>　PC とスマホの幅（開発ツールの <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>）で見てみよう<br>
+  ▶ <a href="https://github.com/itc-kondo/ch07">課題のひな形（GitHub：itc-kondo/ch07）</a>　← ここを Fork してスタート</p>
+
+  <h3 id="flow">今回の進め方：Fork（フォーク）とプルリクエスト</h3>
+  <p>今回は自分でゼロからリポジトリを作るのではなく、<strong>先生のリポジトリ <code>itc-kondo/ch07</code> を「Fork（フォーク）」して</strong>始めます。Fork は、<strong>人のリポジトリを、自分のアカウントにまるごとコピーする</strong>機能です。コピーなので、自分の Fork をいくら書きかえても先生のリポジトリは変わりません。</p>
+  <p>できたら、先生のリポジトリに<strong>「プルリクエスト（PR）」</strong>を送って提出します。PR は「わたしの変更を見てください（取りこんでください）」というお願いのことで、実際のチーム開発やオープンソースでも、この <strong>Fork → 変更 → PR</strong> の流れで人のプロジェクトに参加します。</p>
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="先生の itc-kondo/ch07 を Fork して自分の ch07 を作り、clone して PC で編集し、push して Pages で公開し、最後にプルリクエストで先生に提出する流れ" font-size="12.5">
+      <defs><marker id="me4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="20" y="22" font-weight="600" class="dg-ink">GitHub（インターネット上）</text>
+      <rect x="20" y="36" width="220" height="70" rx="10" class="dg-box"/>
+      <text x="130" y="64" text-anchor="middle" font-weight="600" class="dg-ink">👩‍🏫 itc-kondo/ch07</text>
+      <text x="130" y="86" text-anchor="middle" font-size="11.5" class="dg-quiet">先生のひな形（★⑦ は穴埋め）</text>
+      <rect x="500" y="36" width="240" height="70" rx="10" class="dg-main"/>
+      <text x="620" y="64" text-anchor="middle" font-weight="600" class="dg-ink">🙋 自分のユーザー名/ch07</text>
+      <text x="620" y="86" text-anchor="middle" font-size="11.5" class="dg-quiet">自分の Fork（コピー）</text>
+      <path d="M240 60H498" class="dg-line" marker-end="url(#me4)"/>
+      <text x="370" y="52" text-anchor="middle" class="dg-ink">① Fork（コピー）</text>
+      <path d="M498 92H242" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
+      <text x="370" y="112" text-anchor="middle" class="dg-ink">⑥ プルリクエスト＝提出</text>
+      <rect x="500" y="150" width="240" height="50" rx="10" class="dg-zone"/>
+      <text x="620" y="180" text-anchor="middle" class="dg-ink">🌐 https://ユーザー名.github.io/ch07/</text>
+      <path d="M620 106V148" class="dg-line" marker-end="url(#me4)"/>
+      <text x="628" y="132" class="dg-ink">⑤ Pages で公開</text>
+      <rect x="250" y="230" width="220" height="56" rx="10" class="dg-box"/>
+      <text x="360" y="256" text-anchor="middle" font-weight="600" class="dg-ink">💻 自分の PC</text>
+      <text x="360" y="276" text-anchor="middle" font-size="11.5" class="dg-quiet">VS Code で ③ 編集</text>
+      <path d="M560 106C560 200 520 250 472 252" class="dg-line" marker-end="url(#me4)"/>
+      <text x="476" y="228" class="dg-ink">② clone</text>
+      <path d="M472 270C560 270 580 230 590 202" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
+      <text x="560" y="290" class="dg-ink">④ push</text>
+    </svg>
+    <figcaption>自分が書きかえるのは「自分の Fork」だけ。先生のリポジトリには PR で「見てください」と送る</figcaption>
+  </figure>
 
   <h3 id="rules">必ず入れるもの</h3>
   <div class="table-wrap"><table>
     <thead><tr><th></th><th>内容</th></tr></thead>
     <tbody>
-      <tr><td>リポジトリ</td><td>新しく <strong><code>ch07</code></strong>（Public）を作り、GitHub Pages で公開する</td></tr>
+      <tr><td>リポジトリ</td><td><code>itc-kondo/ch07</code> を Fork した<strong>自分の <code>ch07</code></strong>。GitHub Pages で公開する</td></tr>
       <tr><td>背景画像</td><td>ページ上部（ヘッダー）に背景画像。<strong>CSS は自分で書く</strong>（3章・教科書 p.277）</td></tr>
       <tr><td>紹介文</td><td>その場所の名前と、おすすめの理由</td></tr>
       <tr><td>地図</td><td>Google マップの埋め込み（その場所）。住所などの表を隣に置くとなおよい</td></tr>
@@ -458,29 +491,38 @@
       <tr><td>お問い合わせ</td><td>お問い合わせフォーム（03-form で作ったものを持ってきてOK）。<code>mailto</code> のボタンもあるとなおよい</td></tr>
       <tr><td>レスポンシブ</td><td>スマホの幅で、地図と動画がはみ出さない</td></tr>
       <tr><td>OGP</td><td><code>og:title</code>・<code>og:description</code>・<code>og:url</code>・<code>og:image</code>・<code>twitter:card</code></td></tr>
+      <tr><td>提出</td><td>先生のリポジトリへの<strong>プルリクエスト</strong></td></tr>
     </tbody>
   </table></div>
 
-  <h3 id="step1">STEP 1. リポジトリ「ch07」を作る</h3>
-  <p>tile-site の時と同じです。フォルダは<strong>好きな場所でOK</strong>、ただし <strong>Git につながっているフォルダの中はダメ</strong>（<code>git status</code> で確かめる）。</p>
-  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>cd 作りたい場所
-git status           # 「fatal: not a git repository」ならOK
-mkdir ch07
+  <h3 id="step1">STEP 1. Fork して、自分の PC に clone する</h3>
+  <ol>
+    <li>GitHub にログインした状態で <a href="https://github.com/itc-kondo/ch07">github.com/itc-kondo/ch07</a> を開く</li>
+    <li>右上の <strong>「Fork」</strong> → 「Create a new fork」の画面で、Owner が<strong>自分</strong>、Repository name が <code>ch07</code> になっているのを確かめて <strong>「Create fork」</strong></li>
+    <li>自分の <code>https://github.com/自分のユーザー名/ch07</code> ができる。左上に「forked from itc-kondo/ch07」と出ていれば成功</li>
+    <li>緑の <strong>「Code」</strong> ボタン → HTTPS の URL をコピーして、ターミナルで clone する</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>cd 置きたい場所
+git status           # 「fatal: not a git repository」ならOK（Git のフォルダの中に作らない）
+git clone https://github.com/自分のユーザー名/ch07.git
 cd ch07
 code .</code></pre></div>
-  <p>GitHub に <code>ch07</code>（Public・README なし）を作り、<code>index.html</code> を書いたら最初の push まで（手順は <a href="tile-site.html#step1">tile-site の STEP 1</a> と同じ。<code>tile-site</code> を <code>ch07</code> に読みかえる）。最後に Settings → Pages で公開します。</p>
+  <p class="note"><code>git clone</code> すると、<strong>ファイルと一緒に「push 先」も設定された状態</strong>で手元にやってきます（<code>git remote -v</code> で確かめると、自分の Fork の URL が出る）。だから tile-site の時のように <code>git remote add</code> をしなくても、そのまま <code>git push</code> できます。</p>
+  <p class="note warn"><strong>先生の <code>itc-kondo/ch07</code> を直接 clone しないこと。</strong>先生のリポジトリには push できません（権限がないのでエラーになる）。clone するのは必ず <strong>自分の</strong> Fork です。すでに自分で <code>ch07</code> という名前のリポジトリを作っていた人は、Fork の画面で名前を <code>ch07-spot</code> などに変えてください（その時は URL の <code>ch07</code> も読みかえる）。</p>
 
   <h3 id="step2">STEP 2. ページを作る</h3>
-  <p><strong>見本のコードをもとに作ってOK</strong>です。「★」の場所を自分のおすすめスポットに変えていきましょう。もちろん、ゼロから書いてもOK。ただし <strong>★⑦（背景画像）は穴埋め</strong>です。自分で書きましょう。</p>
-  <p>フォルダの形は、見本と同じなら次のとおりです（画像は <code>images</code> フォルダへ）。</p>
-  <div class="code-frame"><span class="code-name">フォルダの形</span><pre><code>ch07/
+  <p>Fork したリポジトリには、下の見本と同じファイルが最初から入っています。<strong>「★」の場所を自分のおすすめスポットに変えていきましょう。</strong>全部消してゼロから書いてもOK。ただし <strong>★⑦（背景画像）は穴埋め</strong>なので、自分で書きます。</p>
+  <div class="code-frame"><span class="code-name">フォルダの形（Fork した時の中身）</span><pre><code>ch07/
 ├── index.html
 ├── thanks.html
 ├── style.css
+├── README.md
+├── .github/
+│   └── pull_request_template.md   ← 提出（PR）の時に出るチェックリスト
 └── images/
-    ├── cover.webp   ← ヘッダーの背景画像（★⑦）
+    ├── cover.webp   ← ヘッダーの背景画像（★⑦）。自分の画像に差しかえてOK
     └── ogp.jpg      ← OGP 画像（★⑥）</code></pre></div>
-  <div class="code-frame"><span class="code-name">index.html（見本）</span><pre><code>&lt;!DOCTYPE html&gt;
+  <div class="code-frame"><span class="code-name">index.html（ひな形）</span><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -488,12 +530,13 @@ code .</code></pre></div>
   &lt;title&gt;わたしのおすすめスポット：首里城公園&lt;/title&gt;
   &lt;meta name="description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。"&gt;
 
-  &lt;!-- ★⑥ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く --&gt;
+  &lt;!-- ★⑥ OGP：SNS や LINE でシェアされた時のカード。URL は https:// から全部書く
+       「ユーザー名」を自分の GitHub のユーザー名に変える！ --&gt;
   &lt;meta property="og:title" content="わたしのおすすめスポット：首里城公園"&gt;
   &lt;meta property="og:description" content="琉球王国のお城・首里城公園を紹介します。地図・動画・お問い合わせフォームつき。"&gt;
   &lt;meta property="og:type" content="website"&gt;
-  &lt;meta property="og:url" content="https://itc-kondo.github.io/class-materials/demo/media-sample/"&gt;
-  &lt;meta property="og:image" content="https://itc-kondo.github.io/class-materials/demo/media-sample/images/ogp.jpg"&gt;
+  &lt;meta property="og:url" content="https://ユーザー名.github.io/ch07/"&gt;
+  &lt;meta property="og:image" content="https://ユーザー名.github.io/ch07/images/ogp.jpg"&gt;
   &lt;meta property="og:site_name" content="わたしのおすすめスポット"&gt;
   &lt;meta name="twitter:card" content="summary_large_image"&gt;
 
@@ -563,7 +606,7 @@ code .</code></pre></div>
   &lt;/footer&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
-  <div class="code-frame"><span class="code-name">style.css（見本・★⑦ は穴埋め）</span><pre><code>:root {
+  <div class="code-frame"><span class="code-name">style.css（ひな形・★⑦ は穴埋め）</span><pre><code>:root {
   --main-color: #b91c1c;   /* 首里城の赤 */
   --bg-color: #fff8f0;
   --text-color: #222222;
@@ -695,7 +738,7 @@ h2 {
     width: 64%;
   }
 }</code></pre></div>
-  <div class="code-frame"><span class="code-name">thanks.html（見本）</span><pre><code>&lt;!DOCTYPE html&gt;
+  <div class="code-frame"><span class="code-name">thanks.html（ひな形）</span><pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
@@ -721,30 +764,46 @@ h2 {
       <tr><td>★③</td><td>YouTube で<strong>自分のスポットの動画</strong>を探して「埋め込む」→ 入れかえる。下の出どころも直す</td></tr>
       <tr><td>★④</td><td>フォームの項目を自分のページに合わせる（03-form のフォームと入れかえてもOK）</td></tr>
       <tr><td>★⑤</td><td>mailto のボタン。件名（<code>subject</code>）を自分のページに合わせる。宛先は <code>example.com</code> のままでOK</td></tr>
-      <tr><td>★⑥</td><td>OGP の中身を、<strong>自分の URL</strong>（<code>https://自分のユーザー名.github.io/ch07/</code>）と自分の画像に</td></tr>
+      <tr><td>★⑥</td><td>OGP の <code>ユーザー名</code> を<strong>自分の GitHub のユーザー名</strong>に（<code>https://自分のユーザー名.github.io/ch07/</code>）。画像も自分のものに</td></tr>
       <tr><td>★⑦</td><td><strong>穴埋め</strong>：ヘッダーに背景画像を設定する。ヒントは<a href="#cover">3章</a>と教科書 p.277</td></tr>
       <tr><td>★⑧</td><td>スマホの幅（開発ツール）で地図と動画がはみ出さないか確かめる。<code>aspect-ratio</code> の数字を変えるとどうなる？ PC の幅で表と地図が横に並ぶ？</td></tr>
     </tbody>
   </table></div>
+  <p class="note">少し進むたびに <code>git add</code> → <code>git commit</code> → <code>git push</code> しておくと安心です（コミットの履歴は、PR の画面で先生も見られます）。</p>
 
-  <h3 id="step3">STEP 3. 公開して、カードが出るか確かめる</h3>
+  <h3 id="step3">STEP 3. push して、Pages で公開する</h3>
   <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>git add .
 git commit -m "おすすめスポットのページを作った"
 git push</code></pre></div>
+  <ol>
+    <li>GitHub の<strong>自分の Fork</strong>（<code>自分のユーザー名/ch07</code>）を開く（先生のリポジトリではない！）</li>
+    <li><strong>Settings → Pages</strong> → 「Branch」で <code>main</code>、フォルダは <code>/(root)</code> を選んで <strong>Save</strong></li>
+    <li>数分待つと <code>https://自分のユーザー名.github.io/ch07/</code> で見られる（Fork は最初 Pages がオフなので、この設定は自分でやる）</li>
+  </ol>
   <ul>
-    <li>公開ページ（<code>https://自分のユーザー名.github.io/ch07/</code>）で、背景画像・地図・動画が表示されるか</li>
+    <li>公開ページで、背景画像・地図・動画が表示されるか</li>
     <li>スマホでも開いて、はみ出さないか</li>
     <li>公開ページの URL を、<strong>自分だけの LINE（Keep メモ）や Discord</strong> に貼って、カードが出るか（OGP が効いているか）</li>
     <li>余裕があれば、<a href="#devtools">2章</a>の方法で、自分のページがどこと通信しているか見てみる</li>
   </ul>
-  <p class="note">地図や動画は、<strong>自分の PC で <code>index.html</code> を直接開いた時（<code>file://</code>）は表示されないことがあります</strong>。GitHub Pages で公開した URL（<code>https://</code>）で確かめましょう。</p>
+  <p class="note">10分たっても公開されない時は、<strong>Actions</strong> タブを開いて赤い ✕ が出ていないか見てみよう。何か1行直して、もう一度 push すると動き出すこともあります。また、地図や動画は<strong>自分の PC で <code>index.html</code> を直接開いた時（<code>file://</code>）は表示されないことがあります</strong>。公開した URL（<code>https://</code>）で確かめましょう。</p>
 
-  <h3 id="submit">提出</h3>
+  <h3 id="submit">STEP 4. プルリクエストで提出する</h3>
+  <ol>
+    <li>自分の Fork のページで、ファイル一覧の上の <strong>「Contribute」→「Open pull request」</strong></li>
+    <li>上に <code>itc-kondo/ch07 ← 自分のユーザー名/ch07</code>（base：先生の <code>main</code> ← compare：自分の <code>main</code>）と出ていることを確かめる</li>
+    <li>タイトルを <strong><code>ch07 提出：自分の名前</code></strong> にする</li>
+    <li>本文には<strong>チェックリストのひな形</strong>が最初から入っている。名前・公開ページの URL を書き、できた項目の <code>[ ]</code> を <code>[x]</code> にする</li>
+    <li><strong>「Create pull request」</strong>で提出完了</li>
+  </ol>
+  <p class="note">PR を出した後に直したくなったら、<strong>自分の Fork にそのまま push するだけ</strong>で、PR の中身も自動で新しくなります（PR を出し直さなくてOK）。先生からのコメントも PR の画面に届きます。</p>
+  <p>Classroom には、次の3つの URL を提出します。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>提出するもの</th><th>URL の例</th></tr></thead>
     <tbody>
-      <tr><td>GitHub URL（コード）</td><td><code>https://github.com/h-kondo/ch07</code></td></tr>
-      <tr><td>GitHub Pages URL（完成画面）</td><td><code>https://h-kondo.github.io/ch07/</code></td></tr>
+      <tr><td>① 自分の Fork（コード）</td><td><code>https://github.com/h-kondo/ch07</code></td></tr>
+      <tr><td>② GitHub Pages（完成画面）</td><td><code>https://h-kondo.github.io/ch07/</code></td></tr>
+      <tr><td>③ プルリクエスト</td><td><code>https://github.com/itc-kondo/ch07/pull/番号</code></td></tr>
     </tbody>
   </table></div>
 
@@ -755,8 +814,9 @@ git push</code></pre></div>
     <li>動画が再生できる。下に動画の出どころが書いてある</li>
     <li>フォームの部品に <code>name</code> と <code>label</code> がある</li>
     <li>スマホの幅で、地図と動画が画面からはみ出さない</li>
-    <li><code>og:url</code> と <code>og:image</code> が <strong>自分の</strong> <code>https://…/ch07/</code> になっている（見本の <code>itc-kondo</code> のままになっていない）</li>
+    <li><code>og:url</code> と <code>og:image</code> が <strong>自分の</strong> <code>https://…/ch07/</code> になっている（<code>ユーザー名</code> のままになっていない）</li>
     <li>公開ページの URL を貼ると、カードに自分の画像とタイトルが出る</li>
+    <li>プルリクエストのチェックリストを埋めた</li>
   </ul>
 
   <h3 id="extra">できた人は挑戦</h3>
