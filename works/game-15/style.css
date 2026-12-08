@@ -1,0 +1,157 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background-color: #f6f3ec;
+  color: #2c2a29;
+  line-height: 1.6;
+}
+
+
+.site-header {
+  background-color: #2b2d42;
+  color: #ffffff;
+  text-align: center;
+  padding: 2rem 1rem;
+  border-bottom: 5px solid #e06d3b;
+}
+
+.site-header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.site-header p {
+  font-size: 0.95rem;
+  color: #f6f3ec;
+}
+
+
+.container {
+  max-width: 1120px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+main {
+  flex: 7;
+}
+
+aside {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+main h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  padding-left: 0.6rem;
+  border-left: 5px solid #e06d3b;
+}
+
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tile {
+  background-color: #ffffff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.tile img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: #ddd6c8;
+  display: block;
+}
+
+.tile-body {
+  padding: 0.9rem;
+}
+
+.tile-body h3 {
+  font-size: 1.05rem;
+  color: #2b2d42;
+  margin-bottom: 0.4rem;
+}
+
+.tile-body p {
+  font-size: 0.88rem;
+  color: #4a4744;
+}
+
+
+.side-box {
+  background-color: #ffffff;
+  padding: 1.2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.side-box h2 {
+  font-size: 1.1rem;
+  color: #2b2d42;
+  border-bottom: 2px solid #e06d3b;
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.8rem;
+}
+
+.info-list dt {
+  font-weight: bold;
+  font-size: 0.85rem;
+  color: #e06d3b;
+  margin-top: 0.5rem;
+}
+
+.info-list dd {
+  font-size: 0.92rem;
+  margin-left: 0;
+}
+
+.side-box p {
+  font-size: 0.9rem;
+  margin-bottom: 0.6rem;
+}
+
+
+footer {
+  background-color: #2b2d42;
+  color: #f6f3ec;
+  text-align: center;
+  padding: 1.2rem;
+  margin-top: 3rem;
+  font-size: 0.85rem;
+}
+
+
+@media (max-width: 767px) {
+  .container {
+    flex-direction: column;
+  }
+
+  main,
+  aside {
+    width: 100%;
+  }
+
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

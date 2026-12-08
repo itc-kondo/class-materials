@@ -1,0 +1,107 @@
+:root {
+  --main-color: #171c3a;   
+  --bg-color: #eef1f8;     
+  --card-color: #fffdf7;   
+  --text-color: #1e2235;   
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: sans-serif;
+  line-height: 1.7;
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+
+.site-header,
+.site-footer {
+  background: var(--main-color);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px 16px;
+}
+.site-header h1 {
+  margin: 0;
+}
+.site-header p {
+  margin: 4px 0 0;
+}
+
+
+.container {
+  max-width: 1100px;
+  margin: 32px auto;
+  padding: 0 16px;
+  display: flex;
+  gap: 24px;
+}
+main {
+  flex: 7.5;
+}
+.sidebar {
+  flex: 2.5;
+}
+
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.tile {
+  background: var(--card-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.tile-img,
+.tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;  
+  object-fit: cover;
+}
+.tile-body {
+  padding: 8px 12px 12px;
+}
+.tile-body h3 {
+  margin: 0 0 4px;
+  font-size: 1.1em;
+}
+.tile-body p {
+  margin: 0;
+  font-size: 0.9em;
+}
+
+
+.box {
+  background: var(--card-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.box h2 {
+  margin-top: 0;
+  font-size: 1.1em;
+}
+.box dt {
+  font-weight: bold;
+}
+.box dd {
+  margin: 0 0 8px;
+}
+
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+  .tiles {
+    grid-template-columns: repeat(1, 1fr);
+  }
+}
+

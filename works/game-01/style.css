@@ -1,0 +1,302 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #172B3A;
+    color: #F2F0E8;
+    font-family: "Noto Sans JP", sans-serif;
+    line-height: 1.8;
+}
+
+
+.header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #101F2B;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #D6A85F;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #F2F0E8;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #D6A85F;
+}
+
+
+.hero {
+    height: 550px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16, 31, 43, 0.9),
+            rgba(16, 31, 43, 0.2)
+        ),
+        url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800")
+        center / cover no-repeat;
+
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.subtitle {
+    color: #D6A85F;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.1;
+    letter-spacing: 5px;
+    margin-bottom: 25px;
+}
+
+.catchcopy {
+    font-size: 19px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: #D6A85F;
+    color: #172B3A;
+    padding: 12px 35px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 3px;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background-color: #F2F0E8;
+    transform: translateY(-3px);
+}
+
+
+.container {
+    width: 85%;
+    max-width: 1250px;
+    margin: 70px auto;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 40px;
+}
+
+
+.intro {
+    margin-bottom: 65px;
+}
+
+.section-label {
+    color: #D6A85F;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.intro h2,
+.features h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    border-left: 4px solid #D6A85F;
+    padding-left: 15px;
+}
+
+.intro p:last-child {
+    color: #C5CED4;
+}
+
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background-color: #223B4D;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-text {
+    padding: 18px;
+}
+
+.card-text h3 {
+    color: #D6A85F;
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.card-text p {
+    color: #C5CED4;
+    font-size: 13px;
+}
+
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.side-box {
+    background-color: #223B4D;
+    padding: 22px;
+    border-radius: 5px;
+    border-top: 3px solid #D6A85F;
+}
+
+.side-box h3 {
+    color: #D6A85F;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.side-box p {
+    color: #C5CED4;
+    font-size: 13px;
+}
+
+.side-box ul {
+    list-style: none;
+}
+
+.side-box li {
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(242, 240, 232, 0.12);
+}
+
+.side-box li:last-child {
+    border-bottom: none;
+}
+
+.side-box li span {
+    display: block;
+    color: #D6A85F;
+    font-size: 12px;
+}
+
+.recommend-list li {
+    color: #C5CED4;
+}
+
+
+.footer {
+    background-color: #101F2B;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.footer h2 {
+    color: #D6A85F;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #C5CED4;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.footer small {
+    color: #87939C;
+    font-size: 11px;
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .header {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+    .hero {
+        height: 450px;
+        padding: 30px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .catchcopy {
+        font-size: 16px;
+    }
+
+    .container {
+        width: 90%;
+        grid-template-columns: 1fr;
+        margin: 45px auto;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        margin-top: 20px;
+    }
+}

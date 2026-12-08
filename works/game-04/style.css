@@ -1,0 +1,306 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #fff8f3;
+    color: #75545b;
+    font-family: sans-serif;
+    line-height: 1.7;
+}
+
+
+header {
+    position: relative;
+    background: linear-gradient(135deg, #f9dce8, #ffeef2);
+    text-align: center;
+    padding: 35px 20px;
+    border-bottom: 6px solid #f5c8d8;
+}
+
+header h1 {
+    color: #d66e91;
+    font-size: 36px;
+    margin: 5px 0;
+    text-shadow: 2px 3px white;
+}
+
+header p {
+    font-size: 17px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.header-animals {
+    font-size: 35px;
+    margin-bottom: 5px;
+}
+
+
+.container {
+    display: flex;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+main {
+    flex: 3;
+    min-width: 0;
+}
+
+aside {
+    flex: 1;
+    min-width: 230px;
+}
+
+
+.introduction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #ffeaf1;
+    border: 3px solid #f8cddd;
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 25px;
+}
+
+.introduction h2 {
+    color: #d96f91;
+    margin-top: 0;
+}
+
+.introduction p {
+    margin-bottom: 0;
+}
+
+.big-egg {
+    font-size: 85px;
+    padding: 10px;
+}
+
+
+.section-title {
+    color: #d96f91;
+    margin-bottom: 15px;
+}
+
+
+.tile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.tile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 3px solid #f5dce5;
+    border-radius: 22px;
+    padding: 12px;
+    box-shadow: 0 4px 8px #eadce0;
+    transition: 0.3s;
+}
+
+.tile:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 13px #e5cbd5;
+}
+
+.tile-image {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 110px;
+    min-height: 120px;
+    border-radius: 18px;
+    font-size: 40px;
+}
+
+.green {
+    background: #dff3df;
+}
+
+.yellow {
+    background: #fff0c9;
+}
+
+.pink {
+    background: #ffe1eb;
+}
+
+.purple {
+    background: #eee3ff;
+}
+
+.orange {
+    background: #ffe8d3;
+}
+
+.blue {
+    background: #dceeff;
+}
+
+.tile-text {
+    min-width: 0;
+}
+
+.tile h3 {
+    color: #d36f8e;
+    font-size: 17px;
+    margin: 0 0 5px;
+}
+
+.tile p {
+    font-size: 13px;
+    margin: 0;
+}
+
+
+.info-box,
+.rarity-box,
+.money-box {
+    border-radius: 22px;
+    padding: 18px;
+    margin-bottom: 18px;
+}
+
+.info-box {
+    background: #e6f4e6;
+    border: 3px solid #c8e5cb;
+}
+
+.info-box h2 {
+    color: #64956a;
+    margin-top: 0;
+}
+
+.info-box p {
+    font-size: 13px;
+    border-bottom: 1px dashed #c5d9c6;
+    padding-bottom: 7px;
+}
+
+.rarity-box {
+    background: #fff0f5;
+    border: 3px solid #f5d5e1;
+}
+
+.rarity-box h2 {
+    color: #d96f91;
+    margin-top: 0;
+}
+
+.rarity-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.rarity-list span {
+    font-size: 35px;
+}
+
+.rarity-list p {
+    font-size: 12px;
+    margin: 0;
+}
+
+.money-box {
+    background: #fff0cc;
+    border: 3px solid #f5dda0;
+}
+
+.money-box h2 {
+    color: #c58c36;
+    margin-top: 0;
+}
+
+
+footer {
+    background: #dcecf8;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    border-top: 5px solid #c7e1f4;
+}
+
+footer p {
+    margin: 5px;
+    color: #6589ae;
+    font-weight: bold;
+}
+
+
+@media (max-width: 850px) {
+    .container {
+        flex-direction: column;
+    }
+
+    aside {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .info-box {
+        grid-row: span 2;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 27px;
+    }
+
+    .tile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .introduction {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    aside {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+
+.animal-gallery {
+    background-color: #fff0f5;
+    border: 3px solid #f5d5e1;
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.animal-gallery h2 {
+    color: #d96f91;
+    margin-top: 0;
+}
+
+.animal-gallery p {
+    margin-bottom: 15px;
+}
+
+.animal-gallery img {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 20px;
+}
