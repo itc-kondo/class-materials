@@ -9,21 +9,13 @@
   <script src="site.js" defer></script>
   <style>
     .gallery { max-width: 1440px; margin: 0 auto; padding: 32px 24px 64px; }
-    .g-hero { position: relative; overflow: hidden; border-radius: 20px; padding: 48px 40px; color: #fff;
-      background: linear-gradient(120deg, #3e9b00 0%, #2f9e8f 45%, #2f6fd1 100%); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
-    .g-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.25), transparent 45%), radial-gradient(circle at 10% 110%, rgba(255,255,255,.18), transparent 40%); }
-    .g-hero .kicker { font-size: .9rem; letter-spacing: .2em; opacity: .9; font-weight: bold; }
-    .g-hero h1 { margin: 6px 0 14px; font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.2; color: #fff; border: 0; }
-    .g-hero p { margin: 0; max-width: 820px; line-height: 1.9; opacity: .95; }
-    .g-hero strong { color: #fff; }
     .g-section { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 48px 0 20px; }
     .g-section h2 { margin: 0; font-size: 1.5rem; color: var(--text-strong); border: 0; padding: 0; }
     .g-section small { color: var(--muted); }
     .works { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 0; padding: 0; list-style: none; }
     @media (max-width: 1200px) { .works { grid-template-columns: repeat(3, 1fr); } }
     @media (max-width: 900px) { .works { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 560px) { .works { grid-template-columns: 1fr; } .g-hero { padding: 32px 22px; } .gallery { padding: 20px 16px 48px; } }
+    @media (max-width: 560px) { .works { grid-template-columns: 1fr; } .gallery { padding: 20px 16px 48px; } }
     .work { display: flex; flex-direction: column; height: 100%; text-decoration: none; color: var(--text); background: var(--bg);
       border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.06);
       transition: transform .2s, box-shadow .2s; }
@@ -37,6 +29,8 @@
     .work .name { font-weight: bold; font-size: 1.08rem; color: var(--text-strong); }
     .work .catch { font-size: .9rem; color: var(--muted); line-height: 1.6; }
     .work .open { margin-top: auto; padding-top: 8px; font-size: .88rem; font-weight: bold; color: var(--link); }
+    .g-title { margin: 8px 0 16px; font-size: 1.8rem; color: var(--text-strong); border: 0; padding: 0; }
+    .gallery > .note { max-width: 900px; }
     .soon { padding: 32px; border: 2px dashed var(--line); border-radius: 16px; text-align: center; color: var(--muted); }
   </style>
 </head>
@@ -54,12 +48,9 @@
   </nav>
 </header>
 <main class="gallery">
-  <section class="g-hero">
-    <div class="kicker">WEB EXTENSION III・IV</div>
-    <h1>みんなの作品集</h1>
-    <p>ほかの人のアイデアも見てみたい、という声があったので共有します（名前は出していません）。カードを押すと、ページがそのまま開きます。<br>
-    載せたくない人は、Classroom の「みんなの作品集」に<strong>限定公開のコメント</strong>で「外して」と書いてね。</p>
-  </section>
+  <h1 class="g-title">みんなの作品集</h1>
+  <p class="note">ほかの人のアイデアも見てみたい、という声があったので共有します（名前は出していません）。カードを押すと、ページがそのまま開きます。<br>
+  載せたくない人は、Classroom の「みんなの作品集」に<strong>限定公開のコメント</strong>で「外して」と書いてね。</p>
 
   <div class="g-section" id="games"><h2>🎮 こんなゲームあったらいいな</h2><small>tile-site</small></div>
   <ul class="works">
