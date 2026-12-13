@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>紹介：橋本幸士『ホログラフィー原理とはなにか』</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column" class="active">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fholography.html&amp;text=%E7%B4%B9%E4%BB%8B%EF%BC%9A%E6%A9%8B%E6%9C%AC%E5%B9%B8%E5%A3%AB%E3%80%8E%E3%83%9B%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%95%E3%82%A3%E3%83%BC%E5%8E%9F%E7%90%86%E3%81%A8%E3%81%AF%E3%81%AA%E3%81%AB%E3%81%8B%E3%80%8F" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fholography.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/holography.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>紹介：橋本幸士『ホログラフィー原理とはなにか』― この宇宙は「2次元から浮かび上がった像」かもしれない</h1></div>
+  <ul class="tags"><li>読書</li><li>物理</li><li>宇宙</li><li>ブルーバックス</li></ul>
+  <p class="article-dates"><span>投稿日 2026年12月13日</span><span>12月7日の授業の小話</span></p>
+  <p class="note">12月7日の授業の小話で紹介した本です。このページは、出版社の紹介文・目次・著者の記事をもとに、授業用に要点をまとめたものです（本からの引用ではありません）。むずかしい理論なので、ここでは「ざっくりこんな話」というイメージだけつかんでください。</p>
+
+  <h2 id="about">どんな本か</h2>
+  <p>ひとことで言うと、<strong>「私たちが住んでいる3次元の宇宙は、じつは2次元の世界から浮かび上がったホログラムの像のようなものかもしれない」</strong>という、物理学の最新理論を一般向けに解説した本です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>書名</td><td>『ホログラフィー原理とはなにか　宇宙と素粒子を統一する最新理論』</td></tr>
+      <tr><td>著者</td><td>橋本幸士（はしもと こうじ）。京都大学大学院理学研究科 教授。専門は素粒子論（弦理論）。湯川秀樹が開いた研究室の教授で、AI と物理学を組み合わせた研究もしている</td></tr>
+      <tr><td>出版</td><td>講談社ブルーバックス（B-2325）、2026年4月、約230ページ、1,320円（税込）</td></tr>
+      <tr><td>ブルーバックスとは</td><td>講談社の、科学を一般向けにやさしく解説する新書シリーズ</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="hologram">そもそも「ホログラム」って？</h2>
+  <p>お札やクレジットカードに付いている、<strong>見る角度で絵が変わる銀色のシール</strong>がホログラムです。ホログラムは<strong>平らな（2次元の）面なのに、立体（3次元）の像が浮かんで見えます</strong>。2次元の面に、3次元を再現するための情報がしまいこまれているからです。</p>
+  <p>「ホログラフィー原理」の名前は、ここから来ています。<strong>宇宙もこれと同じで、本当は1つ次元が低い世界があって、私たちの3次元の宇宙はそこから浮かび上がった像なのではないか</strong>、という考え方です。</p>
+  <p class="note">授業で作った Three.js の回る立方体を思い出してください。あれは、<strong>2次元の画面に3次元の立体を映して</strong>いました。ホログラフィー原理は、それをもっと根本的にして、<strong>「宇宙そのものが、そういう仕組みでできているのでは？」</strong>と考える理論です。</p>
+
+  <h2 id="why">なぜそんなことを考えるの？ ― 物理学の大問題</h2>
+  <p>物理学には、世界を説明する大きな理論が2つあります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>理論</th><th>得意な世界</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td><strong>量子力学</strong></td><td>とても小さい世界（原子・素粒子）</td><td>電子、光、スマホの半導体</td></tr>
+      <tr><td><strong>一般相対性理論</strong>（重力の理論）</td><td>とても大きい世界（星・宇宙）</td><td>地球が太陽の周りを回る、GPS の時間のずれ</td></tr>
+    </tbody>
+  </table></div>
+  <p>どちらも、それぞれの世界ではものすごく正確です。ところが、<strong>「とても小さいのに、重力がとても強い」ところ</strong>（ブラックホールの中心や、宇宙のはじまり）では、2つの理論を同時に使わなければならず、<strong>計算すると答えが「無限大」になって破たんしてしまいます</strong>。2つをまとめる「量子重力理論」は、まだ完成していません。</p>
+  <p>自然界の4つの力（電磁気力・強い力・弱い力・重力）のうち、<strong>重力だけが仲間外れ</strong>で、うまく1つの理論にまとめられていないのです。</p>
+
+  <h2 id="idea">ホログラフィー原理の考え方</h2>
+  <p>そこで出てきたのがホログラフィー原理です。著者の説明をまとめると、こうなります。</p>
+  <ol>
+    <li><strong>重力が働いている世界は、それとまったく区別できない「別の世界」で説明し直せる</strong></li>
+    <li>その別の世界は、<strong>次元が1つ低く</strong>、しかも<strong>重力が出てこない</strong></li>
+    <li>つまり重力は、<strong>重力とは関係ない力と物質から「副次的に浮かび上がってくる」もの</strong>かもしれない。著者はこれを<strong>「重力は幻の力」</strong>と表現している</li>
+  </ol>
+  <p>たとえば、地球が太陽の周りを回る様子も、重力を使わない「素粒子の世界」の言葉で書き直せる、というのです。もしこれがすべての重力に当てはまれば、<strong>「重力の問題」を「重力のない問題」に置きかえて計算できる</strong>ので、4つの力をまとめて扱える理論が手に入るかもしれません。</p>
+  <p class="note">研究者はこれを<strong>「空間が創発（そうはつ）する」</strong>とも言います。創発とは、<strong>小さな部品が集まった時に、部品1つ1つにはなかった性質が全体として現れること</strong>です（例：1匹1匹のアリには地図がなくても、群れ全体では効率よくエサを運べる）。プログラムでも、単純なルールのくり返しから複雑な動きが生まれることがありますね。</p>
+
+  <h2 id="chapters">目次</h2>
+  <ol>
+    <li>宇宙は何からできているのか？</li>
+    <li>ホログラフィー研究の今</li>
+    <li>ミクロの物理学、その成功と立ちふさがった大問題</li>
+    <li>重力とはどのような力なのか</li>
+    <li>ホログラフィー原理の歴史 ― ブラックホールが生んだ原理</li>
+    <li>ホログラフィー原理は力を時空と置き換える</li>
+    <li>ホログラフィーの未来 ― 超ひも理論がホログラフィー原理を証明するか？</li>
+    <li>量子もつれが時空をつくる？　ワームホールとホログラフィー</li>
+    <li>はたして、私たちの宇宙はホログラフィックなのか？</li>
+  </ol>
+  <p>第5章のとおり、この原理は<strong>ブラックホールの研究から生まれました</strong>。ブラックホールにしまえる情報の量は、中の「体積」ではなく、表面の「面積」で決まる、という発見がきっかけです。「中身（3次元）の情報が、表面（2次元）にぜんぶ書いてある」――まさにホログラムと同じ形です。</p>
+
+  <h2 id="caution">ただし、まだ「証明された事実」ではない</h2>
+  <p class="note warn">ホログラフィー原理がきちんと成り立つと分かっているのは、<strong>私たちの宇宙とは形の違う、計算用の「仮想の宇宙」</strong>です。<strong>私たちの宇宙に当てはまるかどうかは、まだ分かっていません</strong>（最終章のタイトルが「はたして、私たちの宇宙はホログラフィックなのか？」なのは、そのためです）。「宇宙は幻だと証明された！」と言うのは言いすぎです。</p>
+
+  <h2 id="think">読みどころと考えるヒント</h2>
+  <ul>
+    <li>「当たり前」だと思っている3次元の空間すら、もっと根本的な何かから<strong>作られている</strong>かもしれない、という発想の大胆さ</li>
+    <li>1つの分野（ブラックホール）での発見が、まったく別の分野（素粒子・時空）の大問題を解くヒントになる。<strong>分野をまたぐと新しいアイデアが生まれる</strong>のは、プログラミングでも同じ</li>
+    <li>まだ答えが出ていない問題に、世界中の研究者が今まさに挑んでいる。<strong>教科書に載っていない「最前線」</strong>をのぞける本です</li>
+  </ul>
+
+  <h2 id="sources">出典</h2>
+  <ul>
+    <li><a href="https://www.kodansha.co.jp/titles/1000050873">講談社：ホログラフィー原理とはなにか</a> ／ <a href="https://www.kinokuniya.co.jp/f/dsg-01-9784065434819">紀伊國屋書店：内容説明・目次・著者紹介</a></li>
+    <li><a href="https://gendai.media/articles/-/166027">現代ビジネス（ブルーバックス）：この宇宙は、投影された幻にすぎないのか…</a></li>
+    <li><a href="https://gendai.media/articles/-/166196">現代ビジネス（ブルーバックス）：「じつは、重力は幻の力」と考える…</a></li>
+    <li><a href="https://ndlsearch.ndl.go.jp/en/books/R100000002-I034662964">国立国会図書館サーチ：書誌情報</a></li>
+  </ul>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>
