@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>量子コンピューターってなに？ ― 普通のパソコンと何が違う？</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <style>
+    .qdemo { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0 24px; background: var(--bg); }
+    .qdemo h4 { margin: 0 0 10px; }
+    .qdemo .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+    .qdemo button { padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--page-bg); color: var(--text); font: inherit; cursor: pointer; }
+    .qdemo button.main { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: bold; }
+    .qdemo .big { font-size: 2rem; font-weight: bold; min-width: 3.5em; text-align: center; font-family: ui-monospace, monospace; }
+    .qdemo .bars { display: grid; grid-template-columns: 3.5em 1fr 4.5em; gap: 6px 10px; align-items: center; margin-top: 10px; font-family: ui-monospace, monospace; }
+    .qdemo .bar { height: 14px; border-radius: 7px; background: var(--accent); width: 0; transition: width .2s; }
+    .qdemo .track { background: var(--line); border-radius: 7px; }
+    .qdemo input[type=range] { width: 200px; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column" class="active">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fquantum.html&amp;text=%E9%87%8F%E5%AD%90%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%A3%E3%81%A6%E3%81%AA%E3%81%AB%EF%BC%9F%20%E2%80%95%20%E6%99%AE%E9%80%9A%E3%81%AE%E3%83%91%E3%82%BD%E3%82%B3%E3%83%B3%E3%81%A8%E4%BD%95%E3%81%8C%E9%81%95%E3%81%86%EF%BC%9F" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fquantum.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/quantum.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>量子コンピューターってなに？ ― 普通のパソコンと何が違う？</h1></div>
+  <ul class="tags"><li>量子コンピューター</li><li>ビット</li><li>暗号</li><li>HTTPS</li><li>Python</li></ul>
+  <p class="article-dates"><span>投稿日 2026年12月13日</span><span>12月14日の授業の小話</span></p>
+  <p class="note">ニュースでよく聞く「量子コンピューター」。何がすごくて、何がすごくないのか、普通のパソコンと比べながら、できるだけやさしくまとめました。ページの中で<strong>量子ビットを「測る」体験</strong>もできます。</p>
+
+  <h2 id="summary">3行でいうと</h2>
+  <ol>
+    <li>普通のコンピューターは <strong>0 か 1</strong> の「ビット」で計算する。量子コンピューターは、<strong>0 と 1 が重なり合った「量子ビット」</strong>で計算する</li>
+    <li>速いのは<strong>特定の問題だけ</strong>（暗号の素因数分解、薬や材料の分子のシミュレーションなど）。ゲームや Web が速くなるわけではなく、<strong>パソコンを置きかえるものではない</strong></li>
+    <li>まだ「何でも解ける」段階ではないが、<strong>今の暗号（HTTPS）を将来破れるかもしれない</strong>ので、ブラウザはもう<strong>量子コンピューター対策の暗号</strong>に切りかわり始めている（このサイトも！）</li>
+  </ol>
+
+  <h2 id="bit">1. 普通のコンピューターは「ビット」</h2>
+  <p>パソコンもスマホも、中ではすべてを <strong>0 と 1</strong> で表しています。この 0 か 1 の1けたを<strong>ビット</strong>と言います。正体は、CPU の中にある何十億個もの小さなスイッチ（トランジスタ）の <strong>OFF（0）と ON（1）</strong>です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ビットの数</th><th>表せるパターン</th><th>例</th></tr></thead>
+    <tbody>
+      <tr><td>1ビット</td><td>2通り（0, 1）</td><td>ON / OFF</td></tr>
+      <tr><td>3ビット</td><td>8通り（000〜111）</td><td>0〜7 の数</td></tr>
+      <tr><td>8ビット（1バイト）</td><td>256通り</td><td>英数字1文字</td></tr>
+      <tr><td>n ビット</td><td>2<sup>n</sup> 通り</td><td></td></tr>
+    </tbody>
+  </table></div>
+  <p>大事なのは、<strong>3ビットで8通りを表せても、ある瞬間に入っているのは、そのうちの「1つ」だけ</strong>ということです。たとえば「101」なら、それ以外の7通りはそこにはありません。</p>
+
+  <h2 id="qubit">2. 量子ビットは「0 と 1 の重ね合わせ」</h2>
+  <p>量子コンピューターは、電子や光の粒のような、とても小さなもの（量子）のふしぎな性質を使います。その1けたが<strong>量子ビット</strong>です。</p>
+  <p>量子ビットは、<strong>0 でも 1 でもない、「0 と 1 が重なり合った状態」</strong>になれます。これを<strong>重ね合わせ</strong>と言います。イメージは<strong>回っているコイン</strong>です。回っている間は表とも裏とも決まっていませんが、手でパッと止める（<strong>測る</strong>）と、表か裏のどちらかに決まります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>ビット</th><th>量子ビット</th></tr></thead>
+    <tbody>
+      <tr><td>状態</td><td>0 か 1 のどちらか</td><td>0 と 1 の重ね合わせ（どれくらいの割合で重なるかも決められる）</td></tr>
+      <tr><td>中身を見ると</td><td>そのままの値が見える</td><td><strong>見た（測った）瞬間に 0 か 1 に決まる</strong>。重ね合わせは消える</td></tr>
+      <tr><td>正体</td><td>トランジスタの ON / OFF</td><td>超電導の回路、イオン、光の粒など（会社によって違う）</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qdemo" id="demo1">
+    <h4>🎲 やってみよう：量子ビットを測ってみる</h4>
+    <div class="row">「1」になる確率：<input type="range" id="p1" min="0" max="100" value="50"> <strong id="p1v">50%</strong>（50% が「ちょうど半分ずつの重ね合わせ」）</div>
+    <div class="row"><button class="main" id="m1">1回測る</button><button id="m100">100回測る</button><button id="r1">リセット</button><span class="big" id="last1">?</span></div>
+    <div class="bars"><span>0</span><span class="track"><span class="bar" id="b0" style="display:block"></span></span><span id="c0">0回</span><span>1</span><span class="track"><span class="bar" id="b1" style="display:block"></span></span><span id="c1">0回</span></div>
+    <p class="date" style="margin:10px 0 0">※ このデモは、普通のパソコンが乱数で「まね」をしているだけです（本物の量子ビットの結果は、自然が決める本当のランダム）。</p>
+  </div>
+  <p>何回測っても、<strong>1回の結果は 0 か 1 のどちらか1つ</strong>です。重ね合わせの割合は、<strong>たくさん測った時の「出やすさ」</strong>としてしか分かりません。</p>
+
+  <h2 id="entangle">3. 量子もつれ ― 離れていても「結果がそろう」2個</h2>
+  <p>量子ビットを2個以上使うと、<strong>量子もつれ</strong>という状態を作れます。もつれた2個は、それぞれは重ね合わせのまま（0 か 1 かは決まっていない）なのに、<strong>測ると必ず同じ結果になる</strong>、というふしぎな関係になります。</p>
+  <div class="qdemo" id="demo2">
+    <h4>🔗 やってみよう：もつれた2個を測ってみる</h4>
+    <div class="row"><label><input type="checkbox" id="ent" checked> もつれさせる</label></div>
+    <div class="row"><button class="main" id="m2">測る</button><button id="m2x">100回測る</button><button id="r2">リセット</button><span class="big" id="last2">??</span></div>
+    <div class="bars" id="bars2"></div>
+  </div>
+  <p>「もつれさせる」を外すと、00・01・10・11 がバラバラに出ます。もつれさせると、<strong>00 と 11 しか出ません</strong>。1個目が 0 なら2個目も必ず 0。この「つながり」を、計算の中でたくさん使います。</p>
+
+  <h2 id="fast">4. じゃあ、何がそんなに速いの？</h2>
+  <p>よくある説明に「重ね合わせで、全部の答えを同時に計算するから速い」というものがあります。半分正解で、半分まちがいです。</p>
+  <p class="note warn"><strong>重ね合わせで全部の答えを一度に計算しても、測ると答えは「1つ」しか出てきません</strong>（しかもランダム）。それだけなら、くじ引きと同じです。</p>
+  <p>本当のすごさは、量子が<strong>波の性質</strong>を持っていることにあります。波は、山と山が重なると大きくなり、山と谷が重なると消し合います（<strong>干渉</strong>）。量子コンピューターの計算は、<strong>まちがった答えどうしは消し合い、正しい答えだけが強め合う</strong>ように、うまく手順（アルゴリズム）を組んで、最後に測った時に<strong>正しい答えが出やすく</strong>なるようにするのです。</p>
+  <p>だから、<strong>そういう手順が見つかっている問題だけ</strong>が速くなります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>得意（速くなる見込みがある）</th><th>不得意（普通のパソコンで十分・むしろ速い）</th></tr></thead>
+    <tbody>
+      <tr><td><strong>素因数分解</strong>（ショアのアルゴリズム）：大きな数を「素数のかけ算」に分ける。今の暗号の安全性はこれが難しいことに頼っている</td><td>ゲーム、動画、Web ページ、SNS、表計算</td></tr>
+      <tr><td><strong>分子や材料のシミュレーション</strong>：新しい薬、電池、肥料を作る反応など。自然そのものが量子で動いているので、量子で計算するのが自然</td><td>「ふつうの」たし算・かけ算をたくさんする計算</td></tr>
+      <tr><td><strong>探しもの</strong>（グローバーのアルゴリズム）：N 個の中から当たりを探すのに、普通は最大 N 回かかるところを、およそ √N 回に（100万個なら約1000回）</td><td>データを大量に読み書きする仕事</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><a href="extra.html">できた人用の追加課題</a>で、「言語を Python から C++ に変えるより、<strong>アルゴリズム（手順）を変える方が速さは大きく変わる</strong>」という体験をしました。量子コンピューターも同じで、<strong>機械が速いのではなく、普通のコンピューターでは使えない「新しい種類のアルゴリズム」が使える</strong>のがすごいところです。</p>
+
+  <h2 id="hard">5. なぜ作るのがこんなに難しいの？</h2>
+  <ul>
+    <li><strong>すぐ壊れる</strong>：重ね合わせは、熱・振動・電波など、まわりのほんの少しの影響で消えてしまう（測ったのと同じことになる）。計算のとちゅうでエラーだらけになる</li>
+    <li><strong>ものすごく冷やす</strong>：Google や IBM、理研・富士通が使う超電導方式では、<strong>絶対零度（−273.15℃）のすぐ近く</strong>まで冷やした装置の中で動かす</li>
+    <li><strong>エラー訂正に大量の量子ビットが必要</strong>：エラーを直すために、たくさんの量子ビット（物理量子ビット）をまとめて、<strong>エラーに強い1個の「論理量子ビット」</strong>として使う。本格的な計算には、物理量子ビットが何十万〜何百万個も必要と見積もられている</li>
+  </ul>
+
+  <h2 id="now">6. いま、どこまで来た？</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>いつ</th><th>できごと</th></tr></thead>
+    <tbody>
+      <tr><td>2024年8月</td><td>アメリカの標準化機関 NIST が、<strong>量子コンピューターでも破れない暗号（耐量子暗号）</strong>の最初の3つの標準を発表</td></tr>
+      <tr><td>2024年12月</td><td>Google が量子チップ <strong>Willow</strong>（105量子ビット）を発表。<strong>量子ビットを増やすほどエラーが減る</strong>（しきい値を下回る）ことを初めて示した。ある計算を5分以内で終えたが、スーパーコンピューターだと 10<sup>25</sup> 年かかる、と発表（ただしその計算自体に実用的な使い道はまだない）</td></tr>
+      <tr><td>2025年4月</td><td>理化学研究所と富士通が、<strong>256量子ビット</strong>の国産の超電導量子コンピューターを発表。次は1000量子ビット級をめざす</td></tr>
+      <tr><td>2026年7月</td><td>IBM とシカゴ大学が、エラー訂正した論理量子ビット70個で、普通のコンピューターでは難しい問題を解いたと発表</td></tr>
+      <tr><td>2026年10月</td><td>Quantinuum が、論理量子ビットのエラーを従来の10分の1に減らしたと発表。2029年に「エラーに強い量子コンピューター」の完成をめざす</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">各社の発表は、<strong>会社が自分で言っている数字</strong>も多く、数え方もそれぞれ違います。「量子コンピューターがついに完成！」という見出しを見たら、「<strong>何の計算で、何と比べて速いの？</strong>」と考えるクセをつけましょう。</p>
+
+  <h2 id="crypto">7. 【復習】暗号はどうなる？ ― HTTPS とのつながり</h2>
+  <p><a href="form-basics.html">03-form</a> で、HTTPS は通信を暗号にして守っている、という話をしました。その暗号の一部（RSA など）は、<strong>「大きな数の素因数分解は、普通のコンピューターではものすごく時間がかかる」</strong>ことを安全の根拠にしています。ショアのアルゴリズムを動かせる量子コンピューターができると、この前提がくずれます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>見積もり</th><th>RSA-2048（今よく使われる長さの鍵）を破るのに必要なもの</th></tr></thead>
+    <tbody>
+      <tr><td>2019年（Google の研究者）</td><td>物理量子ビット 約2000万個で、約8時間</td></tr>
+      <tr><td>2025年（同じ研究者の改良版）</td><td>物理量子ビット <strong>100万個未満</strong>で、1週間未満</td></tr>
+      <tr><td>いまの量子コンピューター</td><td>数百個ほど。<strong>まだまだ足りない</strong>。ただし必要な数は、研究が進むたびに減ってきている</td></tr>
+    </tbody>
+  </table></div>
+  <p>「まだ先なら安心」とも言えません。<strong>今のうちに暗号のまま通信を保存しておき、将来量子コンピューターができてから解読する</strong>（Harvest now, decrypt later）という心配があるからです。そこで、ブラウザやサーバーは<strong>もう耐量子暗号に切りかえ始めています</strong>。</p>
+
+  <h3 id="mlkem">やってみよう：自分のブラウザは「量子対策」してる？</h3>
+  <ol>
+    <li>Chrome でこのページを開いたまま、<kbd>F12</kbd> で開発ツールを開き、<strong>「プライバシーとセキュリティ」</strong>（Chrome のバージョンによっては「セキュリティ」）タブを選ぶ（見当たらなければ <strong>»</strong> の中）</li>
+    <li>「接続」のところの<strong>鍵交換（Key exchange）</strong>を見る</li>
+  </ol>
+  <p><strong><code>X25519MLKEM768</code></strong> と出ていたら、<strong>今までの暗号（X25519）と耐量子暗号（ML-KEM）を組み合わせた方式</strong>で通信しています。ML-KEM は、2024年に NIST が標準にしたもの（FIPS 203）です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>サイト</th><th>鍵交換（2026年12月13日・先生の PC の Chrome 159）</th></tr></thead>
+    <tbody>
+      <tr><td>この授業資料のサイト（GitHub Pages）</td><td><code>X25519MLKEM768</code>（耐量子暗号あり）</td></tr>
+      <tr><td>google.com ／ youtube.com</td><td><code>X25519MLKEM768</code>（耐量子暗号あり）</td></tr>
+      <tr><td>github.com</td><td><code>X25519</code>（今までの暗号だけ）</td></tr>
+    </tbody>
+  </table></div>
+  <p>同じ GitHub でも、Pages と本体でちがうのが面白いところです。いろいろなサイトで調べてみましょう。</p>
+
+  <h2 id="python">8. Python で量子プログラミングしてみる</h2>
+  <p>量子コンピューターのプログラムは、IBM が作っている <strong>Qiskit（キスキット）</strong>という Python のライブラリで書けます。<strong>自分のパソコンで「量子コンピューターのまね（シミュレーター）」を動かす</strong>こともできます。上のデモ2つを、本物の量子プログラムで書くとこうなります。</p>
+  <div class="code-frame"><span class="code-name">ターミナル（準備）</span><pre><code>python3 -m venv qenv
+source qenv/bin/activate
+pip install qiskit</code></pre></div>
+  <div class="code-frame"><span class="code-name">superposition.py（重ね合わせ）</span><pre><code>from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+# 量子ビット1個の回路
+qc = QuantumCircuit(1)
+qc.h(0)          # アダマールゲート：0 と 1 の「重ね合わせ」にする
+qc.measure_all() # 測る（ここで 0 か 1 のどちらかに決まる）
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.meas.get_counts())</code></pre></div>
+  <div class="code-frame"><span class="code-name">entangle.py（量子もつれ）</span><pre><code>from qiskit import QuantumCircuit
+from qiskit.primitives import StatevectorSampler
+
+# 量子ビット2個の回路
+qc = QuantumCircuit(2)
+qc.h(0)          # 1個目を重ね合わせに
+qc.cx(0, 1)      # CNOT ゲート：2個目を1個目と「もつれ」させる
+qc.measure_all()
+
+result = StatevectorSampler().run([qc], shots=1000).result()
+print(result[0].data.meas.get_counts())</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（先生の PC・Qiskit 2.6.3。毎回少し変わる）</span><pre><code>$ python superposition.py
+{'0': 502, '1': 498}
+$ python entangle.py
+{'00': 507, '11': 493}</code></pre></div>
+  <p>1000回測って、重ね合わせは 0 と 1 がほぼ半分ずつ、もつれた2個は <strong>00 と 11 しか出ない</strong>ことが分かります。上のデモと同じですね。</p>
+  <p class="note">これはパソコンの中のシミュレーターですが、<a href="https://quantum.cloud.ibm.com/">IBM Quantum Platform</a> に登録すると、<strong>同じプログラムを本物の量子コンピューターで動かす</strong>こともできます（無料の <a href="https://www.ibm.com/quantum/pricing">Open Plan</a> で月10分まで）。ちなみに、量子ビットを1個増やすごとにシミュレーションに必要なメモリは<strong>2倍</strong>になるので、50個くらいになるとスーパーコンピューターでもまねするのが大変になります。これが「本物の量子コンピューターが必要な理由」です。</p>
+
+  <h2 id="books">もっと知りたい人へ（本）</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>本</th><th>どんな本？</th></tr></thead>
+    <tbody>
+      <tr><td>藤井啓祐『<a href="https://www.diamond.co.jp/book/9784478122266.html">教養としての量子コンピュータ</a>』（ダイヤモンド社、2025年11月）</td><td>大阪大学の研究者が、量子力学の100年の歴史から、量子コンピューターの仕組み、未来まで、イラストたっぷりで解説</td></tr>
+      <tr><td>小泉裕康『<a href="https://www.kodansha.co.jp/titles/1000051533">量子コンピュータに何ができるか</a>』（講談社ブルーバックス、2026年8月）</td><td>筑波大学の研究者が、知識ゼロから原理と仕組みを解説</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="sources">出典</h2>
+  <ul>
+    <li><a href="https://blog.google/technology/research/google-willow-quantum-chip/">Google：Meet Willow, our state-of-the-art quantum chip（2024年12月）</a></li>
+    <li><a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST：NIST Releases First 3 Finalized Post-Quantum Encryption Standards（2024年8月）</a></li>
+    <li><a href="https://monoist.itmedia.co.jp/mn/articles/2504/28/news064.html">MONOist：世界最大級256量子ビットも道半ば、国産超伝導量子コンピュータは1000量子ビットへ（2025年4月）</a></li>
+    <li><a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits">IBM：IBM and The University of Chicago Demonstrate Quantum Advantage（2026年7月）</a></li>
+    <li><a href="https://www.quantinuum.com/press-releases/quantinuum-breaks-error-correction-world-record-by-10x-validating-its-leading-path-to-fault-tolerant-quantum-computing-by-2029">Quantinuum：Error-correction world record（2026年10月）</a></li>
+    <li><a href="https://arxiv.org/abs/2505.15917">Gidney：How to factor 2048 bit RSA integers with less than a million noisy qubits（2025年）</a> ／ <a href="https://blog.google/security/tracking-cost-of-quantum-factori/">Google：Tracking the cost of quantum factoring</a></li>
+    <li><a href="https://www.diamond.co.jp/book/9784478122266.html">ダイヤモンド社：教養としての量子コンピュータ</a></li>
+  </ul>
+  <script>
+  (function () {
+    var p = document.getElementById('p1'), pv = document.getElementById('p1v'), c = [0, 0];
+    function draw1() {
+      var n = c[0] + c[1];
+      [0, 1].forEach(function (k) {
+        document.getElementById('b' + k).style.width = (n ? c[k] / n * 100 : 0) + '%';
+        document.getElementById('c' + k).textContent = c[k] + '回';
+      });
+    }
+    function measure() { var r = Math.random() * 100 < +p.value ? 1 : 0; c[r]++; return r; }
+    p.oninput = function () { pv.textContent = p.value + '%'; };
+    document.getElementById('m1').onclick = function () { document.getElementById('last1').textContent = measure(); draw1(); };
+    document.getElementById('m100').onclick = function () { var r; for (var i = 0; i < 100; i++) r = measure(); document.getElementById('last1').textContent = r; draw1(); };
+    document.getElementById('r1').onclick = function () { c = [0, 0]; document.getElementById('last1').textContent = '?'; draw1(); };
+
+    var keys = ['00', '01', '10', '11'], c2 = {}, bars = document.getElementById('bars2');
+    keys.forEach(function (k) { bars.insertAdjacentHTML('beforeend', '<span>' + k + '</span><span class="track"><span class="bar" id="e' + k + '" style="display:block"></span></span><span id="f' + k + '">0回</span>'); });
+    function reset2() { keys.forEach(function (k) { c2[k] = 0; }); document.getElementById('last2').textContent = '??'; draw2(); }
+    function draw2() {
+      var n = keys.reduce(function (s, k) { return s + c2[k]; }, 0);
+      keys.forEach(function (k) { document.getElementById('e' + k).style.width = (n ? c2[k] / n * 100 : 0) + '%'; document.getElementById('f' + k).textContent = c2[k] + '回'; });
+    }
+    function m2() {
+      var a = Math.random() < .5 ? 0 : 1, b = document.getElementById('ent').checked ? a : (Math.random() < .5 ? 0 : 1), k = '' + a + b;
+      c2[k]++; return k;
+    }
+    document.getElementById('m2').onclick = function () { document.getElementById('last2').textContent = m2(); draw2(); };
+    document.getElementById('m2x').onclick = function () { var k; for (var i = 0; i < 100; i++) k = m2(); document.getElementById('last2').textContent = k; draw2(); };
+    document.getElementById('r2').onclick = reset2;
+    document.getElementById('ent').onchange = reset2;
+    reset2(); draw1();
+  })();
+  </script>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>
