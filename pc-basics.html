@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>コンピューターの根っこ ― ビット・メモリ・OS・ミドルウェア・アプリ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <style>
+    .bdemo { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0 24px; background: var(--bg); }
+    .bdemo h4 { margin: 0 0 10px; }
+    .grid8 { display: grid; grid-template-columns: repeat(8, 28px); gap: 2px; }
+    .grid8 button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 3px; background: #fff; cursor: pointer; padding: 0; }
+    .grid8 button.on { background: #111; }
+    .rows8 { font-family: ui-monospace, monospace; font-size: .9rem; line-height: 30px; }
+    .pix-wrap { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+    .bitrow { display: flex; gap: 3px; align-items: center; margin: 4px 0; font-family: ui-monospace, monospace; }
+    .bitrow b { width: 1.6em; }
+    .bitrow button { width: 24px; height: 28px; border-radius: 4px; border: 1px solid var(--line); background: var(--page-bg); color: var(--text); font: inherit; cursor: pointer; padding: 0; }
+    .bitrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .swatch { width: 120px; height: 120px; border-radius: 12px; border: 1px solid var(--line); }
+    .mono { font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class" class="active">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fpc-basics.html&amp;text=%E3%82%B3%E3%83%B3%E3%83%94%E3%83%A5%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E6%A0%B9%E3%81%A3%E3%81%93%20%E2%80%95%20%E3%83%93%E3%83%83%E3%83%88%E3%83%BB%E3%83%A1%E3%83%A2%E3%83%AA%E3%83%BBOS%E3%83%BB%E3%83%9F%E3%83%89%E3%83%AB%E3%82%A6%E3%82%A7%E3%82%A2%E3%83%BB%E3%82%A2%E3%83%97%E3%83%AA" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fpc-basics.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/pc-basics.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>コンピューターの根っこ ― ビット・メモリ・OS・ミドルウェア・アプリ</h1></div>
+  <ul class="tags"><li>ビット</li><li>メモリ</li><li>ヒープ</li><li>OS</li><li>ミドルウェア</li><li>C言語</li></ul>
+  <p class="article-dates"><span>投稿日 2026年12月14日</span></p>
+  <p class="note">HTML・CSS・JavaScript、Python、Java……どんな言語で書いたプログラムも、最後はコンピューターの中で<strong>0 と 1</strong> になって動いています。このページでは、ふだん見えない「コンピューターの根っこ」を、下から順にのぞきます。<br>
+  ① <strong>ビット</strong>（画面のドットもビット）　② <strong>ビット計算</strong>　③ <strong>メモリ</strong>　④ プログラムの<strong>メモリ領域</strong>（スタック・<strong>ヒープ</strong>）　⑤ <strong>OS・ミドルウェア・アプリ</strong>の層　⑥ キーを押してから画面に文字が出るまで</p>
+  <p class="note">C 言語のプログラムは、どれも<strong>先生の PC（Mac・Apple M3 Pro）で実際に動かした結果</strong>を載せています。Ubuntu でも <code>gcc ファイル名.c -o 名前</code> → <code>./名前</code> で同じように試せます（番地の数字は PC ごと・毎回ちがいます）。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="bit">1. すべては「ビット」― 0 か 1 か</h2>
+  <p>コンピューターの中にあるのは、<strong>ON か OFF かの小さなスイッチ（トランジスタ）</strong>だけです。これを <strong>1 と 0</strong> で表し、その1けたを<strong>ビット（bit）</strong>と言います。8ビットまとめたものが<strong>1バイト（byte）</strong>です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>単位</th><th>大きさ</th><th>だいたい何が入る？</th></tr></thead>
+    <tbody>
+      <tr><td>1 ビット</td><td>0 か 1</td><td>ON / OFF</td></tr>
+      <tr><td>1 バイト（B）</td><td>8 ビット ＝ 256 通り</td><td>英数字 1 文字</td></tr>
+      <tr><td>1 KB（キロバイト）</td><td>約 1,000 バイト</td><td>短い文章</td></tr>
+      <tr><td>1 MB（メガバイト）</td><td>約 100 万バイト</td><td>写真 1 枚くらい</td></tr>
+      <tr><td>1 GB（ギガバイト）</td><td>約 10 億バイト</td><td>映画 1 本くらい</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">コンピューターの世界では 1KB を <strong>1,024 バイト</strong>（2<sup>10</sup>）として数えることもあります。正確に区別したい時は 1,024 の方を <strong>KiB（キビバイト）</strong>と書きます。「容量 512GB の SSD なのに、パソコンで見ると少なく表示される」のは、この数え方の違いが原因の1つです。</p>
+
+  <h3 id="text">文字もビット</h3>
+  <p>文字は、<strong>「この数字はこの文字」という対応表（文字コード）</strong>で数字にしてから、ビットにします。今の Web ではほぼすべて <strong>UTF-8</strong> です（HTML の <code>&lt;meta charset="UTF-8"&gt;</code> の UTF-8 です）。Python で実際に調べた結果です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>文字</th><th>16進数</th><th>ビット</th></tr></thead>
+    <tbody>
+      <tr><td><code>A</code></td><td class="mono">41</td><td class="mono">01000001</td></tr>
+      <tr><td><code>a</code></td><td class="mono">61</td><td class="mono">01100001</td></tr>
+      <tr><td><code>1</code></td><td class="mono">31</td><td class="mono">00110001</td></tr>
+      <tr><td><code>あ</code></td><td class="mono">E3 81 82</td><td class="mono">11100011 10000001 10000010（3バイト）</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>A</code> と <code>a</code> は、<strong>左から3番目のビットが1つ違うだけ</strong>です。大文字と小文字の変換は、このビットを切りかえるだけでできる、うまい作りになっています。数字の <code>1</code> と、文字の <code>"1"</code> も、中身のビットはまったく別物です。</p>
+
+  <h3 id="screen">画面もビット ― 1ドットは24個のスイッチ</h3>
+  <p>画面は、小さな点（<strong>ピクセル</strong>）の集まりです。1つのピクセルの色は、<strong>赤（R）・緑（G）・青（B）の光の強さ</strong>をそれぞれ 0〜255（8ビット）で表します。つまり<strong>1ピクセル ＝ 24ビット</strong>。CSS の <code>#FF8800</code> は、R=FF・G=88・B=00 という、このビットそのものです。</p>
+  <div class="bdemo">
+    <h4>🎨 やってみよう：ビットを切りかえて、1ピクセルの色を作る</h4>
+    <div class="pix-wrap">
+      <div id="rgbbits"></div>
+      <div><div class="swatch" id="sw"></div><p class="mono" id="hex" style="margin:8px 0 0;font-size:1.2rem"></p><p class="mono" id="dec" style="margin:0"></p></div>
+    </div>
+    <p class="date" style="margin:10px 0 0">左のビットが「重い」（いちばん左は 128、いちばん右は 1）。R の左はしだけ ON にすると、赤の明るさが半分（128）になります。</p>
+  </div>
+  <p>白黒の絵なら、もっと単純で <strong>1ピクセル ＝ 1ビット</strong>（1 なら黒、0 なら白）です。下のマスを押すと、各行の8ビットが1バイトの数字になります。昔のゲーム機の文字や絵は、こうやって<strong>バイトの並び</strong>として作られていました。</p>
+  <div class="bdemo">
+    <h4>🖼 やってみよう：8×8ドットの絵を、ビットで描く</h4>
+    <div class="pix-wrap"><div class="grid8" id="g8"></div><div class="rows8" id="r8"></div></div>
+    <div style="margin-top:10px"><button type="button" id="g8clear" style="padding:4px 12px">ぜんぶ消す</button></div>
+  </div>
+  <p>では、画面ぜんぶだと何ビットでしょう。ピクセル数 × 24ビットで計算してみます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>画面</th><th>ピクセル数</th><th>1枚ぶんのデータ（1ピクセル3バイト）</th></tr></thead>
+    <tbody>
+      <tr><td>フルHD（1920×1080）</td><td>約207万</td><td>6,220,800 バイト ≒ <strong>約6MB</strong></td></tr>
+      <tr><td>先生の Mac（3456×2234）</td><td>約772万</td><td>約23MB（色の透明度もふくめ1ピクセル4バイトだと約31MB）</td></tr>
+    </tbody>
+  </table></div>
+  <p>この「画面1枚ぶんのビット」は、メモリの中に置かれていて（<strong>フレームバッファ</strong>）、画面はそれを<strong>1秒に60回ほど</strong>読み取って光らせています。フルHDでも、毎秒 6MB × 60 ＝ <strong>約360MB</strong>。動画やゲームがメモリと GPU（画面専用の計算装置）をたくさん使うのは、このためです。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="calc">2. ビット計算 ― 2進数とビット演算</h2>
+  <h3 id="binary">2進数</h3>
+  <p>ふだん使う10進数は「10になったら位が上がる」、2進数は「<strong>2になったら位が上がる</strong>」数え方です。各けたの重みは、右から <strong>1, 2, 4, 8, 16, 32, 64, 128</strong>……と2倍になります。</p>
+  <div class="code-frame"><span class="code-name">2進数 → 10進数</span><pre><code>  0 0 0 0 1 1 0 0   （2進数）
+128 64 32 16 8 4 2 1   （各けたの重み）
+
+→ 8 + 4 = 12</code></pre></div>
+  <div class="code-frame"><span class="code-name">2進数の足し算（くり上がり）</span><pre><code>   0 1 1 0   ( 6)
+ + 0 0 1 1   ( 3)
+ ---------
+   1 0 0 1   ( 9)    1 + 1 = 10（2になったので、くり上がり）</code></pre></div>
+
+  <h3 id="ops">ビット演算</h3>
+  <p>ビットどうしを1けたずつ計算する方法です。C・Java・Python・JavaScript など、多くの言語で同じ記号が使えます。</p>
+  <div class="code-frame"><span class="code-name">bits.c</span><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdint.h&gt;
+#include &lt;limits.h&gt;
+
+void bin8(const char *label, uint8_t v) {
+    printf("%-10s", label);
+    for (int i = 7; i &gt;= 0; i--) putchar((v &gt;&gt; i) &amp; 1 ? '1' : '0');
+    printf("  (%3d)\n", v);
+}
+
+int main(void) {
+    uint8_t a = 12, b = 10;          // 00001100 と 00001010
+    bin8("a", a);
+    bin8("b", b);
+    bin8("a &amp; b", a &amp; b);            // AND：両方 1 なら 1
+    bin8("a | b", a | b);            // OR ：どちらか 1 なら 1
+    bin8("a ^ b", a ^ b);            // XOR：ちがえば 1
+    bin8("a &lt;&lt; 1", a &lt;&lt; 1);          // 左に1つずらす ＝ 2倍
+    bin8("a &gt;&gt; 2", a &gt;&gt; 2);          // 右に2つずらす ＝ 4で割る
+
+    uint8_t max8 = 255;
+    max8 = max8 + 1;                 // 8ビットにおさまらない！
+    printf("\n255 + 1 (8ビット) = %d\n", max8);
+
+    int big = INT_MAX;               // 32ビットの int の最大値
+    printf("INT_MAX       = %d\n", big);
+    printf("INT_MAX + 1   = %d\n", (int)((unsigned)big + 1u));
+
+    uint32_t color = 0xFF8800;       // オレンジ色（R=FF, G=88, B=00）
+    printf("\ncolor = #%06X → R=%d G=%d B=%d\n", color,
+           (color &gt;&gt; 16) &amp; 0xFF, (color &gt;&gt; 8) &amp; 0xFF, color &amp; 0xFF);
+    return 0;
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果</span><pre><code>a         00001100  ( 12)
+b         00001010  ( 10)
+a &amp; b     00001000  (  8)
+a | b     00001110  ( 14)
+a ^ b     00000110  (  6)
+a &lt;&lt; 1    00011000  ( 24)
+a &gt;&gt; 2    00000011  (  3)
+
+255 + 1 (8ビット) = 0
+INT_MAX       = 2147483647
+INT_MAX + 1   = -2147483648
+
+color = #FF8800 → R=255 G=136 B=0</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>演算</th><th>ルール</th><th>よく使う場面</th></tr></thead>
+    <tbody>
+      <tr><td><code>&amp;</code>（AND）</td><td>両方 1 の時だけ 1</td><td>必要なビットだけ取り出す（上の <code>&amp; 0xFF</code> で色の1つ分だけ取り出している）</td></tr>
+      <tr><td><code>|</code>（OR）</td><td>どちらかが 1 なら 1</td><td>ビットを ON にする（設定のフラグを足す）</td></tr>
+      <tr><td><code>^</code>（XOR）</td><td>ちがえば 1</td><td>ビットを反転する、暗号</td></tr>
+      <tr><td><code>&lt;&lt;</code> / <code>&gt;&gt;</code>（シフト）</td><td>左右にずらす</td><td>左に1つで2倍、右に1つで半分。色を R・G・B に分ける</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="overflow">あふれる数（オーバーフロー）</h3>
+  <p>上の結果で、<strong>8ビットの 255 に 1 を足すと 0</strong> に、<strong>32ビットの最大値 2,147,483,647 に 1 を足すとマイナス</strong>になりました。用意したビットのけた数を超えると、<strong>くり上がった1が入る場所がなく、消えてしまう</strong>からです（車の走行距離メーターが 999999 の次に 000000 に戻るのと同じ）。</p>
+  <ul>
+    <li><strong>YouTube の再生回数</strong>：2014年、PSY の「江南スタイル」の再生回数が 32ビットの上限（約21億）を超えそうになり、YouTube は数え方を 64ビットに変えた</li>
+    <li><strong>2038年問題</strong>：時刻を「1970年からの秒数」として 32ビットで数えている古いシステムは、2038年1月19日にあふれてしまう</li>
+  </ul>
+
+  <!-- ===================================================== -->
+  <h2 id="memory">3. メモリ ― 番地のついた、巨大なロッカー</h2>
+  <p>プログラムやデータは、動いている間<strong>メモリ（RAM）</strong>に置かれます。メモリは<strong>1バイトずつ番号（アドレス・番地）がついた、巨大なロッカー</strong>のようなものです。先生の Mac のメモリは 18GB、つまり<strong>約193億個のロッカー</strong>があります。</p>
+  <p>CPU は「○番地の中身を持ってきて」「○番地にこれをしまって」をものすごい速さでくり返して計算しています。ただし、置き場所によって速さがまるで違います。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>置き場所</th><th>大きさ（だいたい）</th><th>速さ（だいたい）</th><th>電源を切ると</th></tr></thead>
+    <tbody>
+      <tr><td>レジスタ（CPU の中）</td><td>数百バイト</td><td>いちばん速い</td><td>消える</td></tr>
+      <tr><td>キャッシュ（CPU の中）</td><td>数MB〜数十MB</td><td>とても速い</td><td>消える</td></tr>
+      <tr><td><strong>メモリ（RAM）</strong></td><td>8〜64GB</td><td>速い（キャッシュの数十〜百分の一）</td><td><strong>消える</strong></td></tr>
+      <tr><td>SSD / HDD（ストレージ）</td><td>数百GB〜数TB</td><td>遅い（メモリの数百〜数万分の一）</td><td><strong>残る</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">保存していない文章が、パソコンが落ちると消えるのは、それが<strong>メモリ（電源を切ると消える）</strong>にしかなかったからです。「保存」は、メモリの中身を<strong>ストレージ（残る）</strong>に書き出すことです。メモリが足りなくなると、OS はストレージを「仮のメモリ」として使い始めるので、パソコンが急に重くなります。</p>
+  <p>自分の PC のメモリを見てみよう：Ubuntu ならターミナルで <code>free -h</code>（くわしく見るなら <code>htop</code>）、Mac なら「アクティビティモニタ」の「メモリ」、Windows なら「タスクマネージャー」の「パフォーマンス」。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="regions">4. プログラムのメモリ領域 ― コード・データ・ヒープ・スタック</h2>
+  <p>プログラムを実行すると、OS はそのプログラム専用のメモリを用意し、<strong>使い道ごとに4つの場所（領域）</strong>に分けて使います。</p>
+  <figure>
+    <svg viewBox="0 0 760 380" role="img" aria-label="プログラムのメモリは、番地の小さい方からコード領域、データ領域、ヒープ領域（上に伸びる）、空き、スタック領域（下に伸びる）の順に並ぶ" font-size="13">
+      <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="40" y="24" class="dg-quiet">番地が大きい</text>
+      <rect x="40" y="34" width="300" height="60" rx="6" class="dg-main"/>
+      <text x="190" y="60" text-anchor="middle" font-weight="600" class="dg-ink">スタック領域</text>
+      <text x="190" y="80" text-anchor="middle" font-size="11.5" class="dg-quiet">関数の中の変数（自動で片づく）</text>
+      <path d="M190 96V140" class="dg-line" marker-end="url(#pa)"/>
+      <text x="200" y="124" font-size="11.5" class="dg-quiet">関数を呼ぶたびに下へ伸びる</text>
+      <rect x="40" y="146" width="300" height="56" rx="6" class="dg-zone" stroke-dasharray="4 4"/>
+      <text x="190" y="179" text-anchor="middle" class="dg-quiet">空き</text>
+      <path d="M190 248V206" class="dg-line" marker-end="url(#pa)"/>
+      <text x="200" y="232" font-size="11.5" class="dg-quiet">借りるたびに上へ伸びる</text>
+      <rect x="40" y="250" width="300" height="50" rx="6" class="dg-main"/>
+      <text x="190" y="272" text-anchor="middle" font-weight="600" class="dg-ink">ヒープ領域</text>
+      <text x="190" y="290" text-anchor="middle" font-size="11.5" class="dg-quiet">あとから借りる場所（malloc / new）</text>
+      <rect x="40" y="304" width="300" height="30" rx="6" class="dg-box"/>
+      <text x="190" y="324" text-anchor="middle" class="dg-ink">データ領域（グローバル変数）</text>
+      <rect x="40" y="338" width="300" height="30" rx="6" class="dg-box"/>
+      <text x="190" y="358" text-anchor="middle" class="dg-ink">コード領域（プログラムの命令）</text>
+      <text x="40" y="380" class="dg-quiet">番地が小さい</text>
+      <text x="380" y="64" class="dg-ink" font-family="ui-monospace,monospace">hp    0x16d3ee588</text>
+      <text x="380" y="280" class="dg-ink" font-family="ui-monospace,monospace">items 0x147606080</text>
+      <text x="380" y="324" class="dg-ink" font-family="ui-monospace,monospace">score 0x102a18000</text>
+      <text x="380" y="358" class="dg-ink" font-family="ui-monospace,monospace">main  0x102a104f8</text>
+      <text x="380" y="190" font-size="12" class="dg-quiet">右の番地は、下の memory.c を先生の PC で</text>
+      <text x="380" y="208" font-size="12" class="dg-quiet">動かした時の実際の値</text>
+    </svg>
+    <figcaption>1つのプログラムのメモリの使い方（よくある並び方）</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>領域</th><th>何が入る？</th><th>いつ片づく？</th></tr></thead>
+    <tbody>
+      <tr><td><strong>コード領域</strong></td><td>プログラムの命令そのもの（コンパイルした機械語）</td><td>プログラムが終わる時</td></tr>
+      <tr><td><strong>データ領域</strong></td><td>グローバル変数（どこからでも使える変数）</td><td>プログラムが終わる時</td></tr>
+      <tr><td><strong>ヒープ領域</strong></td><td><code>malloc</code>（C）や <code>new</code>（Java など）で、<strong>あとから必要な分だけ借りた場所</strong>。大きさが実行するまで分からないデータ（読みこんだ画像、ユーザーの入力など）</td><td><strong>自分で返した時</strong>（C は <code>free</code>）／自動で片づける言語もある</td></tr>
+      <tr><td><strong>スタック領域</strong></td><td>関数の中の変数（ローカル変数）、「どこから呼ばれたか」のメモ</td><td><strong>関数が終わった瞬間に自動で</strong></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="memory-c">やってみよう：変数がどこに置かれているか表示する</h3>
+  <div class="code-frame"><span class="code-name">memory.c</span><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int score = 100;                 // グローバル変数 → データ領域
+
+int main(void) {
+    int hp = 50;                 // ローカル変数   → スタック領域
+    int *items = malloc(sizeof(int) * 10);  // malloc で借りた場所 → ヒープ領域
+
+    printf("コード領域   main 関数 : %p\n", (void *)main);
+    printf("データ領域   score     : %p\n", (void *)&amp;score);
+    printf("ヒープ領域   items     : %p\n", (void *)items);
+    printf("スタック領域 hp        : %p\n", (void *)&amp;hp);
+
+    free(items);
+    return 0;
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（2回実行）</span><pre><code>コード領域   main 関数 : 0x102a104f8
+データ領域   score     : 0x102a18000
+ヒープ領域   items     : 0x147606080
+スタック領域 hp        : 0x16d3ee588
+---
+コード領域   main 関数 : 0x104b444f8
+データ領域   score     : 0x104b4c000
+ヒープ領域   items     : 0x121606080
+スタック領域 hp        : 0x16b2ba588</code></pre></div>
+  <p><code>0x</code> で始まる数字が<strong>番地（16進数）</strong>です。<strong>コード ＜ データ ＜ ヒープ ＜ スタック</strong>の順に番地が大きくなっているのが分かります。そして、<strong>実行するたびに番地が変わっています</strong>。これは、攻撃する人に「どこに何があるか」を読まれないよう、OS がわざと毎回ずらしているからです（<strong>ASLR</strong> というセキュリティの仕組み）。</p>
+  <p class="note">Ubuntu では、<code>cat /proc/self/maps</code> と打つと、いま動いている <code>cat</code> コマンド自身のメモリの地図が表示されます。<code>[heap]</code> や <code>[stack]</code> と書かれた行を探してみよう。</p>
+
+  <h3 id="stack">スタック ― 使い切るとプログラムが落ちる</h3>
+  <p>スタックは、関数を呼ぶたびに<strong>お皿を積むように</strong>上に積み、関数が終わると一番上から片づける場所です（後から積んだものから先に取る＝<strong>後入れ先出し</strong>）。速くて自動で片づくので便利ですが、<strong>大きさが決まっていて小さい</strong>（Mac や Ubuntu では、ふつう 8MB ほど）という弱点があります。</p>
+  <div class="code-frame"><span class="code-name">overflow.c（わざとスタックを使い切る）</span><pre><code>#include &lt;stdio.h&gt;
+
+int depth = 0;
+
+void dive(void) {
+    char box[1024];              // 1回呼ぶたびに、スタックに 1KB の箱を置く
+    box[0] = 1;
+    depth++;
+    if (depth % 1000 == 0) { printf("%d 回目（約 %d KB）\n", depth, depth); fflush(stdout); }
+    dive();                      // 自分で自分を呼び続ける（終わりがない）
+}
+
+int main(void) {
+    dive();
+    return 0;
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果</span><pre><code>…
+6000 回目（約 6000 KB）
+7000 回目（約 7000 KB）
+（ここでプログラムが止まる。終了コードは 139）</code></pre></div>
+  <p class="note">終了コード 139 は「OS に強制終了された（Segmentation fault）」という印です。ターミナルには <code>segmentation fault</code>（Ubuntu の bash なら <code>Segmentation fault (core dumped)</code>）のように表示されます。</p>
+  <p>約 7〜8MB 積んだところで、スタックの外にはみ出して、<strong>OS にプログラムを強制終了</strong>されました（<strong>スタックオーバーフロー</strong>）。プログラマーの質問サイト「Stack Overflow」の名前は、このエラーから来ています。終わりのない再帰（自分で自分を呼び続ける関数）を書いてしまった時によく起きます。</p>
+
+  <h3 id="heap">ヒープ ― 借りたら、返す</h3>
+  <p>ヒープは、<strong>必要になった時に、必要な大きさだけ OS から借りる</strong>場所です。スタックよりずっと大きく使えますが、C 言語では<strong>使い終わったら自分で <code>free</code> して返す</strong>決まりです。返し忘れると、どうなるでしょう。</p>
+  <div class="code-frame"><span class="code-name">leak.c（free を書き忘れたプログラム）</span><pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 5; i++) {
+        char *p = malloc(100 * 1024 * 1024);   // ヒープから 100MB 借りる
+        for (int j = 0; j &lt; 100 * 1024 * 1024; j += 4096) p[j] = 1;  // 実際に使う
+        printf("%d 回目：合計 %d MB 借りっぱなし\n", i, i * 100);
+        // free(p); を書き忘れている！
+    }
+    return 0;
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（/usr/bin/time -l で、使ったメモリの最大量も表示）</span><pre><code>1 回目：合計 100 MB 借りっぱなし
+2 回目：合計 200 MB 借りっぱなし
+3 回目：合計 300 MB 借りっぱなし
+4 回目：合計 400 MB 借りっぱなし
+5 回目：合計 500 MB 借りっぱなし
+           525385728  maximum resident set size</code></pre></div>
+  <p>最後の数字が、このプログラムが一番多い時に使っていたメモリ（約 <strong>525MB</strong>）です。返さずに借り続けると、使ったメモリがどんどん増えていきます。これを<strong>メモリリーク（メモリの漏れ）</strong>と言います。何日も動き続けるサーバーやアプリでこれが起きると、だんだん重くなり、最後は落ちてしまいます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>言語</th><th>ヒープの片づけ方</th></tr></thead>
+    <tbody>
+      <tr><td>C</td><td><code>malloc</code> で借りて、<strong>自分で <code>free</code></strong></td></tr>
+      <tr><td>C++</td><td><code>new</code> で借りて <code>delete</code>（今は、自動で返してくれる「スマートポインタ」を使うのがふつう）</td></tr>
+      <tr><td>Java・Python・JavaScript</td><td><strong>ガベージコレクション（GC）</strong>：もうだれも使っていないデータを、言語が見つけて自動で片づける</td></tr>
+      <tr><td>Rust</td><td>「持ち主」が決まっていて、持ち主がいなくなった瞬間に自動で返す（コンパイル時にチェック）</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Java や JavaScript でも、<strong>いつまでも配列に追加し続ける</strong>ような書き方をすると、「まだ使っている」と判断されて片づけられず、メモリリークになります。GC があっても、メモリを意識しなくていいわけではありません。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>スタック</th><th>ヒープ</th></tr></thead>
+    <tbody>
+      <tr><td>大きさ</td><td>小さい（数MB）</td><td>大きい（メモリが許す限り）</td></tr>
+      <tr><td>速さ</td><td>とても速い</td><td>スタックよりは遅い</td></tr>
+      <tr><td>片づけ</td><td>関数が終わると自動</td><td>自分で返す／GC</td></tr>
+      <tr><td>起きがちな失敗</td><td>スタックオーバーフロー</td><td>メモリリーク</td></tr>
+    </tbody>
+  </table></div>
+
+  <!-- ===================================================== -->
+  <h2 id="layers">5. ハードウェア → OS → ミドルウェア → アプリ</h2>
+  <p>ここまでは「ビット」「メモリ」というハードウェアの話でした。実際のソフトウェアは、その上に<strong>何段も重なって</strong>動いています。</p>
+  <figure>
+    <svg viewBox="0 0 760 330" role="img" aria-label="下からハードウェア、OS、ミドルウェア、アプリケーションの4段。それぞれの具体例" font-size="13">
+      <rect x="20" y="16" width="720" height="62" rx="10" class="dg-main"/>
+      <text x="40" y="42" font-weight="600" class="dg-ink">④ アプリケーション</text>
+      <text x="40" y="64" font-size="12" class="dg-quiet">人が直接使うソフト：VS Code、Chrome、LINE、ゲーム、自分で作った Web アプリ</text>
+      <rect x="20" y="88" width="720" height="62" rx="10" class="dg-box"/>
+      <text x="40" y="114" font-weight="600" class="dg-ink">③ ミドルウェア</text>
+      <text x="40" y="136" font-size="12" class="dg-quiet">アプリが共通で使う土台：Web サーバー（nginx）、データベース（MySQL）、Java の実行環境（JVM）</text>
+      <rect x="20" y="160" width="720" height="62" rx="10" class="dg-box"/>
+      <text x="40" y="186" font-weight="600" class="dg-ink">② OS（オペレーティングシステム）</text>
+      <text x="40" y="208" font-size="12" class="dg-quiet">ハードウェアの管理係：Ubuntu（Linux）、Windows、macOS、Android、iOS。メモリを配る、ファイル、ネットワーク、画面</text>
+      <rect x="20" y="232" width="720" height="62" rx="10" class="dg-zone"/>
+      <text x="40" y="258" font-weight="600" class="dg-ink">① ハードウェア</text>
+      <text x="40" y="280" font-size="12" class="dg-quiet">CPU・メモリ・SSD・GPU・キーボード・画面・ネットワーク（ここでは全部ビット）</text>
+      <text x="380" y="318" text-anchor="middle" font-size="12" class="dg-quiet">上の段は、すぐ下の段に「お願い」するだけで、その下のことを知らなくても動ける</text>
+    </svg>
+    <figcaption>ソフトウェアは、下の段の上に積み重なって動いている</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>段</th><th>どんな仕事？</th><th>たとえると（レストラン）</th></tr></thead>
+    <tbody>
+      <tr><td>ハードウェア</td><td>実際に計算・記憶・表示する</td><td>建物・キッチン・コンロ</td></tr>
+      <tr><td><strong>OS</strong></td><td>メモリやCPUを、たくさんのアプリに<strong>公平に配る</strong>。キーボード・画面・ネットワークの細かい違いを隠して、同じ方法で使えるようにする</td><td>店長（だれがどのコンロを使うか決める）</td></tr>
+      <tr><td><strong>ミドルウェア</strong></td><td>多くのアプリが共通で必要な機能（Web の受け付け、データの保存・検索など）を、<strong>部品として提供</strong>する</td><td>仕込み済みのソース、冷蔵庫、注文システム</td></tr>
+      <tr><td><strong>アプリ</strong></td><td>人のための仕事をする</td><td>料理人が作る1皿</td></tr>
+    </tbody>
+  </table></div>
+  <p>4章のプログラムが <code>malloc</code> でメモリを借りた時も、<strong>実際にメモリを配っているのは OS</strong> です。スタックがあふれた時にプログラムを止めたのも OS でした。<strong>アプリは、ハードウェアを直接さわらず、いつも OS に「お願い」している</strong>のです（このお願いを<strong>システムコール</strong>と言います）。</p>
+
+  <h3 id="web-layers">Web で考えると</h3>
+  <p>この授業で作っている Web ページが届くまでにも、この段が両側にあります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>段</th><th>見る人の PC 側</th><th>サーバー側（例）</th></tr></thead>
+    <tbody>
+      <tr><td>アプリ</td><td>Chrome（ブラウザ）</td><td>自分が作った Web アプリ（Spring Boot・PHP など）</td></tr>
+      <tr><td>ミドルウェア</td><td>ブラウザの中の描画エンジン・JavaScript エンジン</td><td>Web サーバー（nginx など）、データベース（MySQL など）</td></tr>
+      <tr><td>OS</td><td>Windows・macOS・Ubuntu</td><td>Linux がほとんど</td></tr>
+      <tr><td>ハードウェア</td><td>PC・スマホ</td><td>データセンターのサーバー</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note"><a href="bootstrap.html">Bootstrap の資料</a>で「フレームワーク」の話をしました。フレームワークもミドルウェアと同じく、<strong>「よく使う仕事を下の段に任せて、自分は上の段に集中する」</strong>ための道具です。コンピューターの世界は、全部この考え方で積み上がっています。</p>
+
+  <!-- ===================================================== -->
+  <h2 id="journey">6. キーを1つ押してから、画面に文字が出るまで</h2>
+  <p>最後に、VS Code で <kbd>A</kbd> を押してから、画面に「A」が出るまでを、全部の段を通して追いかけてみます（実際にはもっと細かい手順がありますが、大きな流れです）。</p>
+  <ol>
+    <li><strong>ハードウェア</strong>：キーボードが「A のキーが押された」という<strong>番号（ビット）</strong>を USB で送る</li>
+    <li><strong>OS</strong>：CPU に「割り込み」が入り、OS のキーボード用のプログラム（ドライバ）が受け取る。いま前にあるウィンドウ（VS Code）に「A が押された」と伝える</li>
+    <li><strong>ミドルウェア</strong>：VS Code は Electron（中身は Chrome と同じ仕組み）の上で動いている。そのイベントを、VS Code の JavaScript に届ける</li>
+    <li><strong>アプリ</strong>：VS Code が、文字の列（メモリの中）に <code>A</code>（01000001）を追加し、「画面を描き直して」とお願いする</li>
+    <li><strong>ミドルウェア → OS → ハードウェア</strong>：フォントの形から「A」のピクセルを計算し、GPU が<strong>フレームバッファ（メモリの中の画面1枚ぶんのビット）</strong>を書きかえる</li>
+    <li><strong>ハードウェア</strong>：画面が、1秒に60回ほどフレームバッファを読み取り、「A」の形にピクセルを光らせる</li>
+  </ol>
+  <p>この全部が、<strong>人が気づかないほど短い時間（数十ミリ秒ほど）</strong>で起きています。<strong>キーを押す → ビットになる → メモリに置かれる → OS・ミドルウェア・アプリが順番に仕事をする → 画面のビットが書きかわる</strong>。コンピューターは、結局ずっとビットを動かしているだけ、とも言えます。</p>
+
+  <h2 id="think">考えてみよう</h2>
+  <ul>
+    <li>CSS の <code>color: #FFFFFF</code> は何色？ ビットで考えると、R・G・B はそれぞれどうなっている？</li>
+    <li>8ビットで表せる一番大きい数は 255。では 16ビットなら？（ヒント：2 を16回かけて、1 を引く）</li>
+    <li>スマホのアプリを全部閉じなくても、なぜスマホは動き続けられる？（OS がメモリをどう配っているか考えてみよう）</li>
+  </ul>
+
+  <h2 id="ref">参考</h2>
+  <ul>
+    <li><a href="https://developer.mozilla.org/ja/docs/Glossary/UTF-8">MDN：UTF-8</a> ／ <a href="https://developer.mozilla.org/ja/docs/Web/CSS/Reference/Values/color_value">MDN：CSS の色の値</a></li>
+    <li><a href="https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Operators#%E3%83%93%E3%83%83%E3%83%88%E3%82%B7%E3%83%95%E3%83%88%E6%BC%94%E7%AE%97%E5%AD%90">MDN：JavaScript の演算子（ビット演算）</a></li>
+    <li><a href="https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html">Linux manual page：/proc/pid/maps</a></li>
+    <li><a href="quantum.html">量子コンピューターってなに？</a>（ビットと量子ビットの違い） ／ <a href="extra.html">できた人用 追加課題</a>（計算の速さ）</li>
+  </ul>
+
+  <script>
+  (function () {
+    // 1ピクセルの色（24ビット）
+    var bits = { R: [1,1,1,1,1,1,1,1], G: [1,0,0,0,1,0,0,0], B: [0,0,0,0,0,0,0,0] };
+    var box = document.getElementById('rgbbits');
+    var val = function (a) { return a.reduce(function (s, b) { return s * 2 + b; }, 0); };
+    function draw() {
+      var r = val(bits.R), g = val(bits.G), b = val(bits.B);
+      var hx = '#' + [r, g, b].map(function (v) { return ('0' + v.toString(16).toUpperCase()).slice(-2); }).join('');
+      document.getElementById('sw').style.background = hx;
+      document.getElementById('hex').textContent = hx;
+      document.getElementById('dec').textContent = 'R=' + r + ' G=' + g + ' B=' + b;
+      ['R','G','B'].forEach(function (c) { bits[c].forEach(function (v, i) { var e = document.getElementById(c + i); e.className = v ? 'on' : ''; e.textContent = v; }); });
+    }
+    ['R','G','B'].forEach(function (c) {
+      var row = document.createElement('div'); row.className = 'bitrow';
+      row.innerHTML = '<b>' + c + '</b>';
+      bits[c].forEach(function (v, i) {
+        var bt = document.createElement('button'); bt.type = 'button'; bt.id = c + i; bt.title = String(128 >> i);
+        bt.onclick = function () { bits[c][i] ^= 1; draw(); };
+        row.appendChild(bt);
+      });
+      box.appendChild(row);
+    });
+    draw();
+
+    // 8x8 の白黒ドット
+    var art = [0x3C, 0x42, 0xA5, 0x81, 0xA5, 0x99, 0x42, 0x3C];
+    var g = document.getElementById('g8'), r8 = document.getElementById('r8');
+    for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) (function (y, x) {
+      var bt = document.createElement('button'); bt.type = 'button'; bt.setAttribute('aria-label', (y + 1) + '行' + (x + 1) + '列');
+      bt.onclick = function () { art[y] ^= (128 >> x); draw8(); };
+      g.appendChild(bt);
+    })(y, x);
+    function draw8() {
+      var cells = g.children;
+      for (var y = 0; y < 8; y++) for (var x = 0; x < 8; x++) cells[y * 8 + x].className = (art[y] & (128 >> x)) ? 'on' : '';
+      r8.innerHTML = art.map(function (v) { return ('0000000' + v.toString(2)).slice(-8) + ' = ' + ('  ' + v).slice(-3).replace(/ /g, '&nbsp;') + ' (0x' + ('0' + v.toString(16).toUpperCase()).slice(-2) + ')'; }).join('<br>');
+    }
+    document.getElementById('g8clear').onclick = function () { art = [0,0,0,0,0,0,0,0]; draw8(); };
+    draw8();
+  })();
+  </script>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>
