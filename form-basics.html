@@ -32,7 +32,7 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>フォームのしくみと、お問い合わせフォームを作ろう ― 入力したデータはどこへ行く？（課題 03-form）</h1></div>
   <ul class="tags"><li>HTML</li><li>フォーム</li><li>GitHub</li><li>課題</li><li>Tips</li></ul>
-  <p class="article-dates"><span>投稿日 2026年11月16日</span></p>
+  <p class="article-dates"><span>投稿日 2026年11月16日</span><span>更新日 2026年12月14日</span></p>
 
   <p class="note">このページでやること<br>
   ① 入力したデータが<strong>画面からどうやって送られるのか</strong>（しくみ）<br>
@@ -260,6 +260,166 @@
       <tr><td>ブラウザの表示</td><td>「保護されていない通信」と警告が出る</td><td>警告なし</td></tr>
     </tbody>
   </table></div>
+
+  <h3 id="route">データは、どうやって相手まで届く？ ― ping と traceroute で道のりを見る</h3>
+  <p>上の図の「途中（Wi-Fi など）」には、本当はどんな中継機が何台あるのでしょう。ターミナルのコマンドで、<strong>自分の PC から Yahoo! JAPAN のサーバーまでの道のり</strong>を実際にたどってみました（2026年12月14日・先生の PC・学校のネットワーク）。</p>
+  <p>インターネットでは、データは<strong>パケット</strong>という小さな小包に分けて送られます。それぞれのパケットには、<strong>宛先の住所（IP アドレス）</strong>が書かれたラベルが付いていて、途中の<strong>ルーター</strong>（中継機）がそのラベルを見て、次のルーターへバケツリレーのように渡していきます。</p>
+
+  <h4 id="ping">① ping ― 相手まで届くか、往復に何ミリ秒かかるか</h4>
+  <p><code>ping</code> は、相手のサーバーに「聞こえますか？」という小さなパケットを送り、<strong>返事が返ってくるまでの時間</strong>を測るコマンドです。止める時は <kbd>Ctrl</kbd>+<kbd>C</kbd>。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ ping yahoo.co.jp
+PING yahoo.co.jp (182.22.23.124): 56 data bytes
+64 bytes from 182.22.23.124: icmp_seq=0 ttl=56 time=35.818 ms
+64 bytes from 182.22.23.124: icmp_seq=1 ttl=56 time=41.788 ms
+64 bytes from 182.22.23.124: icmp_seq=2 ttl=56 time=37.330 ms
+64 bytes from 182.22.23.124: icmp_seq=3 ttl=56 time=39.082 ms
+64 bytes from 182.22.23.124: icmp_seq=4 ttl=56 time=41.445 ms
+64 bytes from 182.22.23.124: icmp_seq=5 ttl=56 time=41.899 ms
+64 bytes from 182.22.23.124: icmp_seq=6 ttl=56 time=40.849 ms
+64 bytes from 182.22.23.124: icmp_seq=7 ttl=56 time=40.783 ms
+^C
+--- yahoo.co.jp ping statistics ---
+8 packets transmitted, 8 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 35.818/39.874/41.899/2.108 ms</code></pre></div>
+  <p class="note">ひとつ注意：<strong>ping 自体は「道のり」を表示しません</strong>。ping でわかるのは「届くか」「往復に何ミリ秒か」と、TTL から推測できる「だいたい何台通ったか」です。途中の道のりは、このあと ④ の <code>traceroute</code> で調べます。</p>
+
+  <h4 id="dns">② まず「名前 → IP アドレス」に変換している（DNS）</h4>
+<div class="code-frame"><span class="code-name">1行目</span>
+<pre><code>PING yahoo.co.jp (182.22.23.124): 56 data bytes</code></pre></div>
+  <p>コンピューターは、<code>yahoo.co.jp</code> という<strong>名前のままでは通信できません</strong>。そこで最初に <strong>DNS</strong>（インターネットの電話帳）に「yahoo.co.jp の番号は？」と聞き、<code>182.22.23.124</code> という <strong>IP アドレス</strong>（インターネット上の住所）を受け取っています。<a href="#url">3章の URL の分解</a>で「ホスト名は DNS で番号に」と書いたのが、これです。</p>
+  <p>この PC が問い合わせている DNS サーバーは、学校のネットワークの中の <code>172.16.40.1</code> でした。そして <code>dig</code> コマンドで yahoo.co.jp の番号を聞いてみると、なんと <strong>8個</strong>返ってきました。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ dig +short yahoo.co.jp
+124.83.187.252
+182.22.23.252
+182.22.23.124      ← 今回の ping はこれが選ばれた
+118.151.252.124
+118.151.252.252
+124.83.190.124
+124.83.190.252
+124.83.187.124</code></pre></div>
+  <p>アクセスが1台のサーバーに集中しないよう、<strong>何台ものサーバーに振り分けている</strong>のです（大きなサイトではよくある工夫です）。今回はそのうちの <code>182.22.23.124</code> が選ばれました。</p>
+
+  <h4 id="ping-line">③ ping の1行ずつの意味</h4>
+<div class="code-frame"><span class="code-name">返事の1行</span>
+<pre><code>64 bytes from 182.22.23.124: icmp_seq=0 ttl=56 time=35.818 ms</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>部分</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><code>64 bytes from 182.22.23.124</code></td><td>Yahoo のサーバーから 64 バイトの返事が届いた。送ったのは 56 バイトで、「ping の返事です」という見出し（ヘッダ）の 8 バイトが足されている</td></tr>
+      <tr><td><code>icmp_seq=0</code></td><td>何番目の返事か（0, 1, 2 …）。<strong>番号が飛んでいたら、その番号のパケットは途中で消えた</strong>という印。ICMP は、ping などが使う「通信の調子を確かめるための」ルール</td></tr>
+      <tr><td><code>ttl=56</code></td><td>返事が届くまでに、<strong>何台のルーターを通ったか</strong>の手がかり（次の説明）</td></tr>
+      <tr><td><code>time=35.818 ms</code></td><td><strong>往復</strong>にかかった時間。35.818 ミリ秒＝約 0.036 秒で、沖縄 → Yahoo のサーバー → 沖縄 を1往復している</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4 id="ttl">TTL で「何台通ったか」が分かる</h4>
+  <p><strong>TTL（Time To Live＝生きていられる回数）</strong>は、パケットに付いている「<strong>あと何台まで通っていいか</strong>」の残り回数です。<strong>ルーターを1台通るたびに 1 ずつ減り</strong>、0 になったパケットはそこで捨てられます。宛先をまちがえたパケットが、インターネットの中を永遠にぐるぐる回り続けないための仕組みです。</p>
+  <p>Yahoo のサーバーは、返事を TTL＝64 で送り出していると考えられます（Linux などの多くのサーバーの初期値）。それが手元に <strong>56</strong> で届いたので、</p>
+<div class="code-frame"><span class="code-name">計算</span>
+<pre><code>64 − 56 ＝ 8    → 帰り道で、ルーターを約 8 台通ってきた</code></pre></div>
+
+  <h4 id="traceroute">④ traceroute ― 途中のルーターを1台ずつあぶり出す</h4>
+  <p><code>traceroute</code> は、この TTL を逆手に取ったコマンドです。<strong>TTL をわざと 1, 2, 3 … と1つずつ増やしながら</strong>パケットを送ります。TTL が 0 になったルーターは「ここで捨てたよ」と送り主に返事をくれるので、<strong>1台目、2台目、3台目……と、途中のルーターを順番にあぶり出せる</strong>のです。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ traceroute -n yahoo.co.jp
+traceroute: Warning: yahoo.co.jp has multiple addresses; using 182.22.23.124
+traceroute to yahoo.co.jp (182.22.23.124), 20 hops max, 40 byte packets
+ 1  172.16.40.10  3.397 ms
+ 2  106.187.234.57  4.903 ms
+ 3  106.187.234.2  9.824 ms
+ 4  27.85.225.1  68.765 ms
+ 5  27.85.227.137  37.034 ms
+ 6  27.85.227.129  46.705 ms
+ 7  27.86.32.14  49.919 ms
+ 8  111.108.12.174  36.500 ms
+ 9  100.65.3.218  34.276 ms
+10  *
+11  *
+（ここから先は * が続く）</code></pre></div>
+  <p>1行目の Warning は「yahoo.co.jp には住所が複数あるので、182.22.23.124 を使います」という意味です（②の8個のうちの1つ）。それぞれのルーターがどこの組織のものかは、<code>whois</code> コマンドで調べられます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>順番</th><th>IP アドレス</th><th>どこ？</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>172.16.40.10</code></td><td><strong>学校のネットワークの出口</strong>（デフォルトゲートウェイ）。<code>172.16.</code> で始まるのは、組織の中だけで使う<strong>プライベート IP アドレス</strong></td></tr>
+      <tr><td>2〜8</td><td><code>106.187.234.57</code>／<code>27.85.x.x</code>／<code>27.86.32.14</code>／<code>111.108.12.174</code></td><td><strong>KDDI のネットワーク</strong>（whois で確認）。学校が契約している回線会社の中を、何台ものルーターを通って運ばれていく</td></tr>
+      <tr><td>9</td><td><code>100.65.3.218</code></td><td>回線会社の中の経路。<code>100.64.0.0〜100.127.255.255</code> は、通信事業者が中で使うための専用の範囲</td></tr>
+      <tr><td>10〜</td><td><code>*</code></td><td>返事なし。Yahoo 側が、<strong>セキュリティのために traceroute への返事を止めている</strong>（ping の返事は返ってくるので、届いてはいる）</td></tr>
+      <tr><td>到着</td><td><code>182.22.23.124</code></td><td><strong>Yahoo Japan のサーバー</strong>（whois で <code>YAHOO-NET</code>／Yahoo Japan Corporation）</td></tr>
+    </tbody>
+  </table></div>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力・抜き出し）</span>
+<pre><code>$ whois -h whois.nic.ad.jp 106.187.234.57/e
+b. [Network Name]               KDDI-NET
+g. [Organization]               KDDI CORPORATION
+
+$ whois -h whois.nic.ad.jp 182.22.23.124/e
+b. [Network Name]               YAHOO-NET
+g. [Organization]               Yahoo Japan Corporation</code></pre></div>
+  <figure>
+    <svg viewBox="0 0 760 210" role="img" aria-label="自分の PC から、学校の出口のルーター、KDDI のルーター何台か、Yahoo のネットワークを通って Yahoo のサーバーに届く" font-size="12.5">
+      <defs><marker id="rt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="10" y="60" width="110" height="56" rx="8" class="dg-main"/>
+      <text x="65" y="84" text-anchor="middle" font-weight="600" class="dg-ink">💻 自分の PC</text>
+      <text x="65" y="104" text-anchor="middle" font-size="11" class="dg-quiet">学校の中の IP</text>
+      <rect x="150" y="60" width="120" height="56" rx="8" class="dg-box"/>
+      <text x="210" y="84" text-anchor="middle" class="dg-ink">① 学校の出口</text>
+      <text x="210" y="104" text-anchor="middle" font-size="11" class="dg-quiet">172.16.40.10</text>
+      <rect x="300" y="40" width="250" height="96" rx="10" class="dg-zone"/>
+      <text x="425" y="60" text-anchor="middle" font-weight="600" class="dg-ink">KDDI のネットワーク（②〜⑨）</text>
+      <circle cx="335" cy="100" r="14" class="dg-box"/><circle cx="385" cy="100" r="14" class="dg-box"/><circle cx="435" cy="100" r="14" class="dg-box"/><circle cx="485" cy="100" r="14" class="dg-box"/><circle cx="525" cy="100" r="10" class="dg-box"/>
+      <path d="M349 100H371M399 100H421M449 100H471M499 100H515" class="dg-line"/>
+      <text x="425" y="128" text-anchor="middle" font-size="11" class="dg-quiet">ルーターがバケツリレー</text>
+      <rect x="580" y="60" width="170" height="56" rx="8" class="dg-box"/>
+      <text x="665" y="84" text-anchor="middle" class="dg-ink">🏢 Yahoo のサーバー</text>
+      <text x="665" y="104" text-anchor="middle" font-size="11" class="dg-quiet">182.22.23.124</text>
+      <path d="M120 88H148" class="dg-line" marker-end="url(#rt1)"/>
+      <path d="M270 88H298" class="dg-line" marker-end="url(#rt1)"/>
+      <path d="M550 88H578" class="dg-line" marker-end="url(#rt1)"/>
+      <text x="380" y="168" text-anchor="middle" font-size="12" class="dg-quiet">各ルーターが知っているのは「この宛先なら、次はあっちに渡す」という道案内の表だけ</text>
+      <text x="380" y="190" text-anchor="middle" font-size="12" class="dg-quiet">ping の往復は約 40ms。traceroute の各行の時間は「そのルーターまでの往復」</text>
+    </svg>
+    <figcaption>先生の PC から Yahoo! JAPAN までの道のり（2026年12月14日の traceroute と whois より）</figcaption>
+  </figure>
+  <p>つまり、<strong>PC → 学校の出口 → KDDI の回線の中を数台 → Yahoo のネットワーク → Yahoo のサーバー</strong>と、住所（IP アドレス）を頼りにバケツリレーで運ばれています。途中のルーターは、最終的な宛先までの道を全部知っているわけではありません。持っているのは「この宛先の住所なら、次はあっちのルーターへ渡す」という<strong>道案内の表（ルーティングテーブル）</strong>だけです。それでも、みんなが次へ次へと渡していくと、ちゃんと目的地に着きます。</p>
+  <p class="note warn">この「途中のルーター」こそが、上の図の<strong>「途中の人」</strong>です。学校のルーターも、KDDI のルーターも、パケットのラベル（宛先の IP アドレス）を見て運んでいます。<strong>HTTP だと、ラベルだけでなく中身（フォームに書いた名前やメールアドレス）まで、この全員に読める状態</strong>で運ばれます。HTTPS なら中身は暗号なので、途中のルーターに分かるのは「どこ（の IP）と通信しているか」くらいです。</p>
+
+  <h4 id="ping-stats">⑤ 最後の統計を読む</h4>
+<div class="code-frame"><span class="code-name">ping の最後の2行</span>
+<pre><code>8 packets transmitted, 8 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 35.818/39.874/41.899/2.108 ms</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>項目</th><th>値</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>packets transmitted / received</td><td>8 / 8</td><td>8個送って、8個返ってきた</td></tr>
+      <tr><td>packet loss</td><td>0.0%</td><td>途中でなくなったパケットはゼロ。<strong>通信は健康</strong></td></tr>
+      <tr><td>min / avg / max</td><td>35.8 / 39.9 / 41.9 ms</td><td>往復時間の最短・平均・最長</td></tr>
+      <tr><td>stddev</td><td>2.1 ms</td><td>ばらつき（標準偏差）。小さいほど安定している</td></tr>
+    </tbody>
+  </table></div>
+  <p>ばらつきが大きかったり、パケットロスがあったりすると、<strong>動画が止まる・オンラインゲームでラグが出る・ビデオ通話がカクカクする</strong>といった症状になります。「なんかネットが遅い」時に、まず ping で調べるのはこのためです。</p>
+
+  <h4 id="light">40ms は速い？ 遅い？</h4>
+  <p>光ファイバーの中の光は、<strong>1ミリ秒で約 200km</strong> 進みます（真空中の光の約3分の2の速さ）。たとえば沖縄から東京までは約 1,500km なので、</p>
+<div class="code-frame"><span class="code-name">計算</span>
+<pre><code>片道 1,500km ÷ 200km/ms ＝ 約 7.5ms
+往復なら 約 15ms ← 光の速さでも、これより速くはならない</code></pre></div>
+  <p>そこに、ルーターを何台も通る時間や、海底ケーブルを通る遠回りが足されて、40ms ほどになります（Yahoo のサーバーが実際にどこにあるかは公開されていないので、ここは「東京あたりだとしたら」という目安です）。<strong>光の速さでも、距離の分だけは待たされる</strong>。だからゲームの会社や大きなサイトは、利用者の近くにサーバーを置くのです（Bootstrap の資料に出てきた <strong>CDN</strong> も、この考え方です）。</p>
+
+  <h4 id="route-try">やってみよう：自分の PC から道のりをたどる</h4>
+  <p>Ubuntu のターミナルで、そのまま打てます（<code>traceroute</code> と <code>dig</code> が入っていなければ、先に <code>sudo apt install traceroute dnsutils</code>）。</p>
+<div class="code-frame"><span class="code-name">ターミナル</span>
+<pre><code>ping -c 4 yahoo.co.jp          # 4回だけ送って止まる（Ctrl+C がいらない）
+dig +short yahoo.co.jp         # 名前 → IP アドレス
+traceroute -n yahoo.co.jp      # 途中の道のり（-n は名前に変換せず IP で表示）
+ip route | grep default        # 自分の PC の「出口」（デフォルトゲートウェイ）</code></pre></div>
+  <ul>
+    <li><code>itc-kondo.github.io</code> や <code>google.com</code> でもやってみよう。<strong>相手によって、途中の道のりや時間がどう変わる？</strong></li>
+    <li>家の Wi-Fi と学校のネットワークで、1行目（出口の IP）や時間はどう変わる？</li>
+    <li>スマホのテザリングにつなぐと、通る会社（whois で調べられる）は変わる？</li>
+  </ul>
+  <p class="note">ping や traceroute は、ネットワークの調子を調べるための、ふつうの道具です。ただし、<strong>他人のサーバーに何万回も連続で送りつけるのは迷惑行為（攻撃）</strong>になります。数回だけにしましょう。</p>
 
   <h3 id="tls">HTTPS がつながるまで（ざっくり）</h3>
   <p>HTTPS のページを開くと、データを送る前に、ブラウザとサーバーの間でこんなやりとりが一瞬で行われています。</p>
