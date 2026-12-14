@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>基本書を1冊、最後まで読もう ― Java・Python の王道本</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column" class="active">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fjava-book.html" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fjava-book.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/java-book.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>基本書を1冊、最後まで読もう ― 『スッキリわかるJava入門』で「プログラムとは？」から分かるようになる（Python の王道本も）</h1></div>
+  <ul class="tags"><li>読書</li><li>Java</li><li>ヒープ</li><li>Python</li><li>オブジェクト指向</li><li>学び方</li></ul>
+  <p class="article-dates"><span>投稿日 2026年12月14日</span><span>授業の小話</span></p>
+  <p class="note">授業の小話で紹介した本です。<strong>この辺の「基本書」を、1冊でいいので最後まで読んでください。</strong>本の情報は出版社の公開情報をもとにしています。ページ内の Java・Python のコードと実行結果は、授業用に書いて実際に動かしたものです（本からの引用ではありません）。</p>
+
+  <h2 id="why">なぜ「基本書」なのか</h2>
+  <p>分からないことがあったら、検索したり AI に聞いたりすれば、すぐに答えが出てきます。それはとても便利です。でも、そこで手に入るのは<strong>「いま困っていること」への、その場の答え</strong>だけです。</p>
+  <p>基本書は違います。<strong>何から順番に学べばいいか</strong>、そして<strong>「なぜそうなっているのか」</strong>が、1冊の中で最初から最後までつながっています。1冊を通して読むと、頭の中に<strong>プログラミングの「地図」</strong>ができます。地図があると、ネットの記事や AI の答えを読んだ時に「これは地図のあの辺の話だな」と分かるようになり、<strong>答えが正しいかどうかを、自分で判断できる</strong>ようになります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>検索・AI</th><th>基本書</th></tr></thead>
+    <tbody>
+      <tr><td>得意なこと</td><td>いま困っていることを、すぐ解決</td><td>全体のつながりと「なぜ」</td></tr>
+      <tr><td>手に入るもの</td><td>点（その場の答え）</td><td>地図（点どうしがつながる）</td></tr>
+      <tr><td>弱いところ</td><td>間違っていても気づきにくい</td><td>読み終えるのに時間がかかる</td></tr>
+    </tbody>
+  </table></div>
+  <p>映画『<a href="3idiots.html">きっと、うまくいく</a>』の小話でも、「覚えている」と「分かっている」は違う、という話をしました。基本書は「分かっている」に近づくための道具です。</p>
+
+  <h2 id="about">どんな本か</h2>
+  <p>Java の入門書として長く読まれている定番の1冊です。出版社は「<strong>Javaの『なぜ？』が必ずわかる</strong>」と紹介していて、約300点のイラストで、文法だけでなく「なぜそう書くのか」を説明しています。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>項目</th><th>内容</th></tr></thead>
+    <tbody>
+      <tr><td>書名</td><td>『スッキリわかるJava入門 第4版』</td></tr>
+      <tr><td>著者</td><td>中山清喬（なかやま きよたか）・国本大悟（くにもと だいご）著／株式会社フレアリンク 監修</td></tr>
+      <tr><td>出版</td><td>インプレス、2023年11月（A5判・760ページ・2,970円。電子版あり）</td></tr>
+      <tr><td>第4版のポイント</td><td>Java 17〜21 にあわせて内容を全面的に更新</td></tr>
+      <tr><td>おまけ</td><td>ブラウザだけで Java を動かせる「dokojava」が使える（新品で買った人向け）</td></tr>
+      <tr><td>続編</td><td>『スッキリわかるJava入門 実践編 第4版』</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="toc">目次（大きな流れ）</h3>
+  <div class="table-wrap"><table>
+    <thead><tr><th>部</th><th>章</th></tr></thead>
+    <tbody>
+      <tr><td>はじめに</td><td>0 Javaをはじめよう</td></tr>
+      <tr><td>第I部 ようこそJavaの世界へ</td><td>1 プログラムの書き方 ／ 2 式と演算子 ／ 3 条件分岐と繰り返し ／ 4 配列 ／ 5 メソッド ／ 6 複数クラスを用いた開発</td></tr>
+      <tr><td>第II部 スッキリ納得 オブジェクト指向</td><td>7 オブジェクト指向をはじめよう ／ 8 インスタンスとクラス ／ 9 さまざまなクラス機構 ／ 10 継承 ／ 11 高度な継承 ／ 12 多態性 ／ 13 カプセル化</td></tr>
+      <tr><td>第III部 もっと便利にAPI活用術</td><td>14 Javaを支えるクラスたち ／ 15 文字列と日付の扱い ／ 16 コレクション ／ 17 例外 ／ 18 まだまだ広がるJavaの世界</td></tr>
+      <tr><td>付録</td><td>A 開発環境のセットアップ ／ B エラー解決・虎の巻 ／ C クイックリファレンス ／ D 練習問題の解答</td></tr>
+    </tbody>
+  </table></div>
+  <p>第I部で「書き方」、第II部で「考え方」、第III部で「道具の使い方」という順番になっています。付録B「エラー解決・虎の巻」は、エラーで止まった時に開く辞書としても使えます。</p>
+
+  <h2 id="learn">1冊読むと、何が分かるようになる？</h2>
+  <p>Java の本ですが、身につくのは Java だけではありません。この4つは、<strong>HTML・CSS・JavaScript を書く時にも、ずっと土台になる</strong>話です。</p>
+
+  <h3 id="program">① そもそも「プログラム」とは？</h3>
+  <p>プログラムとは、<strong>コンピューターにやってほしいことを、順番に並べた命令書</strong>です。コンピューターは、命令を上から順番に、ものすごい速さで、1つも間違えずに実行します。そのかわり、<strong>書いていないことは絶対にやってくれません</strong>。</p>
+  <p>どんなに大きなアプリやゲームも、分解していくと、この3つの組み合わせでできています。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>組み立て方</th><th>意味</th><th>本の章</th></tr></thead>
+    <tbody>
+      <tr><td>順番（順次）</td><td>上から順に実行する</td><td>1・2章</td></tr>
+      <tr><td>分かれ道（分岐）</td><td>条件によって、やることを変える（<code>if</code>）</td><td>3章</td></tr>
+      <tr><td>くり返し（反復）</td><td>同じことを何回もやる（<code>for</code>・<code>while</code>）</td><td>3章</td></tr>
+    </tbody>
+  </table></div>
+  <p>JavaScript の <code>if</code> や <code>for</code> も、まったく同じ考え方です。言語が変わっても、<strong>この3つは変わりません</strong>。</p>
+
+  <h3 id="language">② 「プログラミング言語」とは？</h3>
+  <p><a href="pc-basics.html">コンピューターの根っこ</a>の資料で見たように、コンピューターの中にあるのは <strong>0 と 1（ビット）だけ</strong>です。CPU が直接分かるのは、0 と 1 を並べた<strong>機械語</strong>だけ。でも、人間が 0 と 1 を並べてプログラムを書くのは、ほぼ不可能です。</p>
+  <p>そこで、<strong>人間が読み書きできる言葉で書いて、それを機械語に翻訳してもらう</strong>ことにしました。この「人間が書くための言葉」がプログラミング言語です。Java の場合は、こんな流れで動きます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>段階</th><th>中身</th><th>だれが作る</th></tr></thead>
+    <tbody>
+      <tr><td>1. ソースコード（<code>Main.java</code>）</td><td>人間が読める Java の文章</td><td>人間</td></tr>
+      <tr><td>2. バイトコード（<code>Main.class</code>）</td><td>Java 専用の「中間の言葉」</td><td>コンパイラ（<code>javac</code>）が翻訳</td></tr>
+      <tr><td>3. 機械語</td><td>CPU が実行できる 0 と 1</td><td>JVM（Java仮想マシン）が、動かしながら翻訳</td></tr>
+    </tbody>
+  </table></div>
+  <p>JVM は、Windows・Mac・Linux それぞれに用意されています。だから、<strong>同じ <code>.class</code> ファイルが、どの OS でも動きます</strong>。これが Java の「一度書けば、どこでも動く」です。コンピューターの根っこの資料の「<a href="pc-basics.html#layers">OS → ミドルウェア → アプリ</a>」で言うと、JVM はミドルウェアにあたります。</p>
+  <p class="note">JavaScript では、この翻訳を<strong>ブラウザ</strong>がやっています。Chrome の中には JavaScript を機械語に翻訳して動かす仕組み（V8）が入っています。書く言葉は違っても、「人間の言葉 → 翻訳 → 機械語」という形は同じです。</p>
+
+  <h3 id="thinking">③ 「考え方」― オブジェクト指向</h3>
+  <p>この本でいちばん大事なのが、第II部の<strong>オブジェクト指向</strong>です。これは文法というより、<strong>プログラムをどう組み立てるかという「考え方」</strong>です。</p>
+  <p>たとえばゲームを作る時、「勇者」「スライム」「アイテム」のように、<strong>現実（やゲームの世界）にある「モノ」の単位で</strong>プログラムを分けて考えます。勇者には「名前」「HP」という情報と、「攻撃する」「逃げる」という動きがある。その<strong>設計図</strong>がクラスで、設計図から作った<strong>実物</strong>がインスタンスです。</p>
+  <div class="code-frame"><span class="code-name">設計図（クラス）と、実物（インスタンス）</span><pre><code>class Hero {          // 勇者の「設計図」
+    String name;      // 名前
+    int hp;           // HP
+}
+
+Hero h1 = new Hero(); // 設計図から、勇者を1人「作る」</code></pre></div>
+  <p>プログラムが何万行にもなった時、全部をバラバラの命令として管理するのは無理です。「モノ」ごとにまとめると、<strong>どこに何が書いてあるか分かり、チームで分担でき、直す時も一部だけ直せばよく</strong>なります。本では、なぜこの考え方が生まれたのか、「継承」「多態性」「カプセル化」が何を楽にするのかを、順番に説明しています。</p>
+
+  <h3 id="heap">④ ヒープ領域 ― <code>new</code> した時、メモリの中で何が起きている？</h3>
+  <p><a href="pc-basics.html#regions">コンピューターの根っこ</a>の資料で、プログラムのメモリには<strong>スタック</strong>と<strong>ヒープ</strong>がある、という話をしました。Java では、<code>new</code> で作ったインスタンスは<strong>ヒープ</strong>に置かれます。そして変数に入っているのは、インスタンスそのものではなく、<strong>「ヒープのどこにあるか」という場所の情報（参照）</strong>です。</p>
+  <p>これが分かっていないと、こんな「あれ？」が起きます。</p>
+  <div class="code-frame"><span class="code-name">Main.java</span><pre><code>class Hero {
+    String name;
+    int hp;
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Hero h1 = new Hero();   // ヒープに勇者を1人つくる
+        h1.name = "ミナト";
+        h1.hp = 100;
+
+        Hero h2 = h1;           // 勇者をコピー……したつもり？
+        h2.hp = 0;
+
+        System.out.println(h1.name + " の HP: " + h1.hp);
+        System.out.println(h1 == h2);
+
+        int a = 100;
+        int b = a;              // int は値そのものがコピーされる
+        b = 0;
+        System.out.println("a: " + a);
+    }
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（javac Main.java → java Main）</span><pre><code>ミナト の HP: 0
+true
+a: 100</code></pre></div>
+  <p><code>h2</code> の HP を 0 にしただけなのに、<strong><code>h1</code> の HP まで 0</strong> になりました。理由はこうです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>場所</th><th>入っているもの</th></tr></thead>
+    <tbody>
+      <tr><td>スタック：変数 <code>h1</code></td><td>「ヒープの○○番地にいる勇者」という<strong>場所</strong></td></tr>
+      <tr><td>スタック：変数 <code>h2</code></td><td><code>h1</code> と<strong>同じ場所</strong>（場所の情報をコピーしただけ）</td></tr>
+      <tr><td>ヒープ：○○番地</td><td>勇者の実物（名前「ミナト」、HP）。<strong>1人しかいない</strong></td></tr>
+      <tr><td>スタック：変数 <code>a</code>・<code>b</code></td><td><code>int</code> は<strong>値そのもの</strong>が入っている。<code>b = a</code> で別々の 100 になる</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>Hero h2 = h1;</code> は、勇者を2人に増やしたのではなく、<strong>同じ1人の勇者を指す「矢印」を2本にした</strong>だけです。だから <code>h1 == h2</code> も <code>true</code>（同じ場所を指している）。<a href="bootstrap.html#docs">Bootstrap の資料の復習</a>で出てきた「<code>==</code> と <code>equals</code> の違い」も、まさにこの話です。<code>==</code> は「同じ場所か」を比べています。</p>
+  <p class="note">JavaScript でも同じことが起きます。<code>const b = a;</code> でオブジェクトや配列を「コピー」したつもりが、片方を変えたらもう片方も変わった――というのは、Web を作っていてもよくハマるポイントです。</p>
+  <p>ヒープには限りがあります。インスタンスを作って、ずっと持ち続けるとどうなるでしょう。Java が使えるヒープを 64MB に絞って、配列をリストに追加し続けてみました。</p>
+  <div class="code-frame"><span class="code-name">Loop.java</span><pre><code>public class Loop {
+    public static void main(String[] args) {
+        java.util.List&lt;int[]&gt; list = new java.util.ArrayList&lt;&gt;();
+        while (true) list.add(new int[1_000_000]);   // 約4MB の配列を、ずっと追加
+    }
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（java -Xmx64m Loop ／ -Xmx64m は「ヒープは 64MB まで」という指定）</span><pre><code>Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at Loop.main(Loop.java:4)</code></pre></div>
+  <p><strong><code>Java heap space</code>（ヒープが足りない）</strong>というエラーで止まりました。Java には、使われなくなったインスタンスを自動で片づける<strong>ガベージコレクション（GC）</strong>がありますが、リストに入っている限り「まだ使っている」ので片づけられません。<strong>エラーの意味が分かるのは、ヒープを知っているから</strong>です。</p>
+
+  <h2 id="python">Python なら、この辺の王道本</h2>
+  <p>Python から始めたい人、Java の次に Python もやりたい人は、こちら。どれも長く読まれている定番です。<strong>どれか1冊を最後まで</strong>、が大事なのは同じです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>本</th><th>著者・出版</th><th>こんな人に</th></tr></thead>
+    <tbody>
+      <tr><td><strong>『スッキリわかるPython入門 第2版』</strong></td><td>国本大悟・須藤秋良 著／フレアリンク 監修、インプレス、2023年11月（416ページ・2,750円）</td><td>上の Java の本と<strong>同じシリーズ</strong>。イラストで「なぜ」を説明する作りも同じ。ブラウザで Python を動かせる「dokopy」つき。最後にゲームを作る総合演習もある。<strong>最初の1冊ならこれ</strong></td></tr>
+      <tr><td><strong>『独習Python 第2版』</strong></td><td>山田祥寛 著、翔泳社、2025年5月（607ページ）</td><td>文法を<strong>じっくり・すみずみまで</strong>押さえたい人。型ヒントや非同期処理など、新しい書き方も入っている。調べものの辞書としても長く使える</td></tr>
+      <tr><td><strong>『Pythonチュートリアル 第4版』</strong></td><td>Guido van Rossum 著（鴨澤眞夫 訳）、オライリー・ジャパン、2021年2月（272ページ・1,980円）</td><td><strong>Python を作った本人</strong>が書いた公式の手引き。説明は短めなので、ほかの言語を少し知っている人向け。<a href="https://docs.python.org/ja/3/tutorial/">同じ内容が Web でも無料で読める</a></td></tr>
+    </tbody>
+  </table></div>
+  <p>上の ④ の「参照」の話は、Python でもまったく同じです。</p>
+  <div class="code-frame"><span class="code-name">alias.py</span><pre><code>a = ["やくそう", "どくけしそう"]
+b = a          # コピーしたつもり？
+b.append("エリクサー")
+print(a)
+print(a is b)</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（python3 alias.py）</span><pre><code>['やくそう', 'どくけしそう', 'エリクサー']
+True</code></pre></div>
+  <p><code>b</code> に足しただけなのに、<code>a</code> にもエリクサーが入りました。リストの実物は1つで、<code>a</code> と <code>b</code> はそれを指す矢印が2本あるだけ。Python の <code>is</code> は、Java の <code>==</code> と同じく「同じ実物か」を比べます。<strong>1冊目で分かったことが、2冊目の言語でもそのまま通じる</strong>――これが基本書を読む一番のごほうびです。</p>
+
+  <h2 id="web">Web の授業とのつながり</h2>
+  <ul>
+    <li><strong>言語が変わっても、考え方は同じ</strong>：順番・分岐・くり返し、クラスとインスタンス、参照。Java で身につけたことは、JavaScript・Python・C# など、ほかの言語でもそのまま使えます</li>
+    <li><strong>フレームワークも、基本の組み合わせ</strong>：Bootstrap も、中身は CSS と JavaScript です。基本が分かっていると、「便利な道具」の中で何が起きているかが読めるようになります</li>
+    <li><strong>AI の答えを判断できる</strong>：AI が出したコードがおかしい時に気づけるのは、基本が分かっている人だけです</li>
+  </ul>
+
+  <h2 id="howto">読み方のコツ</h2>
+  <ul>
+    <li><strong>読むだけでなく、打って動かす</strong>：コードは自分で打って、実行して、わざと書き換えて壊してみる。dokojava（ブラウザ）でも VS Code でもOK</li>
+    <li><strong>分からなくても、止まらずに先へ</strong>：1周目で全部分かる必要はありません。後の章を読んで「あ、前のはこういうことか」とつながることがよくあります</li>
+    <li><strong>2周目で「なぜ」を確かめる</strong>：1周目で地図を作って、2周目で細かいところを埋めていく</li>
+    <li><strong>章末の練習問題をやる</strong>：「読んで分かった気がする」と「自分で書ける」は違います</li>
+    <li><strong>第II部のヒープの話に注目</strong>：オブジェクト指向を読む時は、上の ④ のように「<code>new</code> した時、メモリの中で何が起きているか」を意識して読むと、ぐっと分かりやすくなります</li>
+  </ul>
+
+  <h2 id="think">考えてみよう</h2>
+  <ul>
+    <li>上の <code>Main.java</code> で、<code>h1</code> と <code>h2</code> を<strong>別々の勇者</strong>にしたい時は、どう書けばいい？（ヒント：<code>new</code> は何回必要？）</li>
+    <li>自分がよく遊ぶゲームを、「モノ（クラス）」に分けてみよう。それぞれ、どんな情報（名前・HP など）と、どんな動き（攻撃する など）を持っている？</li>
+  </ul>
+
+  <h2 id="sources">出典</h2>
+  <ul>
+    <li><a href="https://book.impress.co.jp/books/1123101044">インプレス：スッキリわかるJava入門 第4版（内容紹介・目次・仕様）</a></li>
+    <li><a href="https://forest.watch.impress.co.jp/docs/bookwatch/news/1545509.html">窓の杜 Book Watch：「スッキリわかるJava入門 第4版」発売（2023年11月9日）</a></li>
+    <li><a href="https://www.kinokuniya.co.jp/f/dsg-08-EK-1698365">紀伊國屋書店：スッキリわかるJava入門 実践編 第4版</a></li>
+    <li><a href="https://forest.watch.impress.co.jp/docs/bookwatch/news/1545288.html">窓の杜 Book Watch：「スッキリわかるPython入門 第2版」発売</a> ／ <a href="https://www.kinokuniya.co.jp/f/dsg-01-9784295016366">紀伊國屋書店（仕様・価格）</a></li>
+    <li><a href="https://codezine.jp/news/detail/21263">CodeZine：『独習Python 第2版』発売（2025年5月14日）</a> ／ <a href="https://ndlsearch.ndl.go.jp/en/books/R100000002-I034056517">国立国会図書館サーチ（ページ数）</a></li>
+    <li><a href="https://www.oreilly.co.jp/books/9784873119359/">O'Reilly Japan：Pythonチュートリアル 第4版</a> ／ <a href="https://docs.python.org/ja/3/tutorial/">Python 公式ドキュメント：Python チュートリアル</a></li>
+  </ul>
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+</body>
+</html>
