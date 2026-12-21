@@ -62,7 +62,7 @@
 <main>
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>PC の中身 ― 砂からトランジスタ、CPU、メモリができるまで</h1></div>
-  <ul class="tags"><li>PC のしくみ</li><li>トランジスタ</li><li>CPU</li><li>メモリ</li><li>SSD</li></ul>
+  <ul class="tags"><li>PC のしくみ</li><li>トランジスタ</li><li>ムーアの法則</li><li>CPU</li><li>メモリ</li><li>SSD</li></ul>
   <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月21日</span></p>
   <p class="note">パソコンの正体は、<strong>とても小さなスイッチの集まり</strong>です。この資料では、砂からスイッチ（トランジスタ）ができて、それが計算し、覚え、プログラムを動かすところまでを、写真と図と「触れるデモ」でたどります。<br>
   この上で動くソフトウェアの話（ビット・ヒープ・OS）は、続きの<a href="pc-basics.html">「コンピューターの根っこ」</a>にあります。</p>
@@ -108,6 +108,25 @@
       <tr><td>Apple M3 Pro（先生の Mac）</td><td>2023</td><td><strong>370 億個</strong>（4004 の約 1,600 万倍）</td></tr>
     </tbody>
   </table></div>
+
+  <h3 id="moore">ムーアの法則 ― 2年で2倍</h3>
+  <p>2,300個が、52年で370億個。どうやって、こんなに増えたのでしょう。</p>
+  <p>1965年、アメリカの技術者<strong>ゴードン・ムーア</strong>は「1つのチップにのる部品の数は、毎年2倍になっていく」と予想しました。1975年には「<strong>2年で2倍</strong>」に直します。これが<strong>ムーアの法則</strong>です。ムーアは、1968年に Intel を作った1人でもあります。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：4004 から、2年ごとに2倍してみる</h4>
+    <div style="overflow-x:auto"><svg viewBox="0 40 640 322" style="min-width:540px" role="img" aria-label="横が年、たてがトランジスタの数のグラフ。1971年の4004から2023年のM3 Proまで、本物のチップの点が右上へほぼまっすぐ並ぶ" font-size="13">
+      <path d="M90 330H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="335" text-anchor="end" class="dg-quiet">1,000</text><path d="M90 297H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="302" text-anchor="end" class="dg-quiet">1万</text><path d="M90 264H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="269" text-anchor="end" class="dg-quiet">10万</text><path d="M90 231H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="236" text-anchor="end" class="dg-quiet">100万</text><path d="M90 198H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="203" text-anchor="end" class="dg-quiet">1,000万</text><path d="M90 165H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="170" text-anchor="end" class="dg-quiet">1億</text><path d="M90 132H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="137" text-anchor="end" class="dg-quiet">10億</text><path d="M90 99H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="104" text-anchor="end" class="dg-quiet">100億</text><path d="M90 66H620" class="dg-line" stroke-opacity=".35"/><text x="82" y="71" text-anchor="end" class="dg-quiet">1,000億</text><text x="90" y="354" text-anchor="middle" class="dg-quiet">1970</text><text x="186" y="354" text-anchor="middle" class="dg-quiet">1980</text><text x="282" y="354" text-anchor="middle" class="dg-quiet">1990</text><text x="378" y="354" text-anchor="middle" class="dg-quiet">2000</text><text x="474" y="354" text-anchor="middle" class="dg-quiet">2010</text><text x="570" y="354" text-anchor="middle" class="dg-quiet">2020</text>
+      <path id="mo-line" d="" fill="none" style="stroke:var(--accent)" stroke-width="3"/>
+      <circle cx="99.6" cy="318.1" r="6" style="fill:#e67e22"/><text x="111.6" y="334.1" text-anchor="start" class="dg-ink" font-weight="700">4004</text><circle cx="166.8" cy="281.7" r="6" style="fill:#e67e22"/><text x="178.8" y="295.7" text-anchor="start" class="dg-ink" font-weight="700">8086</text><circle cx="234.0" cy="249.5" r="6" style="fill:#e67e22"/><text x="246.0" y="263.5" text-anchor="start" class="dg-ink" font-weight="700">386</text><circle cx="310.8" cy="214.8" r="6" style="fill:#e67e22"/><text x="322.8" y="228.8" text-anchor="start" class="dg-ink" font-weight="700">Pentium</text><circle cx="378.0" cy="177.4" r="6" style="fill:#e67e22"/><text x="390.0" y="191.4" text-anchor="start" class="dg-ink" font-weight="700">Pentium 4</text><circle cx="435.6" cy="149.7" r="6" style="fill:#e67e22"/><text x="447.6" y="165.7" text-anchor="start" class="dg-ink" font-weight="700">Core 2 Duo</text><circle cx="598.8" cy="80.2" r="6" style="fill:#e67e22"/><text x="594.8" y="106.2" text-anchor="end" class="dg-ink" font-weight="700">M3 Pro</text>
+      <circle id="mo-dot" r="6" style="fill:var(--accent)"/>
+    </svg></div>
+    <p class="say" id="mo-say" aria-live="polite"></p>
+    <div class="btns"><button type="button" id="mo-next">2年進める（×2）</button><button type="button" id="mo-end" class="sub">2023年まで進める</button><button type="button" id="mo-reset" class="sub">最初から</button></div>
+  </div>
+  <p>青い線が「2年で2倍」の計算、オレンジの点が<strong>本物のチップ</strong>です。50年前の予想の近くに、ずっと本物が並んでいます。</p>
+  <p class="note">このグラフは、たての目もりが<strong>1つ上がるごとに10倍</strong>です。ふつうの目もりで描くと、昔のチップは全部 0 にくっついて見えなくなります。</p>
+  <p><strong>倍々は、人の感覚よりずっと速く増えます。</strong>2倍を5回くり返すと32倍、10回で1,024倍、26回では約6,700万倍。2年で2倍なら、10年後には32倍です。</p>
+  <p>ただし、名前は「法則」でも、重力のような<strong>自然の決まりではありません</strong>。予想を見た会社が「遅れてはいけない」と目標にして、がんばって実現してきたものです。そして、部品は原子より小さくはできません。ムーア本人も2003年に「<strong>倍々の変化は、永遠には続かない</strong>」と話しています。そこで、チップを重ねる、計算の種類ごとに専用の部品を作るなど、小さくする以外の工夫も進んでいます。</p>
 
   <h2 id="transistor">3. トランジスタ ― 電気で動かすスイッチ</h2>
   <p>部屋の電気のスイッチは、<strong>指</strong>で動かします。トランジスタは、<strong>電気で</strong>動かすスイッチです。</p>
@@ -296,6 +315,8 @@ lsblk          # SSD・HDD の一覧と大きさ</code></pre></div>
     <li>シリコンの結晶：<a href="https://commons.wikimedia.org/wiki/File:Monocrystalline_silicon_ingot.jpg">ArticCynda</a>（<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>）</li>
     <li>ウェハ：<a href="https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg">Peellden</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>）</li>
     <li>真空管：<a href="https://commons.wikimedia.org/wiki/File:Early_triode_vacuum_tube_collection.jpg">Lee De Forest</a>（パブリックドメイン）</li>
+    <li>ムーアの法則：<a href="https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/">Computer History Museum（1965年の予想と1975年の修正）</a>・<a href="https://www.computerhistory.org/storageengine/moore-s-law-prevails-for-50-years/">同（2003年の本人の言葉）</a></li>
+    <li>チップのトランジスタの数：<a href="https://www.intel.com/pressroom/kits/quickreffam.htm">Intel の一覧（4004〜Core 2 Duo E6700）</a>・<a href="https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/">Apple（M3 Pro）</a></li>
     <li>最初のトランジスタの複製：<a href="https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg">Federal employee（米国政府職員）</a>（パブリックドメイン）</li>
     <li>トランジスタ：<a href="https://commons.wikimedia.org/wiki/File:Electronic-Component-Through-Hole-Transistor.jpg">Evan-Amos</a>（パブリックドメイン）</li>
     <li>HDD：<a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Zzubnik</a>（パブリックドメイン）</li>
@@ -307,6 +328,26 @@ lsblk          # SSD・HDD の一覧と大きさ</code></pre></div>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  // ムーアの法則
+  (() => {
+    const $ = (id) => document.getElementById(id);
+    const X = (y) => 90 + (y - 1970) * 9.6, Y = (n) => 330 - (Math.log10(n) - 3) * 33;
+    const jp = (n) => n < 1e4 ? n.toLocaleString() + "個" : n < 1e8 ? "約" + Math.round(n / 1e4).toLocaleString() + "万個" : "約" + Math.round(n / 1e8).toLocaleString() + "億個";
+    let k = 0;
+    const draw = () => {
+      let d = "";
+      for (let i = 0; i <= k; i++) d += (i ? "L" : "M") + X(1971 + i * 2) + " " + Y(2300 * 2 ** i);
+      $("mo-line").setAttribute("d", d);
+      $("mo-dot").setAttribute("cx", X(1971 + k * 2)); $("mo-dot").setAttribute("cy", Y(2300 * 2 ** k));
+      $("mo-say").innerHTML = "<strong>" + (1971 + k * 2) + "年：" + jp(2300 * 2 ** k) + "</strong>" + (k ? "（2倍を" + k + "回）" : "（Intel 4004。ここから始めます）") + (k === 26 ? "<br>本物の M3 Pro は370億個。計算の約4分の1ですが、1,600万倍に増えたことを思うと、よく当たっています。" : "");
+      $("mo-next").disabled = $("mo-end").disabled = k === 26;
+    };
+    $("mo-next").onclick = () => { k++; draw(); };
+    $("mo-end").onclick = () => { k = 26; draw(); };
+    $("mo-reset").onclick = () => { k = 0; draw(); };
+    draw();
+  })();
+
   // トランジスタ
   var on = false;
   function T() {
