@@ -438,6 +438,7 @@ details.quiz { border: 1px solid var(--line); border-radius: 6px; padding: 10px 
 details.quiz summary { cursor: pointer; font-weight: 700; }
 details.quiz[open] summary { margin-bottom: 8px; }
 details.quiz p { margin: 0; }
+details.quiz p + p, details.quiz figure + p { margin-top: 10px; }
 
 /* 余談（開くと裏側の話が読める） */
 details.yodan { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 16px; margin: 0 0 1.4em; }

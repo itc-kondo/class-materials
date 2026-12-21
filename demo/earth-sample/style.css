@@ -1,0 +1,29 @@
+/* 自分で書いた CSS はこれだけ。残りは全部 Bootstrap のクラス */
+
+/* 夜空のような背景。地図と断面図の「台紙」 */
+.board {
+  background-color: #0b1220;
+  border-radius: 12px;
+}
+
+/* 地震の点。JavaScript が <circle> をたくさん作る */
+.board circle {
+  fill: #fbbf24;
+  fill-opacity: 0.75;
+  cursor: pointer;
+}
+
+.board circle:hover {
+  fill: #ffffff;
+}
+
+/* 断面図の目もり */
+.board line {
+  stroke: #64748b;
+  stroke-width: 0.4;
+}
+
+.board text {
+  fill: #cbd5e1;
+  font-size: 7px;
+}
