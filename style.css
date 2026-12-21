@@ -514,3 +514,24 @@ details.yodan > :last-child { margin-bottom: 0; }
   line-height: 1.6;
   white-space: nowrap;
 }
+
+/* =========================================================
+   押して動く図（やってみよう）
+   ========================================================= */
+.hdemo { border: 2px solid var(--accent); border-radius: 12px; padding: 16px 20px 20px; margin: 0 0 1.8em; }
+.hdemo h4 { margin: 0 0 12px; }
+.hdemo svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto 10px; }
+.hdemo button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: #1668c7; color: #fff; cursor: pointer; }
+.hdemo button.sub { background: var(--bg); color: var(--text); border-color: var(--line); }
+.hdemo button.bit { width: 44px; height: 44px; padding: 0; font: 700 20px/1 ui-monospace, monospace; background: var(--bg); color: var(--text); border-color: var(--muted); }
+.hdemo button.bit.on { background: #1668c7; color: #fff; border-color: #1668c7; }
+.hdemo button:disabled { opacity: .45; cursor: default; }
+.hdemo .say { margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--info-bg); font-size: 15px; line-height: 1.7; }
+.hdemo .say.ng { background: var(--warn-bg); }
+.hdemo .btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.hdemo input[type="text"] { font: inherit; padding: 7px 12px; border: 1px solid var(--muted); border-radius: 8px; background: var(--bg); color: var(--text); max-width: 100%; }
+.codebox { font: 13.5px/1.75 SFMono-Regular, Menlo, Consolas, monospace; background: var(--code-bg); color: var(--code-text); border-radius: 8px; padding: 10px 0; overflow-x: auto; }
+.codebox div { padding: 0 14px; white-space: pre; border-left: 4px solid transparent; }
+.codebox div.now { background: #fef08a; color: #1f2937; border-left-color: #ca8a04; font-weight: 700; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr); } .hdemo { padding: 14px 12px; } }

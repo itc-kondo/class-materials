@@ -7,8 +7,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
   <style>
-    .bdemo { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 16px 0 24px; background: var(--bg); }
-    .bdemo h4 { margin: 0 0 10px; }
     .grid8 { display: grid; grid-template-columns: repeat(8, 28px); gap: 2px; }
     .grid8 button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 3px; background: #fff; cursor: pointer; padding: 0; }
     .grid8 button.on { background: #111; }
@@ -20,6 +18,35 @@
     .bitrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
     .swatch { width: 120px; height: 120px; border-radius: 12px; border: 1px solid var(--line); }
     .mono { font-family: ui-monospace, monospace; }
+    .map { list-style: none; margin: 0 0 1.6em; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .map li { margin: 0; } .map a { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; height: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.5; }
+    .map a:hover { border-color: var(--link); text-decoration: none; } .map i { font-style: normal; font-size: 28px; text-align: center; }
+    .map b { display: block; color: var(--text-strong); font-size: 14.5px; } .map span span { display: block; color: var(--muted); font-size: 12.5px; }
+    .bits8 { display: grid; grid-template-columns: repeat(8, minmax(0, 46px)); gap: 6px; }
+    .bits8 span { text-align: center; font: 12px/1.6 ui-monospace, monospace; color: var(--muted); }
+    .hdemo .bits8 button.bit { width: 100%; }
+    .reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+    .reads div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; }
+    .reads b { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 32px; color: var(--text-strong); } .reads b.no { font-size: 14px; color: var(--muted); font-weight: 400; }
+    .reads .lamp { width: 58px; border-radius: 8px; border: 1px solid var(--muted); margin: 0 auto; }
+    .chars { display: grid; gap: 10px; margin: 14px 0 0; } .chars > div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
+    .chars .ch { font-size: 28px; font-weight: 700; text-align: center; border: 2px solid var(--accent); border-radius: 8px; line-height: 46px; height: 50px; white-space: pre; }
+    .chars .by { display: inline-block; margin: 2px 6px 2px 0; padding: 3px 8px; border-radius: 6px; background: var(--info-bg); font: 13.5px/1.5 ui-monospace, monospace; } .chars .by b { margin-right: 8px; }
+    .opg { display: grid; grid-template-columns: 4.6em repeat(8, minmax(0, 38px)) 3em; gap: 5px; align-items: center; font: 700 14px/1 ui-monospace, monospace; }
+    .hdemo .opg button.bit { width: 100%; height: 38px; font-size: 17px; } .opg i { font-style: normal; text-align: center; line-height: 36px; border-radius: 8px; border: 2px solid var(--line); font-size: 17px; } .opg i.on { background: #fef08a; color: #1f2937; border-color: #ca8a04; }
+    .opg hr { grid-column: 1 / -1; width: 100%; margin: 2px 0; border: none; border-top: 2px solid var(--muted); } .opg .v { text-align: right; }
+    .hdemo .btns button[aria-pressed="false"] { background: var(--bg); color: var(--text); border-color: var(--line); }
+    .meter { display: grid; grid-template-columns: repeat(9, minmax(0, 44px)); gap: 5px; } .meter i { font: 700 20px/42px ui-monospace, monospace; text-align: center; border: 2px solid var(--muted); border-radius: 8px; } .meter i.out { border: 2px dashed #dc2626; color: #dc2626; } .meter i.on { background: #1668c7; border-color: #1668c7; color: #fff; }
+    .big { font-size: 26px; font-weight: 700; margin: 10px 0 0; }
+    .lock { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; } .lock div { border: 2px solid var(--muted); border-radius: 6px; text-align: center; font: 12px/1.5 ui-monospace, monospace; color: var(--muted); padding: 4px 0; }
+    .lock b { display: block; font-size: 17px; line-height: 40px; color: var(--muted); font-weight: 400; } .lock .c0 { background: #dbeafe; border-color: #2563eb; } .lock .c1 { background: #dcfce7; border-color: #16a34a; } .lock .c2 { background: #ffedd5; border-color: #ea580c; } .lock [class^="c"], .lock [class^="c"] b { color: #1f2937; font-weight: 700; }
+    .mem { display: grid; gap: 8px; } .mem > div { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; } .mem h5 { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+    .mem .st { min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; } .mem .st h5 { margin-bottom: auto; }
+    .plate { border-radius: 8px; padding: 5px 12px; background: #dbeafe; border: 2px solid #2563eb; color: #1f2937; font: 13.5px/1.6 ui-monospace, monospace; } .plate b { font-family: inherit; }
+    .hbox { display: inline-block; min-height: 34px; padding: 5px 12px; border-radius: 6px; background: #ffedd5; border: 2px solid #ea580c; color: #1f2937; font: 13.5px/1.6 ui-monospace, monospace; } .none { color: var(--muted); }
+    .tower { height: 236px; width: 190px; margin: 0 auto; border: 2px solid var(--muted); border-top: 3px dashed #dc2626; border-radius: 0 0 10px 10px; display: flex; flex-direction: column-reverse; padding: 3px; gap: 2px; } .tower i { height: 12px; border-radius: 6px; background: #60a5fa; border: 1px solid #1d4ed8; } .tower.over i:last-child { background: #dc2626; border-color: #991b1b; transform: rotate(-9deg) translate(16px, -8px); }
+    .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .shelf div { height: 62px; border: 2px dashed var(--line); border-radius: 8px; display: grid; place-content: center; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted); } .shelf .hold { background: #ffedd5; border: 2px solid #ea580c; color: #1f2937; font-weight: 700; } .shelf .lost { background: #d1d5db; border: 2px solid #6b7280; color: #1f2937; }
+    @media (max-width: 760px) { .lock { grid-template-columns: repeat(4, 1fr); } .opg { grid-template-columns: 3.2em repeat(8, minmax(0, 1fr)) 2em; gap: 3px; font-size: 12px; } .meter, .bits8 { gap: 3px; } .hdemo .bits8 button.bit { padding: 0; } .reads b { font-size: 26px; } }
   </style>
 </head>
 <body>
@@ -48,42 +75,70 @@
   <div class="article-title"><h1>コンピューターの根っこ ― ビット・メモリ・OS・ミドルウェア・アプリ</h1></div>
   <ul class="tags"><li>ビット</li><li>メモリ</li><li>ヒープ</li><li>OS</li><li>ミドルウェア</li><li>C言語</li></ul>
   <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月14日</span><span>更新日 2026年12月21日</span></p>
-  <p class="note">HTML・CSS・JavaScript、Python、Java……どんな言語で書いたプログラムも、最後はコンピューターの中で<strong>0 と 1</strong> になって動いています。このページでは、ふだん見えない「コンピューターの根っこ」を、下から順にのぞきます。部品そのもの（トランジスタ・CPU・メモリ）の話は、前編の<a href="hardware.html">「PC の中身」</a>にあります。<br>
-  ① <strong>ビット</strong>（画面のドットもビット）　② <strong>ビット計算</strong>　③ <strong>メモリ</strong>　④ プログラムの<strong>メモリ領域</strong>（スタック・<strong>ヒープ</strong>）　⑤ <strong>OS・ミドルウェア・アプリ</strong>の層　⑥ キーを押してから画面に文字が出るまで</p>
-  <p class="note">C 言語のプログラムは、どれも<strong>先生の PC（Mac・Apple M3 Pro）で実際に動かした結果</strong>を載せています。Ubuntu でも <code>gcc ファイル名.c -o 名前</code> → <code>./名前</code> で同じように試せます（番地の数字は PC ごと・毎回ちがいます）。</p>
+  <p class="note">どんな言語で書いたプログラムも、最後はコンピューターの中で<strong>0 と 1</strong> になって動いています。ふだん見えないその「根っこ」を、<strong>押して動く図</strong>で下から順にのぞいてみましょう。部品そのもの（トランジスタ・CPU）の話は、前編の<a href="hardware.html">「PC の中身」</a>にあります。</p>
+  <ul class="map">
+    <li><a href="#bit"><i>💡</i><span><b>1. ビット</b><span>文字も色も、0 と 1</span></span></a></li>
+    <li><a href="#calc"><i>🧮</i><span><b>2. ビット計算</b><span>0 と 1 だけで数える</span></span></a></li>
+    <li><a href="#memory"><i>🗄️</i><span><b>3. メモリ</b><span>番号つきのロッカー</span></span></a></li>
+    <li><a href="#regions"><i>🍽️</i><span><b>4. スタックとヒープ</b><span>お皿の山と、貸し倉庫</span></span></a></li>
+    <li><a href="#layers"><i>🏢</i><span><b>5. OS・ミドルウェア・アプリ</b><span>レストランの役割分担</span></span></a></li>
+    <li><a href="#journey"><i>⌨️</i><span><b>6. キーから画面まで</b><span>全部がつながる</span></span></a></li>
+  </ul>
+  <p>初めて読む時は、<strong>図と「👆 やってみよう」だけ</strong>で大丈夫です。C 言語のプログラムは「🔍 C で確かめる」の中にたたんであります。気になった所だけ開いてください。</p>
 
   <!-- ===================================================== -->
   <h2 id="bit">1. すべては「ビット」― 0 か 1 か</h2>
-  <p>コンピューターは、電圧が高いか低いかのような<strong>はっきり区別できる2つの状態</strong>を <strong>1 と 0</strong> で表します。その1けたが<strong>ビット（bit）</strong>です。小さなスイッチの<a href="hardware.html#transistor">トランジスタ</a>をいくつも組み合わせると、この 0 と 1 を<a href="hardware.html#adder">計算</a>したり<a href="hardware.html#memory">覚え</a>たりできます。8ビットまとめたものが<strong>1バイト（byte）</strong>です。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>単位</th><th>大きさ</th><th>だいたい何が入る？</th></tr></thead>
-    <tbody>
-      <tr><td>1 ビット</td><td>0 か 1</td><td>ON / OFF</td></tr>
-      <tr><td>1 バイト（B）</td><td>8 ビット ＝ 256 通り</td><td>英数字 1 文字</td></tr>
-      <tr><td>1 KB（キロバイト）</td><td>約 1,000 バイト</td><td>短い文章</td></tr>
-      <tr><td>1 MB（メガバイト）</td><td>約 100 万バイト</td><td>写真 1 枚くらい</td></tr>
-      <tr><td>1 GB（ギガバイト）</td><td>約 10 億バイト</td><td>映画 1 本くらい</td></tr>
-    </tbody>
-  </table></div>
+  <p>部屋の電気は、<strong>ついている</strong>か<strong>消えている</strong>かの2つだけ。コンピューターも同じで、電圧が<strong>高い＝1、低い＝0</strong> の2つだけを使います。この1けたが<strong>ビット（bit）</strong>、8つ並べると<strong>1バイト（byte）</strong>です。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：8つのスイッチを押して、下の3つがどう変わるか見る</h4>
+    <div class="bits8" id="s8"></div>
+    <div class="reads"><div>数として読むと<b id="s8n"></b></div><div>文字として読むと<b id="s8c"></b></div><div>明るさとして読むと<b class="lamp" id="s8l"></b></div></div>
+    <div class="btns"><button type="button" class="sub" data-s8="65">65 にする</button><button type="button" class="sub" data-s8="97">97 にする</button><button type="button" class="sub" data-s8="0">全部 OFF</button><button type="button" class="sub" data-s8="255">全部 ON</button></div>
+  </div>
+  <p>同じ <code>01000001</code> が、<strong>数なら 65、文字なら A、明るさなら暗い灰色</strong>になりました。ビットそのものに意味はなく、<strong>「何として読むか」を人が決めている</strong>のです。</p>
+  <p>スイッチが8つあると、組み合わせは 2×2×2×2×2×2×2×2 ＝ <strong>256 通り</strong>（0〜255）。もっと大きいものは、バイトをたくさん並べて表します。</p>
+  <figure>
+    <svg viewBox="0 0 760 190" role="img" aria-label="1ビットを8つで1バイト。約1000倍ごとにキロバイト、メガバイト、ギガバイト" font-size="14">
+      <defs><marker id="u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <g text-anchor="middle" class="dg-ink"><rect x="44" y="62" width="18" height="18" rx="3" fill="#2563eb"/><text x="53" y="120" font-weight="700">1ビット</text><text x="53" y="142" font-size="13" class="dg-quiet">ON か OFF</text>
+      <g fill="#2563eb" fill-opacity=".85"><rect x="158" y="50" width="17" height="17" rx="3"/><rect x="178" y="50" width="17" height="17" rx="3"/><rect x="198" y="50" width="17" height="17" rx="3"/><rect x="218" y="50" width="17" height="17" rx="3"/><rect x="158" y="70" width="17" height="17" rx="3"/><rect x="178" y="70" width="17" height="17" rx="3"/><rect x="198" y="70" width="17" height="17" rx="3"/><rect x="218" y="70" width="17" height="17" rx="3"/></g><text x="196" y="120" font-weight="700">1バイト（B）</text><text x="196" y="142" font-size="13" class="dg-quiet">英数字 1文字</text>
+      <text x="350" y="84" font-size="40">📄</text><text x="350" y="120" font-weight="700">1 KB</text><text x="350" y="142" font-size="13" class="dg-quiet">短い文章</text>
+      <text x="510" y="84" font-size="44">🖼️</text><text x="510" y="120" font-weight="700">1 MB</text><text x="510" y="142" font-size="13" class="dg-quiet">写真 1枚くらい</text>
+      <text x="680" y="84" font-size="48">🎬</text><text x="680" y="120" font-weight="700">1 GB</text><text x="680" y="142" font-size="13" class="dg-quiet">映画 1本くらい</text></g>
+      <g text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c"><path d="M80 70H138" class="dg-line" marker-end="url(#u1)"/><path d="M250 70H306" class="dg-line" marker-end="url(#u1)"/><path d="M392 70H462" class="dg-line" marker-end="url(#u1)"/><path d="M556 70H630" class="dg-line" marker-end="url(#u1)"/><text x="110" y="58">×8</text><text x="280" y="58">×約1,000</text><text x="428" y="58">×約1,000</text><text x="594" y="58">×約1,000</text></g>
+      <text x="380" y="178" text-anchor="middle" font-size="13" class="dg-quiet">スマホの「128GB」は、映画なら約128本ぶん</text>
+    </svg>
+    <figcaption>1つ右へ行くたびに、約1,000倍</figcaption>
+  </figure>
   <p class="note">コンピューターの世界では 1KB を <strong>1,024 バイト</strong>（2<sup>10</sup>）として数えることもあります。正確に区別したい時は 1,024 の方を <strong>KiB（キビバイト）</strong>と書きます。「容量 512GB の SSD なのに、パソコンで見ると少なく表示される」のは、この数え方の違いが原因の1つです。</p>
 
   <h3 id="text">文字もビット</h3>
-  <p>文字は、<strong>「この数字はこの文字」という対応表（文字コード）</strong>で数字にしてから、ビットにします。今の Web ではほぼすべて <strong>UTF-8</strong> です（HTML の <code>&lt;meta charset="UTF-8"&gt;</code> の UTF-8 です）。Python で実際に調べた結果です。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>文字</th><th>16進数</th><th>ビット</th></tr></thead>
-    <tbody>
-      <tr><td><code>A</code></td><td class="mono">41</td><td class="mono">01000001</td></tr>
-      <tr><td><code>a</code></td><td class="mono">61</td><td class="mono">01100001</td></tr>
-      <tr><td><code>1</code></td><td class="mono">31</td><td class="mono">00110001</td></tr>
-      <tr><td><code>あ</code></td><td class="mono">E3 81 82</td><td class="mono">11100011 10000001 10000010（3バイト）</td></tr>
-    </tbody>
-  </table></div>
+  <p>文字は、<strong>「この数字はこの文字」という対応表（文字コード）</strong>で数字にしてから、ビットにします。今の Web ではほぼすべて <strong>UTF-8</strong> です（HTML の <code>&lt;meta charset="UTF-8"&gt;</code> の UTF-8 です）。英数字は1文字1バイト、ひらがなは1文字3バイトです。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：好きな文字を、ビットにしてみる</h4>
+    <label for="tx">文字（6文字まで）</label> <input type="text" id="tx" value="Aaあ" maxlength="6">
+    <div class="chars" id="txo"></div>
+  </div>
   <p><code>A</code> と <code>a</code> は、<strong>左から3番目のビットが1つ違うだけ</strong>です。大文字と小文字の変換は、このビットを切りかえるだけでできます（英字の話です）。数の <code>1</code>（00000001）と、文字の <code>"1"</code>（00110001）も、中身のビットは別物です。</p>
 
   <h3 id="screen">画面もビット ― 1ドットは24ビット</h3>
   <p>画面は、小さな点（<strong>ピクセル</strong>）の集まりです。1つのピクセルの色は、<strong>赤（R）・緑（G）・青（B）の光の強さ</strong>をそれぞれ 0〜255（8ビット）で表します。つまり<strong>1ピクセル ＝ 24ビット</strong>。CSS の <code>#FF8800</code> は、R=FF・G=88・B=00 という、このビットそのものです。</p>
-  <div class="bdemo">
-    <h4>🎨 やってみよう：ビットを切りかえて、1ピクセルの色を作る</h4>
+  <figure>
+    <svg viewBox="0 0 760 270" role="img" aria-label="画面の文字Aを拡大すると小さな点の集まりになり、1つの点をさらに拡大すると赤・緑・青の3つの光が並んでいる" font-size="14">
+      <rect x="24" y="50" width="190" height="124" rx="10" fill="var(--bg)" stroke="#475569" stroke-width="5"/><path d="M119 174V194M82 196H156" stroke="#475569" stroke-width="6" stroke-linecap="round"/><text x="44" y="82" font-size="13" class="dg-quiet">画面</text>
+      <g fill="#ea580c"><rect x="115" y="98" width="4" height="4"/><rect x="119" y="98" width="4" height="4"/><rect x="111" y="102" width="4" height="4"/><rect x="123" y="102" width="4" height="4"/><rect x="107" y="106" width="4" height="4"/><rect x="127" y="106" width="4" height="4"/><rect x="107" y="110" width="4" height="4"/><rect x="127" y="110" width="4" height="4"/><rect x="107" y="114" width="4" height="4"/><rect x="111" y="114" width="4" height="4"/><rect x="115" y="114" width="4" height="4"/><rect x="119" y="114" width="4" height="4"/><rect x="123" y="114" width="4" height="4"/><rect x="127" y="114" width="4" height="4"/><rect x="107" y="118" width="4" height="4"/><rect x="127" y="118" width="4" height="4"/><rect x="107" y="122" width="4" height="4"/><rect x="127" y="122" width="4" height="4"/><rect x="107" y="126" width="4" height="4"/><rect x="127" y="126" width="4" height="4"/></g><rect x="99" y="94" width="40" height="40" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <path d="M139 94L290 40M139 134L290 200" stroke="#dc2626" stroke-dasharray="5 4"/>
+      <rect x="290" y="40" width="160" height="160" fill="#ffffff" stroke="#dc2626" stroke-width="2"/><g fill="#ea580c"><rect x="350" y="40" width="20" height="20"/><rect x="370" y="40" width="20" height="20"/><rect x="330" y="60" width="20" height="20"/><rect x="390" y="60" width="20" height="20"/><rect x="310" y="80" width="20" height="20"/><rect x="410" y="80" width="20" height="20"/><rect x="310" y="100" width="20" height="20"/><rect x="410" y="100" width="20" height="20"/><rect x="310" y="120" width="20" height="20"/><rect x="330" y="120" width="20" height="20"/><rect x="350" y="120" width="20" height="20"/><rect x="370" y="120" width="20" height="20"/><rect x="390" y="120" width="20" height="20"/><rect x="410" y="120" width="20" height="20"/><rect x="310" y="140" width="20" height="20"/><rect x="410" y="140" width="20" height="20"/><rect x="310" y="160" width="20" height="20"/><rect x="410" y="160" width="20" height="20"/><rect x="310" y="180" width="20" height="20"/><rect x="410" y="180" width="20" height="20"/></g><path d="M310 40V200M290 60H450M330 40V200M290 80H450M350 40V200M290 100H450M370 40V200M290 120H450M390 40V200M290 140H450M410 40V200M290 160H450M430 40V200M290 180H450" stroke="#9ca3af" stroke-width=".7"/>
+      <rect x="390" y="120" width="20" height="20" fill="none" stroke="#1d4ed8" stroke-width="4"/><path d="M410 120L540 40M410 140L540 200" stroke="#1d4ed8" stroke-dasharray="5 4"/>
+      <rect x="540" y="40" width="160" height="160" rx="4" fill="#111827" stroke="#1d4ed8" stroke-width="2"/><rect x="552" y="52" width="40" height="136" rx="4" fill="#ff3b30"/><rect x="600" y="52" width="40" height="136" rx="4" fill="#34c759" fill-opacity=".42"/><rect x="648" y="52" width="40" height="136" rx="4" fill="#3b82f6" fill-opacity=".1"/>
+      <g fill="#fff" text-anchor="middle" font-size="12.5" font-weight="700"><text x="572" y="124">強い</text><text x="620" y="124">弱い</text><text x="668" y="124">ほぼ0</text></g>
+      <g text-anchor="middle" class="dg-ink"><text x="119" y="232" font-weight="700">ふつうに見ると「A」</text><text x="370" y="232" font-weight="700">拡大すると、点の集まり</text><text x="620" y="232" font-weight="700">1つの点は、3色の光</text></g>
+      <g text-anchor="middle" font-size="13" class="dg-quiet"><text x="370" y="254">この点1つが「ピクセル」</text><text x="620" y="254">赤・緑・青の強さで色が決まる</text></g>
+    </svg>
+    <figcaption>画面に虫めがねを当てていくと、最後は3色の光の強さ（数字）になる</figcaption>
+  </figure>
+  <div class="hdemo">
+    <h4>👆 やってみよう：ビットを切りかえて、1ピクセルの色を作る</h4>
     <div class="pix-wrap">
       <div id="rgbbits"></div>
       <div><div class="swatch" id="sw"></div><p class="mono" id="hex" style="margin:8px 0 0;font-size:1.2rem"></p><p class="mono" id="dec" style="margin:0"></p></div>
@@ -91,8 +146,8 @@
     <p class="date" style="margin:10px 0 0">左のビットが「重い」（いちばん左は 128、いちばん右は 1）。R の左はしだけ ON にすると、赤の数値が 128 になります。</p>
   </div>
   <p>白黒の絵なら、もっと単純で <strong>1ピクセル ＝ 1ビット</strong>（1 なら黒、0 なら白）です。下のマスを押すと、各行の8ビットが1バイトの数字になります。昔のゲーム機の文字や絵は、こうやって<strong>バイトの並び</strong>として作られていました。</p>
-  <div class="bdemo">
-    <h4>🖼 やってみよう：8×8ドットの絵を、ビットで描く</h4>
+  <div class="hdemo">
+    <h4>👆 やってみよう：8×8ドットの絵を、ビットで描く</h4>
     <div class="pix-wrap"><div class="grid8" id="g8"></div><div class="rows8" id="r8"></div></div>
     <div style="margin-top:10px"><button type="button" id="g8clear" style="padding:4px 12px">ぜんぶ消す</button></div>
   </div>
@@ -110,17 +165,27 @@
   <h2 id="calc">2. ビット計算 ― 2進数とビット演算</h2>
   <h3 id="binary">2進数</h3>
   <p>ふだん使う10進数は「10になったら位が上がる」、2進数は「<strong>2になったら位が上がる</strong>」数え方です。各けたの重みは、右から <strong>1, 2, 4, 8, 16, 32, 64, 128</strong>……と2倍になります。</p>
-  <div class="code-frame"><span class="code-name">2進数 → 10進数</span><pre><code>  0   0   0   0   1   1   0   0   （2進数）
-128  64  32  16   8   4   2   1   （各けたの重み）
-
-→ 8 + 4 = 12</code></pre></div>
+  <figure>
+    <svg viewBox="0 0 760 206" role="img" aria-label="8、4、2、1の点がかかれた4枚のカード。1の所だけ表にすると、8と4で12になる">
+      <rect x="60" y="22" width="100" height="112" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><g fill="#1f2937"><circle cx="95" cy="45" r="8"/><circle cx="95" cy="67" r="8"/><circle cx="95" cy="89" r="8"/><circle cx="95" cy="111" r="8"/><circle cx="125" cy="45" r="8"/><circle cx="125" cy="67" r="8"/><circle cx="125" cy="89" r="8"/><circle cx="125" cy="111" r="8"/></g><text x="110" y="162" text-anchor="middle" font-size="24" font-weight="700" class="dg-ink" font-family="ui-monospace,monospace">1</text><text x="110" y="186" text-anchor="middle" font-size="13" class="dg-quiet">8 の位</text><rect x="176" y="22" width="100" height="112" rx="10" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/><g fill="#1f2937"><circle cx="211" cy="62" r="8"/><circle cx="241" cy="62" r="8"/><circle cx="211" cy="94" r="8"/><circle cx="241" cy="94" r="8"/></g><text x="226" y="162" text-anchor="middle" font-size="24" font-weight="700" class="dg-ink" font-family="ui-monospace,monospace">1</text><text x="226" y="186" text-anchor="middle" font-size="13" class="dg-quiet">4 の位</text><rect x="292" y="22" width="100" height="112" rx="10" fill="#9ca3af" fill-opacity=".25" stroke="#9ca3af" stroke-width="2"/><text x="342" y="162" text-anchor="middle" font-size="24" font-weight="700" class="dg-ink" font-family="ui-monospace,monospace">0</text><text x="342" y="186" text-anchor="middle" font-size="13" class="dg-quiet">2 の位</text><rect x="408" y="22" width="100" height="112" rx="10" fill="#9ca3af" fill-opacity=".25" stroke="#9ca3af" stroke-width="2"/><text x="458" y="162" text-anchor="middle" font-size="24" font-weight="700" class="dg-ink" font-family="ui-monospace,monospace">0</text><text x="458" y="186" text-anchor="middle" font-size="13" class="dg-quiet">1 の位</text>
+      <text x="640" y="72" text-anchor="middle" font-size="16" class="dg-ink">点の数は 8 ＋ 4</text><text x="640" y="116" text-anchor="middle" font-size="34" font-weight="700" class="dg-ink">＝ 12</text>
+    </svg>
+    <figcaption>カードで考えると簡単。<strong>1 のカードだけ表にして、点を数える</strong>。<code>1100</code> は 12</figcaption>
+  </figure>
   <div class="code-frame"><span class="code-name">2進数の足し算（くり上がり）</span><pre><code>   0 1 1 0   ( 6)
  + 0 0 1 1   ( 3)
  ---------
    1 0 0 1   ( 9)    1 + 1 = 10（2になったので、くり上がり）</code></pre></div>
 
   <h3 id="ops">ビット演算</h3>
-  <p>ビットどうしを1けたずつ計算する方法です。C・Java・Python・JavaScript など、多くの言語で同じ記号が使えます。</p>
+  <p>上下に並べたビットを、<strong>1けたずつ見くらべて</strong>答えを決める計算です。C・Java・Python・JavaScript など、多くの言語で同じ記号が使えます。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：記号を選んで、上下のビットを見くらべる</h4>
+    <div class="opg" id="opg"></div>
+    <div class="btns" id="opb"></div>
+    <p class="say" id="ops-say"></p>
+  </div>
+  <details class="yodan"><summary>🔍 C で確かめる：bits.c と実行結果</summary>
   <div class="code-frame"><span class="code-name">bits.c</span><pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdint.h&gt;
 
@@ -164,6 +229,7 @@ a &gt;&gt; 2    00000011  (  3)
 4294967295 + 1 (32ビット) = 0
 
 color = #FF8800 → R=255 G=136 B=0</code></pre></div>
+  </details>
   <div class="table-wrap"><table>
     <thead><tr><th>演算</th><th>ルール</th><th>よく使う場面</th></tr></thead>
     <tbody>
@@ -175,7 +241,14 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
   </table></div>
 
   <h3 id="overflow">あふれる数（オーバーフロー）</h3>
-  <p>上の結果で、<strong>8ビットの 255 に 1 を足しても、32ビットの 4,294,967,295 に 1 を足しても 0</strong> になりました。用意したビットのけた数を超えると、<strong>くり上がった1が入る場所がなく、消えてしまう</strong>からです（車の走行距離メーターが 999999 の次に 000000 に戻るのと同じ）。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：8ビットのメーターを、限界まで進める</h4>
+    <div class="meter" id="mt"></div>
+    <p class="big" id="mtn"></p>
+    <div class="btns"><button type="button" id="mt1">＋1</button><button type="button" id="mtr" class="sub">253 に戻す</button></div>
+    <p class="say" id="mts"></p>
+  </div>
+  <p>C で確かめても、<strong>8ビットの 255 に 1 を足しても、32ビットの 4,294,967,295 に 1 を足しても 0</strong> になりました。用意したビットのけた数を超えると、<strong>くり上がった1が入る場所がなく、消えてしまう</strong>からです（車の走行距離メーターが 999999 の次に 000000 に戻るのと同じ）。</p>
   <p>プラスとマイナスの両方を表す整数（C の <code>int</code> など）は、1ビットを符号に使うので、32ビットなら上限は約21億です。上限を超えた時にどうなるかは言語ごとに決まりがちがい、<strong>C の <code>int</code> では「何が起きるか決まっていない」</strong>ので、超えないように書く必要があります。</p>
   <ul>
     <li><strong>YouTube の再生回数</strong>：2014年、PSY の「江南スタイル」の再生回数が、符号つき 32ビットの上限（約21億）を超えそうになり、YouTube は数え方を 64ビットに変えた</li>
@@ -184,23 +257,36 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
 
   <!-- ===================================================== -->
   <h2 id="memory">3. メモリ ― 番地のついた、巨大なロッカー</h2>
-  <p>プログラムやデータは、動いている間<strong>メモリ（RAM）</strong>に置かれます。メモリは<strong>1バイトずつ番号（アドレス・番地）がついた、巨大なロッカー</strong>のようなものです。先生の Mac のメモリは 18GB。メモリでは 1GB を 1,024×1,024×1,024 バイト（正確に書くと GiB）で数えるので、<strong>約193億個のロッカー</strong>があります。</p>
+  <p>プログラムやデータは、動いている間<strong>メモリ（RAM）</strong>に置かれます。メモリは<strong>1バイトずつ番号（アドレス・番地）がついた、巨大なロッカー</strong>のようなものです。</p>
+  <figure class="illust">
+    <img src="img/pc-basics/lockers.webp" alt="壁一面に同じ大きさのロッカーが並び、3つだけ扉が開いて箱が入っている。学生がその1つに箱を入れているイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>ロッカー1つに1バイト。番号（番地）を言えば、すぐに開けられる</figcaption>
+  </figure>
+  <div class="hdemo">
+    <h4>👆 やってみよう：データをロッカーにしまう</h4>
+    <div class="lock" id="lk"></div>
+    <div class="btns"><button type="button" data-lk="A">文字 &quot;A&quot;（1バイト）</button><button type="button" data-lk="あ">文字 &quot;あ&quot;（3バイト）</button><button type="button" data-lk="hp">int hp = 50（4バイト）</button><button type="button" data-lk="x" class="sub">全部あける</button></div>
+    <p class="say" id="lks"></p>
+  </div>
+  <p><strong>変数の名前は、ロッカーに付けた名札</strong>です。<code>hp</code> と書くだけで、コンピューターが番地を調べて中身を取ってきてくれます。</p>
+  <p>先生の Mac のメモリは 18GB。メモリでは 1GB を 1,024×1,024×1,024 バイト（正確に書くと GiB）で数えるので、<strong>約193億個のロッカー</strong>があります。</p>
   <p>CPU は「○番地の中身を持ってきて」「○番地にこれをしまって」をものすごい速さでくり返して計算しています（<a href="hardware.html#memory">1ビットを覚えるしくみ</a>）。ただし、置き場所によって速さがまるで違います（くらべ方は<a href="hardware.html#speed">PC の中身：速さのちがい</a>）。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>置き場所</th><th>大きさ（だいたい）</th><th>中身が届くまでの待ち時間</th><th>電源を切ると</th></tr></thead>
-    <tbody>
-      <tr><td>レジスタ（CPU の中）</td><td>数百バイト</td><td>いちばん短い</td><td>消える</td></tr>
-      <tr><td>キャッシュ（CPU の中）</td><td>数MB〜数十MB</td><td>とても短い</td><td>消える</td></tr>
-      <tr><td><strong>メモリ（RAM）</strong></td><td>8〜64GB</td><td>短い（それでも、いちばん近いキャッシュの約100倍）</td><td><strong>消える</strong></td></tr>
-      <tr><td>SSD / HDD（ストレージ）</td><td>数百GB〜数TB</td><td>長い（SSD でメモリの約1,000倍、HDD はさらにその約100倍）</td><td><strong>残る</strong></td></tr>
-    </tbody>
-  </table></div>
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="CPUに近いほど小さくて速い。レジスタは数百バイト、キャッシュは数MBから数十MB、メモリは8から64GB、SSDとHDDは数百GBから数TBで、電源を切っても残るのはSSDとHDDだけ" font-size="14">
+      <rect x="175.0" y="14" width="150" height="58" rx="8" fill="#dc2626" fill-opacity=".2" stroke="#dc2626" stroke-width="2"/><text x="250" y="39" text-anchor="middle" font-weight="700" class="dg-ink">レジスタ</text><text x="250" y="60" text-anchor="middle" font-size="12.5" class="dg-ink">数百バイト</text><text x="508" y="39" font-weight="700" class="dg-ink">✋ 手に持っている</text><text x="508" y="60" font-size="13" class="dg-quiet">いちばん速い・消える</text><rect x="130.0" y="82" width="240" height="58" rx="8" fill="#ea580c" fill-opacity=".2" stroke="#ea580c" stroke-width="2"/><text x="250" y="107" text-anchor="middle" font-weight="700" class="dg-ink">キャッシュ</text><text x="250" y="128" text-anchor="middle" font-size="12.5" class="dg-ink">数MB〜数十MB</text><text x="508" y="107" font-weight="700" class="dg-ink">🪑 机の上にある</text><text x="508" y="128" font-size="13" class="dg-quiet">とても速い・消える</text><rect x="80.0" y="150" width="340" height="58" rx="8" fill="#2563eb" fill-opacity=".2" stroke="#2563eb" stroke-width="2"/><text x="250" y="175" text-anchor="middle" font-weight="700" class="dg-ink">メモリ（RAM）</text><text x="250" y="196" text-anchor="middle" font-size="12.5" class="dg-ink">8〜64GB</text><text x="508" y="175" font-weight="700" class="dg-ink">📚 部屋の本棚まで立つ</text><text x="508" y="196" font-size="13" class="dg-quiet">キャッシュの約100倍待つ・消える</text><rect x="20.0" y="218" width="460" height="58" rx="8" fill="#16a34a" fill-opacity=".2" stroke="#16a34a" stroke-width="2"/><text x="250" y="243" text-anchor="middle" font-weight="700" class="dg-ink">SSD・HDD（ストレージ）</text><text x="250" y="264" text-anchor="middle" font-size="12.5" class="dg-ink">数百GB〜数TB</text><text x="508" y="243" font-weight="700" class="dg-ink">🚚 遠くの倉庫から取り寄せ</text><text x="508" y="264" font-size="13" class="dg-quiet">SSD はメモリの約1,000倍待つ・残る</text>
+    </svg>
+    <figcaption>上ほど CPU に近くて速いけれど、少ししか入らない。HDD は、さらに SSD の約100倍待つ。「消える・残る」は、電源を切った時の話</figcaption>
+  </figure>
   <p class="note">保存していない文章が、パソコンが落ちると消えるのは、それが<strong>メモリ（電源を切ると消える）</strong>にしかなかったからです。「保存」は、メモリの中身を<strong>ストレージ（残る）</strong>に書き出すことです。メモリが足りなくなると、OS はストレージを「仮のメモリ」として使い始めるので、パソコンが急に重くなります。</p>
   <p>自分の PC のメモリを見てみよう：Ubuntu ならターミナルで <code>free -h</code>（くわしく見るなら <code>htop</code>）、Mac なら「アクティビティモニタ」の「メモリ」、Windows なら「タスクマネージャー」の「パフォーマンス」。</p>
 
   <!-- ===================================================== -->
   <h2 id="regions">4. プログラムのメモリ領域 ― コード・データ・ヒープ・スタック</h2>
-  <p>プログラムを実行すると、OS はそのプログラム専用の<strong>番地の世界（仮想アドレス空間）</strong>を用意します。その中は<strong>使い道ごとの場所（領域）</strong>に分かれています。ほかにもありますが、代表的な4つを見てみましょう。</p>
+  <p>プログラムを実行すると、OS はそのプログラム専用の<strong>番地の世界（仮想アドレス空間）</strong>を用意します。中は使い道ごとに分かれています。大事なのは<strong>スタック</strong>と<strong>ヒープ</strong>の2つです。</p>
+  <figure class="illust">
+    <img src="img/pc-basics/stack-heap.webp" alt="左は、重なったお皿の一番上に手が1枚のせている所。右は、貸し倉庫の棚に大きさの違う箱がすき間をあけて置かれている所のイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>左がスタック：上に積んで、上から片づける。右がヒープ：好きな大きさの場所を、あいている所に借りる</figcaption>
+  </figure>
   <figure>
     <svg viewBox="0 0 760 392" role="img" aria-label="プログラムのメモリは、番地の小さい方からコード領域、データ領域、ヒープ領域（上に伸びる）、空き、スタック領域（下に伸びる）の順に並ぶ" font-size="13">
       <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
@@ -222,14 +308,10 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
       <rect x="40" y="338" width="300" height="30" rx="6" class="dg-box"/>
       <text x="190" y="358" text-anchor="middle" class="dg-ink">コード領域（プログラムの命令）</text>
       <text x="40" y="384" class="dg-quiet">番地が小さい</text>
-      <text x="380" y="64" class="dg-ink" font-family="ui-monospace,monospace">hp    0x16d3ee588</text>
-      <text x="380" y="280" class="dg-ink" font-family="ui-monospace,monospace">items 0x147606080</text>
-      <text x="380" y="324" class="dg-ink" font-family="ui-monospace,monospace">score 0x102a18000</text>
-      <text x="380" y="358" class="dg-ink" font-family="ui-monospace,monospace">main  0x102a104f8</text>
-      <text x="380" y="190" font-size="12" class="dg-quiet">右の番地は、下の memory.c を先生の PC で</text>
-      <text x="380" y="208" font-size="12" class="dg-quiet">動かした時の実際の値</text>
+      <g font-weight="700" class="dg-ink" font-size="14"><text x="372" y="58">🍽 お皿の山</text><text x="372" y="270">📦 貸し倉庫</text><text x="372" y="324">📌 壁の掲示板</text><text x="372" y="358">📖 レシピ本</text></g>
+      <g font-size="13" class="dg-quiet"><text x="372" y="80">今やっている仕事を積む。終わると自動で片づく</text><text x="372" y="292">好きな大きさを借りる。使い終わったら返す</text><text x="484" y="324">どこからでも見える数字を、ずっと置く</text><text x="470" y="358">やることが書いてある</text></g>
     </svg>
-    <figcaption>1つのプログラムのメモリの使い方（よくある並び方）</figcaption>
+    <figcaption>1つのプログラムのメモリの使い方（よくある並び方）。伸び縮みするのは、スタックとヒープ</figcaption>
   </figure>
   <div class="table-wrap"><table>
     <thead><tr><th>領域</th><th>何が入る？</th><th>いつ片づく？</th></tr></thead>
@@ -241,7 +323,18 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
     </tbody>
   </table></div>
 
-  <h3 id="memory-c">やってみよう：変数がどこに置かれているか表示する</h3>
+  <h3 id="trace">1行ずつ動かして、中をのぞく</h3>
+  <div class="hdemo">
+    <h4>👆 やってみよう：「次の行へ」を押して、お皿と箱の動きを見る</h4>
+    <div class="two"><div class="codebox" id="trc"></div>
+    <div class="mem"><div class="st"><h5>🍽 スタック（お皿の山）</h5><div id="trs" style="display:flex;flex-direction:column-reverse;gap:4px"></div></div><div><h5>📦 ヒープ（貸し倉庫）</h5><div id="trh"></div></div><div><h5>📌 データ（壁の掲示板）</h5><div id="trd"></div></div></div></div>
+    <p class="say" id="trm"></p>
+    <div class="btns"><button type="button" id="trn">次の行へ</button><button type="button" id="trb" class="sub">1つ戻る</button><button type="button" id="trr" class="sub">最初から</button></div>
+  </div>
+  <p>見てほしいのは2つです。<code>attack()</code> が終わると、<strong>お皿（<code>dmg</code>）は勝手に消えた</strong>。でもヒープの箱は、<strong><code>free</code> と書くまで残っていた</strong>。これがスタックとヒープのいちばん大きな違いです。</p>
+
+  <h3 id="memory-c">本物の番地を見てみる</h3>
+  <details class="yodan"><summary>🔍 C で確かめる：変数の番地を表示する（memory.c）</summary>
   <div class="code-frame"><span class="code-name">memory.c</span><pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
@@ -270,9 +363,15 @@ int main(void) {
 スタック領域 hp        : 0x16b2ba588</code></pre></div>
   <p><code>0x</code> で始まる数字が<strong>番地（16進数）</strong>です。<strong>コード ＜ データ ＜ ヒープ ＜ スタック</strong>の順に番地が大きくなっているのが分かります（並び方は OS によって変わります）。そして、<strong>実行するたびに番地が変わっています</strong>。これは、攻撃する人に「どこに何があるか」を読まれないよう、OS がわざと毎回ずらしているからです（<strong>ASLR</strong> というセキュリティの仕組み）。</p>
   <p class="note">Ubuntu では、<code>cat /proc/self/maps</code> と打つと、いま動いている <code>cat</code> コマンド自身のメモリの地図が表示されます。<code>[heap]</code> や <code>[stack]</code> と書かれた行を探してみよう。</p>
-
+  </details>
   <h3 id="stack">スタック ― 使い切るとプログラムが落ちる</h3>
   <p>スタックは、関数を呼ぶたびに<strong>お皿を積むように</strong>重ね、関数が終わると最後に積んだものから片づける場所です（後から積んだものから先に取る＝<strong>後入れ先出し</strong>。上の図では、番地の小さい方へ「下向きに」積んでいきます）。速くて自動で片づくので便利ですが、<strong>大きさが決まっていて小さい</strong>（Mac や Ubuntu では、ふつう 8MB ほど）という弱点があります。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：自分で自分を呼び続けて、お皿を天井まで積む</h4>
+    <div class="two"><div class="tower" id="tw" role="img" aria-label="積み上がるお皿"></div><div><div class="codebox"><div>void dive() {</div><div>    char box[1024];  // 1KB の皿</div><div>    dive();  // また自分を呼ぶ</div><div>}</div></div><p class="say" id="tws"></p><div class="btns"><button type="button" id="twg">dive() を呼ぶ</button></div></div></div>
+  </div>
+  <p>先生の PC では、約 7〜8MB 積んだところで、スタックの外にはみ出して、<strong>OS にプログラムを強制終了</strong>されました（<strong>スタックオーバーフロー</strong>）。プログラマーの質問サイト「Stack Overflow」の名前は、このエラーから来ています。終わりのない再帰（自分で自分を呼び続ける関数）を書いてしまった時によく起きます。</p>
+  <details class="yodan"><summary>🔍 C で確かめる：わざとスタックを使い切る（overflow.c）</summary>
   <div class="code-frame"><span class="code-name">overflow.c（わざとスタックを使い切る）</span><pre><code>#include &lt;stdio.h&gt;
 
 int depth = 0;
@@ -294,10 +393,17 @@ int main(void) {
 7000 回目（約 7000 KB）
 （ここでプログラムが止まる。先生の PC では終了コード 139）</code></pre></div>
   <p class="note">試す時は <code>gcc -O0 overflow.c -o overflow</code> のように <code>-O0</code>（最適化しない）を付けます。付けないと、コンパイラが気をきかせてスタックを使わない形に直すことがあります。終了コード 139 は「OS に強制終了された（Segmentation fault）」という印です。ターミナルには <code>segmentation fault</code>（Ubuntu の bash なら <code>Segmentation fault (core dumped)</code>）のように表示されます。</p>
-  <p>約 7〜8MB 積んだところで、スタックの外にはみ出して、<strong>OS にプログラムを強制終了</strong>されました（<strong>スタックオーバーフロー</strong>）。プログラマーの質問サイト「Stack Overflow」の名前は、このエラーから来ています。終わりのない再帰（自分で自分を呼び続ける関数）を書いてしまった時によく起きます。</p>
-
+  </details>
   <h3 id="heap">ヒープ ― 借りたら、返す</h3>
   <p>ヒープは、<strong>必要になった時に、必要な大きさだけ OS から借りる</strong>場所です。スタックよりずっと大きく使えますが、C 言語では<strong>使い終わったら自分で <code>free</code> して返す</strong>決まりです。返し忘れると、どうなるでしょう。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：返さずに、もう一度「借りる」を押すと？</h4>
+    <div class="shelf" id="sh"></div>
+    <div class="btns"><button type="button" id="shb">p = malloc（100MB 借りる）</button><button type="button" id="shf">free(p)（返す）</button><button type="button" id="she" class="sub">プログラムを終わる</button></div>
+    <p class="say" id="shs"></p>
+  </div>
+  <p>変数 <code>p</code> は、<strong>箱の場所を書いたメモが1枚</strong>だけ。返す前に次を借りると、メモが書きかわって、前の箱は<strong>だれも場所を知らない「迷子の箱」</strong>になります。もう返せません。これが<strong>メモリリーク（メモリの漏れ）</strong>です。何日も動き続けるサーバーやアプリで起きると、だんだん重くなり、最後は落ちてしまいます。</p>
+  <details class="yodan"><summary>🔍 C で確かめる：free を書き忘れたプログラム（leak.c）</summary>
   <div class="code-frame"><span class="code-name">leak.c（free を書き忘れたプログラム）</span><pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdlib.h&gt;
 
@@ -318,7 +424,8 @@ int main(void) {
 4 回目：合計 400 MB 借りっぱなし
 5 回目：合計 500 MB 借りっぱなし
            525336576  maximum resident set size</code></pre></div>
-  <p>最後の数字が、このプログラムが一番多い時に使っていたメモリ（約 <strong>525MB</strong>。単位はバイト）です。Ubuntu では <code>/usr/bin/time -v ./leak</code> と打ち、<code>Maximum resident set size (kbytes)</code> の行を見ます（<strong>単位は KB</strong>。コマンドがない時は <code>sudo apt install time</code>）。返さずに借り続けると、使ったメモリがどんどん増えていきます。これを<strong>メモリリーク（メモリの漏れ）</strong>と言います。何日も動き続けるサーバーやアプリでこれが起きると、だんだん重くなり、最後は落ちてしまいます。</p>
+  <p>最後の数字が、このプログラムが一番多い時に使っていたメモリ（約 <strong>525MB</strong>。単位はバイト）です。Ubuntu では <code>/usr/bin/time -v ./leak</code> と打ち、<code>Maximum resident set size (kbytes)</code> の行を見ます（<strong>単位は KB</strong>。コマンドがない時は <code>sudo apt install time</code>）。返さずに借り続けると、使ったメモリがどんどん増えていきます。</p>
+  </details>
   <div class="table-wrap"><table>
     <thead><tr><th>言語</th><th>ヒープの片づけ方</th></tr></thead>
     <tbody>
@@ -342,51 +449,58 @@ int main(void) {
   <!-- ===================================================== -->
   <h2 id="layers">5. ハードウェア → OS → ミドルウェア → アプリ</h2>
   <p>ここまでは「ビット」「メモリ」というハードウェアの話でした。実際のソフトウェアは、その上に<strong>何段も重なって</strong>動いています。</p>
+  <figure class="illust">
+    <img src="img/pc-basics/restaurant.webp" alt="レストランを4階建てにした断面図。下から、コンロと冷蔵庫、指示を出す店長、仕込み済みの食材と道具、料理をお客さんに出す料理人" width="1280" height="720" loading="lazy">
+    <figcaption>レストランも4段。お客さんに見えるのは一番上だけでも、下の段がなければ料理は出せない</figcaption>
+  </figure>
   <figure>
-    <svg viewBox="0 0 760 330" role="img" aria-label="下からハードウェア、OS、ミドルウェア、アプリケーションの4段。それぞれの具体例" font-size="13">
-      <rect x="20" y="16" width="720" height="62" rx="10" class="dg-main"/>
-      <text x="40" y="42" font-weight="600" class="dg-ink">④ アプリケーション</text>
-      <text x="40" y="64" font-size="13" class="dg-quiet">人が直接使うソフト。例：VS Code、Chrome、自分で作った Web アプリ</text>
-      <rect x="20" y="88" width="720" height="62" rx="10" class="dg-box"/>
-      <text x="40" y="114" font-weight="600" class="dg-ink">③ ミドルウェア</text>
-      <text x="40" y="136" font-size="13" class="dg-quiet">アプリが共通で使う土台。例：Web サーバー、データベース、Java の実行環境（JVM）</text>
-      <rect x="20" y="160" width="720" height="62" rx="10" class="dg-box"/>
-      <text x="40" y="186" font-weight="600" class="dg-ink">② OS（オペレーティングシステム）</text>
-      <text x="40" y="208" font-size="13" class="dg-quiet">ハードウェアの管理係。例：Ubuntu（Linux）、Windows、macOS</text>
-      <rect x="20" y="232" width="720" height="62" rx="10" class="dg-zone"/>
-      <text x="40" y="258" font-weight="600" class="dg-ink">① ハードウェア</text>
-      <text x="40" y="280" font-size="13" class="dg-quiet">実際に計算・記憶・表示する部品。例：CPU、メモリ、SSD</text>
-      <text x="380" y="318" text-anchor="middle" font-size="12" class="dg-quiet">上の段は、すぐ下の段に「お願い」するだけで、その下のことを知らなくても動ける</text>
+    <svg viewBox="0 0 760 396" role="img" aria-label="上からアプリ、ミドルウェア、OS、ハードウェアの4段。上の段は下の段にお願いし、結果は下から上へ返ってくる。レストランなら、料理、仕込み、店長、キッチン設備にあたる" font-size="14">
+      <defs><marker id="ly" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="225" y="24" text-anchor="middle" font-weight="700" class="dg-ink">コンピューター</text><text x="600" y="24" text-anchor="middle" font-weight="700" class="dg-ink">レストランなら</text>
+      <rect x="20" y="36" width="410" height="64" rx="10" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="2"/><text x="52" y="79" text-anchor="middle" font-size="28">📱</text><text x="84" y="63" font-weight="700" font-size="15" class="dg-ink">④ アプリ</text><text x="84" y="85" font-size="13" class="dg-ink">VS Code・Chrome・自分で作った Web アプリ</text><text x="484" y="79" text-anchor="middle" font-size="28">🍝</text><text x="516" y="63" font-weight="700" class="dg-ink">お客さんに出す料理</text><text x="516" y="85" font-size="13" class="dg-quiet">人のための、最後の1皿</text><rect x="20" y="126" width="410" height="64" rx="10" fill="#16a34a" fill-opacity=".14" stroke="#16a34a" stroke-width="2"/><text x="52" y="169" text-anchor="middle" font-size="28">🧰</text><text x="84" y="153" font-weight="700" font-size="15" class="dg-ink">③ ミドルウェア</text><text x="84" y="175" font-size="13" class="dg-ink">Web サーバー・データベース・Java の実行環境</text><text x="484" y="169" text-anchor="middle" font-size="28">🥫</text><text x="516" y="153" font-weight="700" class="dg-ink">仕込み済みのソースや道具</text><text x="516" y="175" font-size="13" class="dg-quiet">どの料理でも使う共通のもの</text><rect x="20" y="216" width="410" height="64" rx="10" fill="#ea580c" fill-opacity=".14" stroke="#ea580c" stroke-width="2"/><text x="52" y="259" text-anchor="middle" font-size="28">🧑‍💼</text><text x="84" y="243" font-weight="700" font-size="15" class="dg-ink">② OS</text><text x="84" y="265" font-size="13" class="dg-ink">Ubuntu（Linux）・Windows・macOS</text><text x="484" y="259" text-anchor="middle" font-size="28">📋</text><text x="516" y="243" font-weight="700" class="dg-ink">店長</text><text x="516" y="265" font-size="13" class="dg-quiet">だれがどのコンロを使うか決める</text><rect x="20" y="306" width="410" height="64" rx="10" fill="#64748b" fill-opacity=".14" stroke="#64748b" stroke-width="2"/><text x="52" y="349" text-anchor="middle" font-size="28">🖥️</text><text x="84" y="333" font-weight="700" font-size="15" class="dg-ink">① ハードウェア</text><text x="84" y="355" font-size="13" class="dg-ink">CPU・メモリ・SSD・画面・キーボード</text><text x="484" y="349" text-anchor="middle" font-size="28">🔥</text><text x="516" y="333" font-weight="700" class="dg-ink">建物・コンロ・冷蔵庫</text><text x="516" y="355" font-size="13" class="dg-quiet">実際に火を出し、冷やす</text>
+      <g fill="none"><path d="M330 102V122" class="dg-line" stroke-width="2" marker-end="url(#ly)"/><path d="M330 192V212" class="dg-line" stroke-width="2" marker-end="url(#ly)"/><path d="M330 282V302" class="dg-line" stroke-width="2" marker-end="url(#ly)"/><path d="M390 124V104" class="dg-line" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ly)"/><path d="M390 214V194" class="dg-line" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ly)"/><path d="M390 304V284" class="dg-line" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ly)"/></g>
+      <g font-size="12.5" class="dg-quiet"><text x="322" y="118" text-anchor="end">お願い</text><text x="398" y="118">結果</text></g>
     </svg>
-    <figcaption>ソフトウェアは、下の段の上に積み重なって動いている</figcaption>
+    <figcaption>上の段は、すぐ下の段に「お願い」するだけ。その下のことを知らなくても動ける</figcaption>
   </figure>
   <div class="table-wrap"><table>
-    <thead><tr><th>段</th><th>どんな仕事？</th><th>たとえると（レストラン）</th></tr></thead>
+    <thead><tr><th>段</th><th>どんな仕事？</th></tr></thead>
     <tbody>
-      <tr><td>ハードウェア</td><td>実際に計算・記憶・表示する</td><td>建物・キッチン・コンロ</td></tr>
-      <tr><td><strong>OS</strong></td><td>メモリやCPUを、たくさんのアプリに<strong>公平に配る</strong>。キーボード・画面・ネットワークの細かい違いを隠して、同じ方法で使えるようにする</td><td>店長（だれがどのコンロを使うか決める）</td></tr>
-      <tr><td><strong>ミドルウェア</strong></td><td>多くのアプリが共通で必要な機能（Web の受け付け、データの保存・検索など）を、<strong>部品として提供</strong>する</td><td>仕込み済みのソース、冷蔵庫、注文システム</td></tr>
-      <tr><td><strong>アプリ</strong></td><td>人のための仕事をする</td><td>料理人が作る1皿</td></tr>
+      <tr><td>ハードウェア</td><td>実際に計算・記憶・表示する</td></tr>
+      <tr><td><strong>OS</strong></td><td>メモリやCPUを、たくさんのアプリに<strong>公平に配る</strong>。キーボード・画面・ネットワークの細かい違いを隠して、同じ方法で使えるようにする</td></tr>
+      <tr><td><strong>ミドルウェア</strong></td><td>多くのアプリが共通で必要な機能（Web の受け付け、データの保存・検索など）を、<strong>部品として提供</strong>する</td></tr>
+      <tr><td><strong>アプリ</strong></td><td>人のための仕事をする</td></tr>
     </tbody>
   </table></div>
   <p>4章のプログラムが <code>malloc</code> でメモリを借りた時も、<strong>実際にメモリを配っているのは OS</strong> です。スタックがあふれた時にプログラムを止めたのも OS でした。<strong>アプリは、ハードウェアを直接さわらず、いつも OS に「お願い」している</strong>のです（このお願いを<strong>システムコール</strong>と言います）。</p>
 
   <h3 id="web-layers">Web で考えると</h3>
   <p>この授業で作っている Web ページが届くまでにも、この段が両側にあります。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>段</th><th>見る人の PC 側</th><th>サーバー側（例）</th></tr></thead>
-    <tbody>
-      <tr><td>アプリ</td><td>Chrome（ブラウザ）</td><td>自分が作った Web アプリ（Spring Boot・PHP など）</td></tr>
-      <tr><td>ミドルウェア</td><td>ブラウザの中の描画エンジン・JavaScript エンジン</td><td>Web サーバー（nginx など）、データベース（MySQL など）</td></tr>
-      <tr><td>OS</td><td>Windows・macOS・Ubuntu</td><td>Linux がほとんど</td></tr>
-      <tr><td>ハードウェア</td><td>PC・スマホ</td><td>データセンターのサーバー</td></tr>
-    </tbody>
-  </table></div>
+  <figure>
+    <svg viewBox="0 0 760 336" role="img" aria-label="見る人のPCとサーバーの両側に、アプリ、ミドルウェア、OS、ハードウェアの4段がある。お願いは左の段を下り、ネットを通って右の段を上る" font-size="14">
+      <defs><marker id="wl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="165" y="28" text-anchor="middle" font-weight="700" font-size="15" class="dg-ink">💻 見る人の PC・スマホ</text><text x="595" y="28" text-anchor="middle" font-weight="700" font-size="15" class="dg-ink">🏢 サーバー（例）</text>
+      <rect x="20" y="46" width="290" height="50" rx="8" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="1.5"/><text x="32" y="66" font-size="12.5" class="dg-quiet">アプリ</text><text x="32" y="86" font-weight="700" class="dg-ink">Chrome（ブラウザ）</text><rect x="20" y="102" width="290" height="50" rx="8" fill="#16a34a" fill-opacity=".14" stroke="#16a34a" stroke-width="1.5"/><text x="32" y="122" font-size="12.5" class="dg-quiet">ミドルウェアの役</text><text x="32" y="142" font-weight="700" class="dg-ink">描画・JavaScript のエンジン</text><rect x="20" y="158" width="290" height="50" rx="8" fill="#ea580c" fill-opacity=".14" stroke="#ea580c" stroke-width="1.5"/><text x="32" y="178" font-size="12.5" class="dg-quiet">OS</text><text x="32" y="198" font-weight="700" class="dg-ink">Windows・macOS・Ubuntu</text><rect x="20" y="214" width="290" height="50" rx="8" fill="#64748b" fill-opacity=".14" stroke="#64748b" stroke-width="1.5"/><text x="32" y="234" font-size="12.5" class="dg-quiet">ハードウェア</text><text x="32" y="254" font-weight="700" class="dg-ink">PC・スマホ</text><rect x="450" y="46" width="290" height="50" rx="8" fill="#2563eb" fill-opacity=".14" stroke="#2563eb" stroke-width="1.5"/><text x="462" y="66" font-size="12.5" class="dg-quiet">アプリ</text><text x="462" y="86" font-weight="700" class="dg-ink">自分の Web アプリ（PHP など）</text><rect x="450" y="102" width="290" height="50" rx="8" fill="#16a34a" fill-opacity=".14" stroke="#16a34a" stroke-width="1.5"/><text x="462" y="122" font-size="12.5" class="dg-quiet">ミドルウェア</text><text x="462" y="142" font-weight="700" class="dg-ink">nginx・MySQL など</text><rect x="450" y="158" width="290" height="50" rx="8" fill="#ea580c" fill-opacity=".14" stroke="#ea580c" stroke-width="1.5"/><text x="462" y="178" font-size="12.5" class="dg-quiet">OS</text><text x="462" y="198" font-weight="700" class="dg-ink">Linux がほとんど</text><rect x="450" y="214" width="290" height="50" rx="8" fill="#64748b" fill-opacity=".14" stroke="#64748b" stroke-width="1.5"/><text x="462" y="234" font-size="12.5" class="dg-quiet">ハードウェア</text><text x="462" y="254" font-weight="700" class="dg-ink">データセンターの機械</text>
+      <path d="M334 70V290H426V74" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#wl)"/><text x="380" y="314" text-anchor="middle" font-size="13" class="dg-quiet">ネットの中</text><text x="380" y="168" text-anchor="middle" font-size="13" class="dg-ink">お願いが</text><text x="380" y="188" text-anchor="middle" font-size="13" class="dg-ink">下りて</text><text x="380" y="208" text-anchor="middle" font-size="13" class="dg-ink">上る</text>
+    </svg>
+    <figcaption>返事は、同じ道を逆向きに戻ってくる。ネットの中のくわしい話は<a href="network.html">「通信のしくみ」</a>へ</figcaption>
+  </figure>
   <p class="note"><a href="bootstrap.html">Bootstrap の資料</a>で「フレームワーク」の話をしました。フレームワークもミドルウェアと同じく、<strong>「よく使う仕事を下の段に任せて、自分は上の段に集中する」</strong>ための道具です。コンピューターの世界は、全部この考え方で積み上がっています。</p>
 
   <!-- ===================================================== -->
   <h2 id="journey">6. キーを1つ押してから、画面に文字が出るまで</h2>
   <p>最後に、VS Code で <kbd>Shift</kbd> を押しながら <kbd>A</kbd> を押してから、画面に「A」が出るまでを、全部の段を通して追いかけてみます（実際にはもっと細かい手順がありますが、大きな流れです）。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：「A」の旅を、1歩ずつ進める</h4>
+    <div style="overflow-x:auto"><svg viewBox="0 0 760 260" style="max-width:760px;min-width:600px" role="img" aria-label="キーボードからOS、ミドルウェア、アプリへ上がり、また下りて画面に届く道のり" font-size="14">
+      <rect x="10" y="20" width="740" height="50" rx="8" fill="#2563eb" fill-opacity=".12" stroke="#2563eb"/><text x="22" y="50" font-weight="700" font-size="13.5" class="dg-ink">📱 アプリ</text><rect x="10" y="80" width="740" height="50" rx="8" fill="#16a34a" fill-opacity=".12" stroke="#16a34a"/><text x="22" y="110" font-weight="700" font-size="13.5" class="dg-ink">🧰 ミドルウェア</text><rect x="10" y="140" width="740" height="50" rx="8" fill="#ea580c" fill-opacity=".12" stroke="#ea580c"/><text x="22" y="170" font-weight="700" font-size="13.5" class="dg-ink">🧑‍💼 OS</text><rect x="10" y="200" width="740" height="50" rx="8" fill="#64748b" fill-opacity=".12" stroke="#64748b"/><text x="22" y="230" font-weight="700" font-size="13.5" class="dg-ink">🖥️ ハードウェア</text>
+      <path d="M190 225 L270 165 L350 105 L430 45 L530 105 L570 165 L610 225 L706 225" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="5 5"/><path id="jl" fill="none" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+      <g id="jn"><circle cx="190" cy="225" r="15"/><text x="190" y="230" text-anchor="middle" font-weight="700">1</text><circle cx="270" cy="165" r="15"/><text x="270" y="170" text-anchor="middle" font-weight="700">2</text><circle cx="350" cy="105" r="15"/><text x="350" y="110" text-anchor="middle" font-weight="700">3</text><circle cx="430" cy="45" r="15"/><text x="430" y="50" text-anchor="middle" font-weight="700">4</text><circle cx="530" cy="105" r="15"/><text x="530" y="110" text-anchor="middle" font-weight="700">5</text><circle cx="570" cy="165" r="7"/><circle cx="610" cy="225" r="7"/><circle cx="706" cy="225" r="15"/><text x="706" y="230" text-anchor="middle" font-weight="700">6</text></g>
+    </svg></div>
+    <p class="say" id="js"></p>
+    <div class="btns"><button type="button" id="jg">次へ</button><button type="button" id="jr" class="sub">最初から</button></div>
+  </div>
+  <p>文章でまとめると、こうなります。</p>
   <ol>
     <li><strong>ハードウェア</strong>：キーボードが「Shift と、A の場所のキーが押された」という<strong>キーの番号（ビット）</strong>を送る。文字コードではなく、キーの番号</li>
     <li><strong>OS</strong>：CPU に「割り込み」が入り、OS のキーボード用のプログラム（ドライバ）が受け取る。キーの番号と Shift の状態から<strong>「A」という文字に決め</strong>、いま前にあるウィンドウ（VS Code）に伝える（日本語入力がオンなら、ここで変換が入る）</li>
@@ -453,6 +567,96 @@ int main(void) {
     }
     document.getElementById('g8clear').onclick = function () { art = [0,0,0,0,0,0,0,0]; draw8(); };
     draw8();
+
+    // ---- ここから「やってみよう」
+    var $ = function (id) { return document.getElementById(id); };
+    var each = function (sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); };
+    var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
+    var b8 = function (v) { return ('0000000' + v.toString(2)).slice(-8); };
+    // 8つのスイッチ
+    var sv = 65;
+    $('s8').innerHTML = [0,1,2,3,4,5,6,7].map(function (i) { return '<button type="button" class="bit" data-i="' + i + '"></button>'; }).join('') + [128,64,32,16,8,4,2,1].map(function (w) { return '<span>' + w + '</span>'; }).join('');
+    function S8() {
+      each('#s8 button', function (b, i) { var on = !!(sv & (128 >> i)); b.textContent = on ? 1 : 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (128 >> i) + ' の位'); });
+      $('s8n').textContent = sv; var ok = sv > 32 && sv < 127; $('s8c').textContent = ok ? String.fromCharCode(sv) : '見える文字なし'; $('s8c').className = ok ? '' : 'no'; $('s8l').style.background = 'rgb(' + sv + ',' + sv + ',' + sv + ')';
+    }
+    $('s8').onclick = function (e) { var i = e.target.dataset.i; if (i !== undefined) { sv ^= 128 >> i; S8(); } };
+    each('[data-s8]', function (b) { b.onclick = function () { sv = +b.dataset.s8; S8(); }; }); S8();
+    // 文字 → ビット
+    function TX() {
+      $('txo').innerHTML = Array.from($('tx').value).map(function (c) {
+        return '<div><span class="ch">' + esc(c) + '</span><span>' + Array.from(new TextEncoder().encode(c)).map(function (v) { return '<span class="by"><b>' + ('0' + v.toString(16).toUpperCase()).slice(-2) + '</b>' + b8(v) + '</span>'; }).join('') + '</span></div>';
+      }).join('') || '<p class="none">文字を入れてください</p>';
+    }
+    $('tx').oninput = TX; TX();
+    // ビット演算
+    var oa = 12, ob = 10, OPS = [['&', 'AND', '両方 1 の時だけ 1', function () { return oa & ob; }], ['|', 'OR', 'どちらかが 1 なら 1', function () { return oa | ob; }], ['^', 'XOR', '上と下がちがえば 1', function () { return oa ^ ob; }], ['<< 1', '左シフト', 'a を左に1つずらす。答えは2倍（はみ出した分は消える）', function () { return (oa << 1) & 255; }], ['>> 1', '右シフト', 'a を右に1つずらす。答えは半分（はしたは切り捨て）', function () { return oa >> 1; }]], op = 0;
+    $('opb').innerHTML = OPS.map(function (o, i) { return '<button type="button" data-o="' + i + '">' + esc(o[0]) + '　' + o[1] + '</button>'; }).join('');
+    function OP() {
+      var row = function (n, v, k) { return '<span>' + n + '</span>' + b8(v).split('').map(function (c, i) { return k ? '<button type="button" class="bit' + (c === '1' ? ' on' : '') + '" data-r="' + k + '" data-i="' + i + '" aria-label="' + k + ' の ' + (128 >> i) + ' の位">' + c + '</button>' : '<i class="' + (c === '1' ? 'on' : '') + '">' + c + '</i>'; }).join('') + '<span class="v">' + v + '</span>'; };
+      var o = OPS[op], r = o[3]();
+      $('opg').innerHTML = row('a', oa, 'a') + (op < 3 ? row('b', ob, 'b') : '') + '<hr>' + row(esc(op < 3 ? 'a ' + o[0] + ' b' : 'a ' + o[0]), r);
+      each('#opb button', function (b, i) { b.setAttribute('aria-pressed', i === op); });
+      $('ops-say').innerHTML = '<strong>' + o[1] + '</strong>：' + o[2] + '。いまの答えは <strong>' + r + '</strong>';
+    }
+    $('opg').onclick = function (e) { var d = e.target.dataset; if (!d.r) return; if (d.r === 'a') oa ^= 128 >> d.i; else ob ^= 128 >> d.i; OP(); $('opg').querySelector('[data-r="' + d.r + '"][data-i="' + d.i + '"]').focus(); };
+    $('opb').onclick = function (e) { if (e.target.dataset.o) { op = +e.target.dataset.o; OP(); } }; OP();
+    // あふれるメーター
+    var mv = 253;
+    function MT(over) {
+      $('mt').innerHTML = '<i class="' + (over ? 'out' : '') + '" style="' + (over ? '' : 'visibility:hidden') + '">1</i>' + b8(mv).split('').map(function (c) { return '<i class="' + (c === '1' ? 'on' : '') + '">' + c + '</i>'; }).join('');
+      $('mtn').textContent = mv; $('mts').className = 'say' + (over ? ' ng' : '');
+      $('mts').textContent = over ? '255 の次が 0 に！ くり上がった 1（赤い点線）は、9けた目の場所がないので消えてしまった。' : mv === 255 ? '全部 1 になった。もう 1 を足すと…？' : mv > 252 ? '「＋1」を押してみよう。255 をこえると、どうなる？' : '0 から、また数え始めた。';
+    }
+    $('mt1').onclick = function () { mv = (mv + 1) & 255; MT(mv === 0); }; $('mtr').onclick = function () { mv = 253; MT(); }; MT();
+    // ロッカー
+    var LK = [], ln = 0, lsay = 'ボタンを押すと、あいているロッカーに左から入ります。';
+    function LKD() { var h = ''; for (var i = 0; i < 8; i++) h += '<div class="' + (LK[i] ? 'c' + LK[i][1] : '') + '"><b>' + (LK[i] ? LK[i][0] : '－') + '</b>' + (100 + i) + '番地</div>'; $('lk').innerHTML = h; $('lks').innerHTML = lsay; }
+    each('[data-lk]', function (b) { b.onclick = function () {
+      var k = b.dataset.lk, D = { A: ['41'], 'あ': ['E3', '81', '82'], hp: ['50', '0', '0', '0'] }[k];
+      if (!D) { LK = []; ln = 0; lsay = '全部からになりました。'; }
+      else if (LK.length + D.length > 8) lsay = 'あいている数が足りません！「全部あける」を押してください。（本物のメモリでは「メモリ不足」です）';
+      else { var s = 100 + LK.length; D.forEach(function (v) { LK.push([v, ln % 3]); }); ln++; lsay = k === 'hp' ? '<strong>hp</strong> という名札が、' + s + '番地に付きました。int は<strong>4つのロッカーで1つの数</strong>を表します（50 は小さいので、残りの3つは 0）。' : '「' + k + '」は ' + D.length + ' バイトなので、' + s + '番地から <strong>' + D.length + ' つ</strong>使いました（中身は16進数）。'; }
+      LKD(); }; }); LKD();
+    // 1行ずつ動かす
+    var CODE = ['int score = 100;', '', 'void attack() {', '    int dmg = 30;', '    score = score + dmg;', '}', '', 'int main() {', '    int hp = 50;', '    int *items = malloc(40);', '    attack();', '    free(items);', '    return 0;', '}'];
+    var M = 'main', TR = [
+      [0, 100, [], 0, 'main が始まる前に、どこからでも使える <strong>score</strong> が掲示板にはられる。'],
+      [8, 100, [[M, 'hp = 50']], 0, 'main のお皿が1枚のった。中に <strong>hp</strong> が入っている。'],
+      [9, 100, [[M, 'hp = 50', 'items → 箱']], 1, 'ヒープに <strong>40 バイトの箱</strong>を借りた。items に入るのは、箱そのものではなく「箱の場所」。'],
+      [10, 100, [[M, 'hp = 50', 'items → 箱'], ['attack']], 1, 'attack を呼んだので、<strong>お皿がもう1枚</strong>のった。main のお皿は、下で待っている。'],
+      [3, 100, [[M, 'hp = 50', 'items → 箱'], ['attack', 'dmg = 30']], 1, '<strong>dmg</strong> は attack のお皿の中。main からは見えない。'],
+      [4, 130, [[M, 'hp = 50', 'items → 箱'], ['attack', 'dmg = 30']], 1, '掲示板の <strong>score</strong> は、attack からも書きかえられる。130 になった。'],
+      [5, 130, [[M, 'hp = 50', 'items → 箱']], 1, 'attack が終わった瞬間、<strong>お皿ごと dmg も消えた</strong>。ヒープの箱は、残ったまま。'],
+      [11, 130, [[M, 'hp = 50', 'items → （もう使えない）']], 0, '<strong>free</strong> で、箱を返した。書かなければ、ずっと残っていた。'],
+      [12, 130, [], 0, 'main も終わり。お皿は全部片づいた。このあと、プログラムの場所は OS がまとめて回収する。']], ti = 0;
+    function TRD() {
+      var s = TR[ti];
+      $('trc').innerHTML = CODE.map(function (c, i) { return '<div class="' + (i === s[0] ? 'now' : '') + '">' + (esc(c) || ' ') + '</div>'; }).join('');
+      $('trs').innerHTML = s[2].map(function (f) { return '<div class="plate"><b>' + f[0] + '</b>　' + f.slice(1).join('　') + '</div>'; }).join('') || '<span class="none">（からっぽ）</span>';
+      $('trh').innerHTML = s[3] ? '<span class="hbox">📦 40 バイトの箱</span>' : '<span class="none">（からっぽ）</span>'; $('trd').innerHTML = '<span class="hbox" style="background:#dcfce7;border-color:#16a34a">score = ' + s[1] + '</span>';
+      $('trm').innerHTML = s[4]; $('trn').disabled = ti === TR.length - 1; $('trb').disabled = !ti;
+    }
+    $('trn').onclick = function () { ti++; TRD(); }; $('trb').onclick = function () { ti--; TRD(); }; $('trr').onclick = function () { ti = 0; TRD(); }; TRD();
+    // スタックを積む
+    var tn = 0, tm = null;
+    function TWD() { var h = ''; for (var i = 0; i < tn; i++) h += '<i></i>'; $('tw').innerHTML = h; $('tw').classList.toggle('over', tn > 15); $('tws').className = 'say' + (tn > 15 ? ' ng' : ''); $('tws').innerHTML = tn > 15 ? '<strong>天井（約8MB）をこえた！</strong> OS がプログラムを止めました。これがスタックオーバーフローです。' : tn ? '約 ' + tn * 500 + ' 回目（約 ' + tn * 500 + 'KB）。終わらないので、片づかない…' : '赤い点線が天井（約8MB）。お皿1枚は、呼び出し約500回ぶん。'; $('twg').textContent = tn > 15 ? 'もう一度' : 'dive() を呼ぶ'; }
+    $('twg').onclick = function () { if (tm) return; tn = 0; $('twg').disabled = true; tm = setInterval(function () { tn++; TWD(); if (tn > 15) { clearInterval(tm); tm = null; $('twg').disabled = false; } }, 170); }; TWD();
+    // 借りる・返す
+    var SH = [], hold = -1, ss = 'まずは「借りる」→「返す」。次に、<strong>返さずに続けて「借りる」</strong>を押してみよう。';
+    function SHD(ng) { var h = ''; for (var i = 0; i < 8; i++) h += SH[i] ? '<div class="' + (i === hold ? 'hold' : 'lost') + '">' + (i === hold ? '📦 p の箱' : '❓ 迷子の箱') + '<br>100MB</div>' : '<div>あき</div>'; $('sh').innerHTML = h; $('shs').className = 'say' + (ng ? ' ng' : ''); $('shs').innerHTML = ss; $('shf').disabled = hold < 0; }
+    $('shb').onclick = function () { var k = -1; for (var i = 0; i < 8; i++) if (!SH[i]) { k = i; break; }
+      if (k < 0) { ss = '<strong>もう借りられる場所がありません。</strong>使っていない箱だらけなのに、だれも返せない。これが怖いところです。'; SHD(1); return; }
+      var had = hold >= 0; SH[k] = 1; hold = k; var lost = SH.filter(Boolean).length - 1; ss = had ? 'p のメモが新しい箱の場所に書きかわり、前の箱は<strong>迷子</strong>になった（いま ' + lost + ' 個＝' + lost * 100 + 'MB のむだ）。' : '100MB 借りた。p に箱の場所をメモした。'; SHD(had); };
+    $('shf').onclick = function () { SH[hold] = 0; hold = -1; var l = SH.filter(Boolean).length; ss = '返した。その場所は、また使える。' + (l ? 'でも、迷子の箱 ' + l + ' 個は返せない。' : ''); SHD(); };
+    $('she').onclick = function () { SH = []; hold = -1; ss = 'プログラムが終わると、OS が全部回収してくれる。だから短いプログラムでは気づきにくい。'; SHD(); }; SHD();
+    // A の旅
+    var JP = [[190, 225], [270, 165], [350, 105], [430, 45], [530, 105], [570, 165], [610, 225], [706, 225]], JN = [0, 1, 2, 3, 6, 7], JT = ['ボタンを押すと、キーボードから出発します。', '① <strong>キーボード</strong>：「Shift と、A の場所のキーが押された」という<strong>番号</strong>を送る。まだ文字ではない。', '② <strong>OS</strong>：番号を受け取り、「これは A という文字だ」と決めて、前にあるウィンドウ（VS Code）に渡す。', '③ <strong>ミドルウェア</strong>：VS Code を動かしている土台（Electron）が、VS Code のプログラムに届ける。', '④ <strong>アプリ</strong>：VS Code が、メモリの中の文章に <strong>01000001</strong>（A）を足して、「描き直して」とお願いする。', '⑤ <strong>下りていく</strong>：「A」の形をピクセルに直し、OS を通って、GPU が画面1枚ぶんのメモリを書きかえる。', '⑥ <strong>画面</strong>：書きかわったメモリを読んで光る。<strong>A が見えた！</strong> ここまで、ほんの数十ミリ秒。'], ji = 0;
+    function JD() { var last = ji ? JN[ji - 1] : -1, from = ji > 1 ? JN[ji - 2] : 0;
+      $('jl').setAttribute('d', ji > 1 ? 'M' + JP.slice(0, last + 1).map(function (p) { return p.join(' '); }).join('L') : 'M0 0');
+      each('#jn circle', function (c, i) { c.setAttribute('fill', i <= last ? '#2563eb' : '#ffffff'); c.setAttribute('stroke', i <= last ? '#1d4ed8' : '#6b7280'); c.setAttribute('stroke-width', 2); });
+      each('#jn text', function (t, i) { t.setAttribute('fill', i < ji ? '#ffffff' : '#4b5563'); }); $('js').innerHTML = JT[ji]; $('jg').disabled = ji > 5; }
+    $('jg').onclick = function () { ji++; JD(); }; $('jr').onclick = function () { ji = 0; JD(); }; JD();
   })();
   </script>
 </main>

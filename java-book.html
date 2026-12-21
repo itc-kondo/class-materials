@@ -6,6 +6,17 @@
   <title>基本書を1冊、最後まで読もう ― Java・Python の王道本</title>
   <link rel="stylesheet" href="style.css">
   <script src="site.js" defer></script>
+  <style>
+    .heroes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; min-height: 132px; margin: 14px 0 0; }
+    .heroes > div { border: 2px solid #2563eb; border-radius: 12px; padding: 10px; background: var(--info-bg); text-align: center; font-size: 13.5px; line-height: 1.6; } .heroes .down { border-color: #6b7280; opacity: .65; }
+    .heroes .face { font-size: 30px; line-height: 1.3; } .heroes b { display: block; font-size: 15px; }
+    .hpbar { height: 10px; border-radius: 5px; background: #d1d5db; overflow: hidden; margin: 4px 0 8px; } .hpbar i { display: block; height: 100%; background: #16a34a; } .hpbar i.low { background: #dc2626; }
+    .hdemo .heroes button { padding: 4px 10px; font-size: 13px; } .heroes .none { border: 2px dashed var(--line); background: none; grid-column: 1 / -1; display: grid; place-content: center; color: var(--muted); }
+    .party { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .party > div { border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; font-size: 13px; line-height: 1.6; } .party .face { font-size: 36px; line-height: 1.3; } .party .act { min-height: 3.4em; margin: 6px 0 0; font-weight: 700; font-size: 14px; }
+    .party .go { background: #fef08a; color: #1f2937; border-color: #ca8a04; }
+    .two.wide-r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } @media (max-width: 760px) { .two.wide-r { grid-template-columns: minmax(0, 1fr); } }
+    .hdemo .btns button[aria-pressed="false"] { background: var(--bg); color: var(--text); border-color: var(--line); }
+  </style>
 </head>
 <body>
 <header class="site-header">
@@ -105,15 +116,113 @@
   <p class="note">JavaScript では、この翻訳を<strong>ブラウザ</strong>がやっています。Chrome の中には JavaScript を機械語に翻訳して動かす仕組み（V8）が入っています。書く言葉は違っても、「人間の言葉 → 翻訳 → 機械語」という形は同じです。</p>
 
   <h3 id="thinking">③ 「考え方」― オブジェクト指向</h3>
-  <p>この本でいちばん大事なのが、第II部の<strong>オブジェクト指向</strong>です。これは文法というより、<strong>プログラムをどう組み立てるかという「考え方」</strong>です。</p>
-  <p>たとえばゲームを作る時、「勇者」「スライム」「アイテム」のように、<strong>現実（やゲームの世界）にある「モノ」の単位で</strong>プログラムを分けて考えます。勇者には「名前」「HP」という情報と、「攻撃する」「逃げる」という動きがある。その<strong>設計図</strong>がクラスで、設計図から作った<strong>実物</strong>がインスタンスです。</p>
-  <div class="code-frame"><span class="code-name">設計図（クラス）と、実物（インスタンス）</span><pre><code>class Hero {          // 勇者の「設計図」
-    String name;      // 名前
-    int hp;           // HP
+  <p>この本でいちばん大事なのが、第II部の<strong>オブジェクト指向</strong>です。むずかしそうな名前ですが、中身は<strong>「バラバラの部品を、モノごとに1つの箱にまとめよう」</strong>という整理のしかたです。</p>
+  <figure>
+    <svg viewBox="0 0 760 262" role="img" aria-label="左は変数や命令がバラバラに散らばった状態。右は勇者、魔法使い、スライムの箱ごとに、情報と動きがまとまった状態" font-size="14">
+      <defs><marker id="oo1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="150" y="24" text-anchor="middle" font-weight="700" font-size="15" class="dg-ink">😵 バラバラ</text><text x="570" y="24" text-anchor="middle" font-weight="700" font-size="15" class="dg-ink">😊 モノごとにまとめる</text>
+      <g font-family="ui-monospace,monospace" font-size="12.5" class="dg-ink"><text x="20" y="66" transform="rotate(-6 20 66)">heroName</text><text x="150" y="70" transform="rotate(5 150 70)">slimeHp</text><text x="44" y="110" transform="rotate(4 44 110)">wizardAttack()</text><text x="190" y="118" transform="rotate(-7 190 118)">heroHp</text><text x="16" y="154" transform="rotate(-3 16 154)">slimeName</text><text x="140" y="160" transform="rotate(6 140 160)">heroAttack()</text><text x="36" y="204" transform="rotate(7 36 204)">wizardHp</text><text x="150" y="212" transform="rotate(-5 150 212)">wizardName</text></g>
+      <path d="M288 126H352" class="dg-line" stroke-width="3" marker-end="url(#oo1)"/>
+      <rect x="372" y="44" width="112" height="150" rx="10" fill="#2563eb" fill-opacity=".13" stroke="#2563eb" stroke-width="2"/><text x="428" y="78" text-anchor="middle" font-size="26">🧑‍🦱</text><text x="428" y="100" text-anchor="middle" font-weight="700" class="dg-ink">勇者</text><path d="M380 110H476" stroke="#2563eb"/><text x="384" y="130" font-size="12.5" class="dg-ink">名前：ミナト</text><text x="384" y="148" font-size="12.5" class="dg-ink">HP：100</text><text x="384" y="166" font-size="12.5" class="dg-ink">▶ 剣をふる</text><rect x="504" y="44" width="112" height="150" rx="10" fill="#16a34a" fill-opacity=".13" stroke="#16a34a" stroke-width="2"/><text x="560" y="78" text-anchor="middle" font-size="26">🧙</text><text x="560" y="100" text-anchor="middle" font-weight="700" class="dg-ink">魔法使い</text><path d="M512 110H608" stroke="#16a34a"/><text x="516" y="130" font-size="12.5" class="dg-ink">名前：アサカ</text><text x="516" y="148" font-size="12.5" class="dg-ink">HP：60</text><text x="516" y="166" font-size="12.5" class="dg-ink">▶ 火の玉</text><rect x="636" y="44" width="112" height="150" rx="10" fill="#ea580c" fill-opacity=".13" stroke="#ea580c" stroke-width="2"/><text x="692" y="78" text-anchor="middle" font-size="26">💧</text><text x="692" y="100" text-anchor="middle" font-weight="700" class="dg-ink">スライム</text><path d="M644 110H740" stroke="#ea580c"/><text x="648" y="130" font-size="12.5" class="dg-ink">名前：スライム</text><text x="648" y="148" font-size="12.5" class="dg-ink">HP：10</text><text x="648" y="166" font-size="12.5" class="dg-ink">▶ こうげき</text>
+      <text x="150" y="246" text-anchor="middle" font-size="13" class="dg-quiet">どれがだれの HP？ 直す所を探すのも大変</text><text x="570" y="222" text-anchor="middle" font-size="13" class="dg-ink">1つの箱に「情報」と「▶ 動き」が入っている</text><text x="570" y="246" text-anchor="middle" font-size="13" class="dg-quiet">スライムを直す時は、スライムの箱だけ見ればいい</text>
+    </svg>
+    <figcaption>この箱1つ1つが<strong>オブジェクト</strong>（モノ）。だから「オブジェクト指向」</figcaption>
+  </figure>
+
+  <h4>クラスとインスタンス ― たい焼きの型と、たい焼き</h4>
+  <figure class="illust">
+    <img src="img/java-book/taiyaki.webp" alt="1つのたい焼きの型の横に、同じ形のたい焼きが3つ並ぶ。中身はあんこ、カスタード、抹茶クリームと1つずつ違うイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>型（クラス）は1つ。焼いた実物（インスタンス）は何個でも。中身は1つずつ変えられる</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>たい焼き</th><th>Java</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>型</td><td><strong>クラス</strong>（<code>class Hero</code>）</td><td>設計図。型そのものは食べられない（勇者もまだいない）</td></tr>
+      <tr><td>焼く</td><td><code>new Hero()</code></td><td>型から、実物を1つ作る</td></tr>
+      <tr><td>たい焼き</td><td><strong>インスタンス</strong></td><td>実物。何個でも作れて、1つ食べてもほかは減らない</td></tr>
+      <tr><td>あんこ・カスタード</td><td>フィールド（<code>name</code>・<code>hp</code>）</td><td>形は同じでも、中身は1つずつ違う</td></tr>
+    </tbody>
+  </table></div>
+  <div class="hdemo">
+    <h4>👆 やってみよう：設計図から、勇者を作る</h4>
+    <div class="two wide-r"><div class="codebox"><div>class Hero {</div><div>    String name;</div><div>    int hp = 100;</div><div>    void damage(int n) {</div><div>        hp = hp - n;</div><div>    }</div><div>}</div></div>
+    <div><label for="hn">名前</label> <input type="text" id="hn" value="ミナト" maxlength="8" size="10"><div class="btns"><button type="button" id="hnew">new Hero() で作る</button><button type="button" id="hclr" class="sub">最初から</button></div><p class="say" id="hsay"></p></div></div>
+    <div class="heroes" id="hs"></div>
+  </div>
+  <p>1人にダメージをあたえても、<strong>ほかの勇者の HP は減りません</strong>。設計図は1つでも、実物は1人ずつ別だからです。</p>
+
+  <p>ここからは、箱にまとめると使える<strong>3つの便利なワザ</strong>です。本では第II部の後半で、くわしく出てきます。</p>
+  <h4>ワザ1. カプセル化 ― 中身はかくして、ボタンだけ見せる</h4>
+  <figure class="illust">
+    <img src="img/java-book/vending.webp" alt="自動販売機のボタンを学生が押している。横から見ると、中に歯車や配線などの複雑な機械があるイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>使う人に見せるのは、ボタンだけ。複雑な機械は箱の中</figcaption>
+  </figure>
+  <p>自動販売機の中の機械を知らなくても、ボタンを押せばジュースが買えます。そして、<strong>外から勝手に中の機械をさわれない</strong>から、こわれにくい。プログラムでも、大事な変数を <code>private</code> でかくして、<strong>決まった入口（メソッド）からだけ</strong>変えられるようにします。</p>
+  <div class="code-frame"><span class="code-name">hp を守る</span><pre><code>class Hero {
+    private int hp = 100;          // 外から直接さわれない
+
+    void damage(int n) {           // 入口はここだけ
+        if (n &lt; 0) return;         // おかしな値は受け取らない
+        hp = Math.max(0, hp - n);  // 0 より下にはならない
+    }
+}</code></pre></div>
+  <p>外から <code>h.hp = -999;</code> と書くと、動かす前に <code>javac</code> が「<strong>hpはHeroでprivateアクセスされます</strong>」というエラーで止めてくれます。「HP がマイナスになるバグ」が起きた時も、調べる場所は <code>damage</code> だけです。</p>
+
+  <h4>ワザ2. 継承 ― 共通の部分は、1回だけ書く</h4>
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="上に共通の設計図Chara。名前とこうげきを持つ。下のHero、Wizard、Slimeはそれを引きつぎ、違う所だけを足す" font-size="14">
+      <defs><marker id="oo2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="230" y="16" width="300" height="90" rx="10" class="dg-main"/><text x="380" y="42" text-anchor="middle" font-weight="700" font-size="15" class="dg-ink">Chara（共通の設計図）</text><text x="380" y="68" text-anchor="middle" class="dg-ink">名前 name</text><text x="380" y="90" text-anchor="middle" class="dg-ink">▶ こうげき attack()</text>
+      <path d="M130 176V140H372V110" class="dg-line" stroke-width="2" marker-end="url(#oo2)"/><path d="M380 176V110" class="dg-line" stroke-width="2" marker-end="url(#oo2)"/><path d="M630 176V140H388V110" class="dg-line" stroke-width="2" marker-end="url(#oo2)"/>
+      <rect x="318" y="128" width="124" height="26" rx="13" class="dg-chip"/><text x="380" y="146" text-anchor="middle" font-size="13" class="dg-chip-text">extends</text>
+      <rect x="30" y="180" width="200" height="84" rx="10" fill="#2563eb" fill-opacity=".13" stroke="#2563eb" stroke-width="2"/><text x="130" y="208" text-anchor="middle" font-weight="700" class="dg-ink">🧑‍🦱 Hero</text><text x="130" y="230" text-anchor="middle" font-size="13" class="dg-quiet">Chara の全部 ＋</text><text x="130" y="251" text-anchor="middle" font-size="13" class="dg-ink">▶ 剣をふる（書きかえ）</text><rect x="280" y="180" width="200" height="84" rx="10" fill="#16a34a" fill-opacity=".13" stroke="#16a34a" stroke-width="2"/><text x="380" y="208" text-anchor="middle" font-weight="700" class="dg-ink">🧙 Wizard</text><text x="380" y="230" text-anchor="middle" font-size="13" class="dg-quiet">Chara の全部 ＋</text><text x="380" y="251" text-anchor="middle" font-size="13" class="dg-ink">▶ 火の玉（書きかえ）</text><rect x="530" y="180" width="200" height="84" rx="10" fill="#ea580c" fill-opacity=".13" stroke="#ea580c" stroke-width="2"/><text x="630" y="208" text-anchor="middle" font-weight="700" class="dg-ink">💧 Slime</text><text x="630" y="230" text-anchor="middle" font-size="13" class="dg-quiet">Chara の全部 ＋</text><text x="630" y="251" text-anchor="middle" font-size="13" class="dg-ink">足すものなし（そのまま）</text>
+      <text x="380" y="290" text-anchor="middle" font-size="13" class="dg-quiet">「名前」を 20 文字までに変えたい時、直すのは Chara の1か所だけ</text>
+    </svg>
+    <figcaption>矢印は「〜を引きつぐ」。同じことを3回書かなくていい</figcaption>
+  </figure>
+
+  <h4>ワザ3. 多態性 ― 命令は1つ、動きはそれぞれ</h4>
+  <figure class="illust">
+    <img src="img/java-book/attack.webp" alt="1つの青いボタンから3本の線がのび、剣士は剣をつき出し、魔法使いは火の玉を出し、弓使いは矢を放っているイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>押すボタンは1つ。動きは、受け取った人が決める</figcaption>
+  </figure>
+  <div class="hdemo">
+    <h4>👆 やってみよう：全員に、同じ命令を出す</h4>
+    <div class="party" id="pt"></div>
+    <div class="btns"><button type="button" id="ptg">for (Chara c : party) c.attack();</button></div>
+    <p class="say" id="pts"></p>
+  </div>
+  <p>命令を出す側は「<strong>こうげき！</strong>」と言うだけ。だれがどう動くかは、受け取った側が知っています。だから、弓使いをあとから足しても、<strong>命令を出す側のコードは1文字も変えなくていい</strong>のです。</p>
+  <details class="yodan"><summary>🔍 Java で確かめる：Party.java と実行結果</summary>
+  <div class="code-frame"><span class="code-name">Party.java</span><pre><code>class Chara {                     // 共通の設計図
+    String name;
+    Chara(String name) { this.name = name; }
+    void attack() { System.out.println(name + " のこうげき！"); }
+}
+class Hero extends Chara {        // Chara を引きつぐ
+    Hero(String name) { super(name); }
+    void attack() { System.out.println(name + " は剣をふった！"); }
+}
+class Wizard extends Chara {
+    Wizard(String name) { super(name); }
+    void attack() { System.out.println(name + " は火の玉をとばした！"); }
+}
+class Slime extends Chara {       // attack() を書いていない
+    Slime(String name) { super(name); }
 }
 
-Hero h1 = new Hero(); // 設計図から、勇者を1人「作る」</code></pre></div>
-  <p>プログラムが何万行にもなった時、全部をバラバラの命令として管理するのは無理です。「モノ」ごとにまとめると、<strong>どこに何が書いてあるか分かり、チームで分担でき、直す時も一部だけ直せばよく</strong>なります。本では、なぜこの考え方が生まれたのか、「継承」「多態性」「カプセル化」が何を楽にするのかを、順番に説明しています。</p>
+public class Party {
+    public static void main(String[] args) {
+        Chara[] party = { new Hero("ミナト"), new Wizard("アサカ"), new Slime("スライム") };
+        for (Chara c : party) c.attack();   // 命令は1種類だけ
+    }
+}</code></pre></div>
+  <div class="code-frame"><span class="code-name">実行結果（javac Party.java → java Party）</span><pre><code>ミナト は剣をふった！
+アサカ は火の玉をとばした！
+スライム のこうげき！</code></pre></div>
+  <p>Slime には <code>attack()</code> を書いていないので、Chara から引きついだ「こうげき！」がそのまま使われました。</p>
+  </details>
+  <p class="note"><strong>Web ページの部品も、オブジェクトです。</strong>JavaScript の <code>document.querySelector("button")</code> で取ってきたボタンは、<code>textContent</code>（文字）や <code>disabled</code>（押せるか）という情報と、<code>click()</code> や <code>focus()</code> という動きを持った「箱」です。</p>
 
   <h3 id="heap">④ ヒープ領域 ― <code>new</code> した時、メモリの中で何が起きている？</h3>
   <p><a href="pc-basics.html#regions">コンピューターの根っこ</a>の資料で、プログラムのメモリには<strong>スタック</strong>と<strong>ヒープ</strong>がある、という話をしました。Java では、<code>new</code> で作ったインスタンスは<strong>ヒープ</strong>に置かれます。そして変数に入っているのは、インスタンスそのものではなく、<strong>「どのインスタンスか」を指し示す情報（参照）</strong>です。図にすると、矢印のようなものです。</p>
@@ -145,32 +254,14 @@ public class Main {
 true
 a: 100</code></pre></div>
   <p><code>h2</code> の HP を 0 にしただけなのに、<strong><code>h1</code> の HP まで 0</strong> になりました。理由はこうです。</p>
-  <figure>
-    <svg viewBox="0 0 760 270" role="img" aria-label="スタックの変数 h1 と h2 から、ヒープにいる同じ1人の勇者へ矢印が伸びている。int の a と b は、それぞれ自分の箱に数字が入っている" font-size="14">
-      <defs><marker id="jb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
-      <rect x="20" y="16" width="300" height="238" rx="12" class="dg-zone"/><text x="38" y="42" font-size="15" font-weight="600" class="dg-ink">スタック（変数の置き場所）</text>
-      <rect x="420" y="16" width="320" height="238" rx="12" class="dg-zone"/><text x="438" y="42" font-size="15" font-weight="600" class="dg-ink">ヒープ（new で作った物）</text>
-      <text x="52" y="86" font-weight="600" class="dg-ink">h1</text><rect x="90" y="62" width="120" height="36" rx="6" class="dg-box"/><circle cx="150" cy="80" r="5" class="dg-head"/>
-      <text x="52" y="132" font-weight="600" class="dg-ink">h2</text><rect x="90" y="108" width="120" height="36" rx="6" class="dg-box"/><circle cx="150" cy="126" r="5" class="dg-head"/>
-      <text x="52" y="186" font-weight="600" class="dg-ink">a</text><rect x="90" y="162" width="120" height="36" rx="6" class="dg-box"/><text x="150" y="186" text-anchor="middle" class="dg-ink">100</text>
-      <text x="52" y="230" font-weight="600" class="dg-ink">b</text><rect x="90" y="206" width="120" height="36" rx="6" class="dg-box"/><text x="150" y="230" text-anchor="middle" class="dg-ink">0</text>
-      <path d="M150 80H400L470 94" fill="none" class="dg-line" marker-end="url(#jb1)"/><path d="M150 126H400L470 116" fill="none" class="dg-line" marker-end="url(#jb1)"/>
-      <rect x="474" y="64" width="216" height="96" rx="10" class="dg-main"/>
-      <text x="494" y="90" font-weight="600" class="dg-ink">Hero（1人だけ）</text><text x="494" y="116" class="dg-ink">name = "ミナト"</text><text x="494" y="140" class="dg-ink">hp = 0</text>
-      <text x="582" y="196" text-anchor="middle" font-size="13" class="dg-quiet">h2 から hp を 0 にすると、</text><text x="582" y="216" text-anchor="middle" font-size="13" class="dg-quiet">h1 から見ても 0 になる</text>
-      <text x="222" y="186" font-size="13" class="dg-quiet">数字そのもの</text><text x="222" y="230" font-size="13" class="dg-quiet">別々の箱</text>
-    </svg>
-    <figcaption><code>Hero h2 = h1;</code> でコピーされるのは矢印だけ。<code>int</code> は数字そのものがコピーされる</figcaption>
-  </figure>
-  <div class="table-wrap"><table>
-    <thead><tr><th>場所</th><th>入っているもの</th></tr></thead>
-    <tbody>
-      <tr><td>スタック：変数 <code>h1</code></td><td>「ヒープにいる、この勇者」を指す<strong>矢印（参照）</strong></td></tr>
-      <tr><td>スタック：変数 <code>h2</code></td><td><code>h1</code> と<strong>同じ勇者</strong>を指す矢印（矢印をコピーしただけ）</td></tr>
-      <tr><td>ヒープ</td><td>勇者の実物（名前「ミナト」、HP）。<strong>1人しかいない</strong></td></tr>
-      <tr><td>スタック：変数 <code>a</code>・<code>b</code></td><td><code>int</code> は<strong>値そのもの</strong>が入っている。<code>b = a</code> で別々の 100 になる</td></tr>
-    </tbody>
-  </table></div>
+  <div class="hdemo">
+    <h4>👆 やってみよう：1行ずつ動かして、矢印の行き先を見る</h4>
+    <div class="btns" id="rm" style="margin:0 0 12px"><button type="button" data-m="0">h2 = h1（コピーしたつもり）</button><button type="button" data-m="1">h2 = new Hero()（もう1人作る）</button></div>
+    <div class="codebox" id="rc"></div>
+    <div style="overflow-x:auto;margin-top:12px"><svg viewBox="0 0 760 290" style="max-width:760px;min-width:560px" role="img" aria-label="スタックの変数から、ヒープの勇者へ伸びる矢印" font-size="15" id="rs"></svg></div>
+    <p class="say" id="rt"></p>
+    <div class="btns"><button type="button" id="rn">次の行へ</button><button type="button" id="rb" class="sub">1つ戻る</button><button type="button" id="rr" class="sub">最初から</button></div>
+  </div>
   <p><code>Hero h2 = h1;</code> は、勇者を2人に増やしたのではなく、<strong>同じ1人の勇者を指す「矢印」を2本にした</strong>だけです。だから <code>h1 == h2</code> も <code>true</code>（同じ勇者を指している）。<a href="bootstrap.html#docs">Bootstrap の資料の復習</a>で出てきた「<code>==</code> と <code>equals</code> の違い」も、まさにこの話です。<code>==</code> は「同じ物を指しているか」を比べています。</p>
   <p class="note">JavaScript でも同じことが起きます。<code>const b = a;</code> でオブジェクトや配列を「コピー」したつもりが、片方を変えたらもう片方も変わった――というのは、Web を作っていてもよくハマるポイントです。</p>
   <p>ヒープには限りがあります。インスタンスを作って、ずっと持ち続けるとどうなるでしょう。Java が使えるヒープを 64MB に絞って、配列をリストに追加し続けてみました。</p>
@@ -222,7 +313,7 @@ True</code></pre></div>
 
   <h2 id="think">考えてみよう</h2>
   <ul>
-    <li>上の <code>Main.java</code> で、<code>h1</code> と <code>h2</code> を<strong>別々の勇者</strong>にしたい時は、どう書けばいい？（ヒント：<code>new</code> は何回必要？）</li>
+    <li>上の <code>Main.java</code> を、<code>h1</code> と <code>h2</code> が<strong>別々の勇者</strong>になるように書きかえて、実行してみよう。<code>h1 == h2</code> の結果はどうなる？</li>
     <li>自分がよく遊ぶゲームを、「モノ（クラス）」に分けてみよう。それぞれ、どんな情報（名前・HP など）と、どんな動き（攻撃する など）を持っている？</li>
   </ul>
 
@@ -238,5 +329,45 @@ True</code></pre></div>
 </main>
 <aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
 </div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // 勇者を作る
+  var H = [], say = '名前を決めて「new Hero() で作る」を押してみよう。';
+  function hero() {
+    $('hs').innerHTML = H.map(function (h, i) { return '<div class="' + (h.hp > 0 ? '' : 'down') + '"><div class="face">' + (h.hp > 0 ? '🧑‍🦱' : '😵') + '</div><b>' + esc(h.n) + '</b>hp = ' + h.hp + '<div class="hpbar"><i class="' + (h.hp < 40 ? 'low' : '') + '" style="width:' + Math.max(0, h.hp) + '%"></i></div><button type="button" data-i="' + i + '"' + (h.hp > 0 ? '' : ' disabled') + '>damage(30)</button></div>'; }).join('') || '<div class="none">まだ設計図だけ。勇者は、1人もいない</div>';
+    $('hsay').innerHTML = say; $('hnew').disabled = H.length > 7;
+  }
+  $('hnew').onclick = function () { var n = $('hn').value.trim() || '名なし'; H.push({ n: n, hp: 100 }); say = '同じ設計図から、<strong>' + H.length + ' 人目</strong>の「' + esc(n) + '」ができた。名前を変えて、もう1人作ってみよう。'; hero(); };
+  $('hclr').onclick = function () { H = []; say = '勇者はいなくなった。でも、設計図は残っている。'; hero(); };
+  $('hs').onclick = function (e) { var i = e.target.dataset.i; if (i === undefined) return; H[i].hp -= 30; say = '減ったのは「' + esc(H[i].n) + '」の hp だけ。' + (H[i].hp < 0 ? '<strong>あれ、hp がマイナス？</strong> この設計図には、止めるしくみがない。直し方は、下の「ワザ1」で。' : ''); hero(); var b = $('hs').querySelector('[data-i="' + i + '"]'); if (b && !b.disabled) b.focus(); };
+  hero();
+  // 全員に同じ命令
+  var P = [['🧑‍🦱', 'ミナト', 'Hero', '🗡️ 剣をふった！'], ['🧙', 'アサカ', 'Wizard', '🔥 火の玉をとばした！'], ['💧', 'スライム', 'Slime', '💥 こうげき！']], pg = -1, pt = null;
+  function party() { $('pt').innerHTML = P.map(function (p, i) { return '<div class="' + (i === pg ? 'go' : '') + '"><div class="face">' + p[0] + '</div>' + p[1] + '<br><code>' + p[2] + '</code><p class="act">' + (i <= pg ? p[3] : '') + '</p></div>'; }).join(''); $('pts').innerHTML = pg < 0 ? '命令は <strong>attack()</strong> の1種類だけ。押すと、だれが何をする？' : pg < 2 ? P[pg][1] + ' が attack() を受け取った…' : '同じ命令なのに、<strong>動きは3人とも違った</strong>。これが「多態性」（いろいろな形になる、という意味）。'; }
+  $('ptg').onclick = function () { if (pt) return; pg = -1; $('ptg').disabled = true; pt = setInterval(function () { pg++; party(); if (pg > 1) { clearInterval(pt); pt = null; $('ptg').disabled = false; } }, 650); }; party();
+  // 参照：矢印の行き先
+  var m = 0, s = 0;
+  var L = function () { return ['Hero h1 = new Hero();', 'h1.name = "ミナト"; h1.hp = 100;', m ? 'Hero h2 = new Hero();' : 'Hero h2 = h1;', 'h2.hp = 0;', 'int a = 100;', 'int b = a;', 'b = 0;']; };
+  var T = function () { return ['「次の行へ」を押してスタート。', 'ヒープに勇者が1人できた。h1 に入ったのは、勇者そのものではなく<strong>「どこにいるか」の矢印</strong>。', '矢印の先の勇者に、名前と HP を書きこんだ。', m ? 'new がもう1回。ヒープに<strong>2人目</strong>ができて、h2 はそちらを指す。' : 'コピーされたのは<strong>矢印だけ</strong>。勇者は1人のまま、矢印が2本になった。', m ? 'h2 の先の勇者だけが 0 になった。<strong>h1 の勇者は 100 のまま</strong>。' : 'h2 の先の勇者を 0 にした。<strong>h1 から見ても、同じ勇者なので 0</strong>！', 'int は矢印ではなく、<strong>数字そのもの</strong>が箱に入る。', '数字がコピーされて、別々の 100 になった。', 'b を 0 にしても、<strong>a は 100 のまま</strong>。']; };
+  function ref() {
+    $('rm').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.m === m); });
+    $('rc').innerHTML = L().map(function (c, i) { return '<div class="' + (i === s - 1 ? 'now' : '') + '">' + esc(c) + '</div>'; }).join('');
+    var box = function (y, n, on, v) { return '<text x="48" y="' + (y + 25) + '" font-weight="700" class="dg-ink" opacity="' + (on ? 1 : .3) + '">' + n + '</text><rect x="84" y="' + y + '" width="120" height="38" rx="6" class="dg-box"' + (on ? '' : ' stroke-dasharray="4 4"') + '/>' + (on ? v : ''); };
+    var dot = function (y, c) { return '<circle cx="144" cy="' + (y + 19) + '" r="6" fill="' + c + '"/>'; }, num = function (y, v) { return '<text x="144" y="' + (y + 25) + '" text-anchor="middle" class="dg-ink">' + v + '</text>'; };
+    var arrow = function (y1, y2, c, id) { return '<path d="M144 ' + y1 + 'H380L456 ' + y2 + '" fill="none" stroke="' + c + '" stroke-width="3" marker-end="url(#' + id + ')"/>'; };
+    var man = function (y, n, hp, c) { return '<rect x="462" y="' + y + '" width="250" height="82" rx="12" fill="' + c + '" fill-opacity=".14" stroke="' + c + '" stroke-width="2"/><text x="496" y="' + (y + 53) + '" text-anchor="middle" font-size="34">' + (hp === 0 && s > 3 ? '😵' : '🧑‍🦱') + '</text><text x="534" y="' + (y + 35) + '" class="dg-ink">name = ' + n + '</text><text x="534" y="' + (y + 62) + '" font-weight="700" class="dg-ink">hp = ' + hp + '</text>'; };
+    var mk = function (id, c) { return '<marker id="' + id + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="' + c + '"/></marker>'; };
+    var B = '#2563eb', O = '#ea580c';
+    $('rs').innerHTML = '<defs>' + mk('ra', B) + mk('rb2', O) + '</defs><rect x="20" y="8" width="300" height="272" rx="12" class="dg-zone"/><text x="38" y="34" font-weight="700" class="dg-ink">スタック（変数の置き場所）</text><rect x="430" y="8" width="310" height="272" rx="12" class="dg-zone"/><text x="448" y="34" font-weight="700" class="dg-ink">ヒープ（new で作った物）</text>'
+      + box(50, 'h1', s > 0, dot(50, B)) + box(98, 'h2', s > 2, dot(98, O)) + box(170, 'a', s > 4, num(170, 100)) + box(218, 'b', s > 5, num(218, s > 6 ? 0 : 100))
+      + (s > 0 ? man(48, s > 1 ? '"ミナト"' : 'null', s > 3 && !m ? 0 : s > 1 ? 100 : 0, B) + arrow(69, 80, B, 'ra') : '') + (s > 2 ? (m ? man(160, 'null', 0, O) + arrow(117, 196, O, 'rb2') : arrow(117, 108, O, 'rb2')) : '');
+    $('rt').innerHTML = T()[s]; $('rn').disabled = s > 6; $('rb').disabled = !s;
+  }
+  $('rn').onclick = function () { s++; ref(); }; $('rb').onclick = function () { s--; ref(); }; $('rr').onclick = function () { s = 0; ref(); };
+  $('rm').onclick = function (e) { if (e.target.dataset.m) { m = +e.target.dataset.m; s = 0; ref(); } }; ref();
+})();
+</script>
 </body>
 </html>
