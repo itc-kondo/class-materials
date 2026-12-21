@@ -22,13 +22,6 @@
     .map li { margin: 0; } .map a { display: grid; grid-template-columns: 40px 1fr; column-gap: 10px; align-items: center; height: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; line-height: 1.5; }
     .map a:hover { border-color: var(--link); text-decoration: none; } .map i { font-style: normal; font-size: 28px; text-align: center; }
     .map b { display: block; color: var(--text-strong); font-size: 14.5px; } .map span span { display: block; color: var(--muted); font-size: 12.5px; }
-    .bits8 { display: grid; grid-template-columns: repeat(8, minmax(0, 46px)); gap: 6px; }
-    .bits8 span { text-align: center; font: 12px/1.6 ui-monospace, monospace; color: var(--muted); }
-    .hdemo .bits8 button.bit { width: 100%; }
-    .reads { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
-    .reads div { border: 1px solid var(--line); border-radius: 10px; padding: 10px; text-align: center; font-size: 13px; }
-    .reads b { display: flex; align-items: center; justify-content: center; height: 58px; font-size: 32px; color: var(--text-strong); } .reads b.no { font-size: 14px; color: var(--muted); font-weight: 400; }
-    .reads .lamp { width: 58px; border-radius: 8px; border: 1px solid var(--muted); margin: 0 auto; }
     .chars { display: grid; gap: 10px; margin: 14px 0 0; } .chars > div { display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center; }
     .chars .ch { font-size: 28px; font-weight: 700; text-align: center; border: 2px solid var(--accent); border-radius: 8px; line-height: 46px; height: 50px; white-space: pre; }
     .chars .by { display: inline-block; margin: 2px 6px 2px 0; padding: 3px 8px; border-radius: 6px; background: var(--info-bg); font: 13.5px/1.5 ui-monospace, monospace; } .chars .by b { margin-right: 8px; }
@@ -46,7 +39,7 @@
     .hbox { display: inline-block; min-height: 34px; padding: 5px 12px; border-radius: 6px; background: #ffedd5; border: 2px solid #ea580c; color: #1f2937; font: 13.5px/1.6 ui-monospace, monospace; } .none { color: var(--muted); }
     .tower { height: 236px; width: 190px; margin: 0 auto; border: 2px solid var(--muted); border-top: 3px dashed #dc2626; border-radius: 0 0 10px 10px; display: flex; flex-direction: column-reverse; padding: 3px; gap: 2px; } .tower i { height: 12px; border-radius: 6px; background: #60a5fa; border: 1px solid #1d4ed8; } .tower.over i:last-child { background: #dc2626; border-color: #991b1b; transform: rotate(-9deg) translate(16px, -8px); }
     .shelf { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .shelf div { height: 62px; border: 2px dashed var(--line); border-radius: 8px; display: grid; place-content: center; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--muted); } .shelf .hold { background: #ffedd5; border: 2px solid #ea580c; color: #1f2937; font-weight: 700; } .shelf .lost { background: #d1d5db; border: 2px solid #6b7280; color: #1f2937; }
-    @media (max-width: 760px) { .lock { grid-template-columns: repeat(4, 1fr); } .opg { grid-template-columns: 3.2em repeat(8, minmax(0, 1fr)) 2em; gap: 3px; font-size: 12px; } .meter, .bits8 { gap: 3px; } .hdemo .bits8 button.bit { padding: 0; } .reads b { font-size: 26px; } }
+    @media (max-width: 760px) { .lock { grid-template-columns: repeat(4, 1fr); } .opg { grid-template-columns: 3.2em repeat(8, minmax(0, 1fr)) 2em; gap: 3px; font-size: 12px; } .meter { gap: 3px; } }
   </style>
 </head>
 <body>
@@ -89,14 +82,7 @@
   <!-- ===================================================== -->
   <h2 id="bit">1. すべては「ビット」― 0 か 1 か</h2>
   <p>部屋の電気は、<strong>ついている</strong>か<strong>消えている</strong>かの2つだけ。コンピューターも同じで、電圧が<strong>高い＝1、低い＝0</strong> の2つだけを使います。この1けたが<strong>ビット（bit）</strong>、8つ並べると<strong>1バイト（byte）</strong>です。</p>
-  <div class="hdemo">
-    <h4>👆 やってみよう：8つのスイッチを押して、下の3つがどう変わるか見る</h4>
-    <div class="bits8" id="s8"></div>
-    <div class="reads"><div>数として読むと<b id="s8n"></b></div><div>文字として読むと<b id="s8c"></b></div><div>明るさとして読むと<b class="lamp" id="s8l"></b></div></div>
-    <div class="btns"><button type="button" class="sub" data-s8="65">65 にする</button><button type="button" class="sub" data-s8="97">97 にする</button><button type="button" class="sub" data-s8="0">全部 OFF</button><button type="button" class="sub" data-s8="255">全部 ON</button></div>
-  </div>
-  <p>同じ <code>01000001</code> が、<strong>数なら 65、文字なら A、明るさなら暗い灰色</strong>になりました。ビットそのものに意味はなく、<strong>「何として読むか」を人が決めている</strong>のです。</p>
-  <p>スイッチが8つあると、組み合わせは 2×2×2×2×2×2×2×2 ＝ <strong>256 通り</strong>（0〜255）。もっと大きいものは、バイトをたくさん並べて表します。</p>
+  <p>8つ並べると、0 と 1 の組み合わせは <strong>256 通り</strong>（0〜255）。もっと大きいものは、バイトをたくさん並べて表します。</p>
   <figure>
     <svg viewBox="0 0 760 190" role="img" aria-label="1ビットを8つで1バイト。約1000倍ごとにキロバイト、メガバイト、ギガバイト" font-size="14">
       <defs><marker id="u1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
@@ -573,15 +559,6 @@ int main(void) {
     var each = function (sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); };
     var esc = function (s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
     var b8 = function (v) { return ('0000000' + v.toString(2)).slice(-8); };
-    // 8つのスイッチ
-    var sv = 65;
-    $('s8').innerHTML = [0,1,2,3,4,5,6,7].map(function (i) { return '<button type="button" class="bit" data-i="' + i + '"></button>'; }).join('') + [128,64,32,16,8,4,2,1].map(function (w) { return '<span>' + w + '</span>'; }).join('');
-    function S8() {
-      each('#s8 button', function (b, i) { var on = !!(sv & (128 >> i)); b.textContent = on ? 1 : 0; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', (128 >> i) + ' の位'); });
-      $('s8n').textContent = sv; var ok = sv > 32 && sv < 127; $('s8c').textContent = ok ? String.fromCharCode(sv) : '見える文字なし'; $('s8c').className = ok ? '' : 'no'; $('s8l').style.background = 'rgb(' + sv + ',' + sv + ',' + sv + ')';
-    }
-    $('s8').onclick = function (e) { var i = e.target.dataset.i; if (i !== undefined) { sv ^= 128 >> i; S8(); } };
-    each('[data-s8]', function (b) { b.onclick = function () { sv = +b.dataset.s8; S8(); }; }); S8();
     // 文字 → ビット
     function TX() {
       $('txo').innerHTML = Array.from($('tx').value).map(function (c) {
