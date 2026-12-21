@@ -38,7 +38,7 @@ function isUpTo(depth) {
 }
 
 // ----- ★8 どこのデータを読む？ -----
-const DATA_URL = "data/observation.json";   // ★8 先生の保存データ → いまの地球のデータ
+const DATA_URL = "data/observation.json";   // ★8 近藤の保存データ → いまの地球のデータ
 
 
 

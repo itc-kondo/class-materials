@@ -35,10 +35,10 @@
   <p class="article-dates"><span>投稿日 2026年12月21日</span></p>
 
   <p class="note"><strong>課題① <a href="bootstrap.html#task">bootstrap-spot</a> が終わった人向けの、課題②です。</strong>今度のページは、開くたびに<strong>地球から届いた本物のデータ</strong>で中身が変わります。<br>
-  先生が作ったスターターの<strong>★の行を、1行ずつ直すだけ</strong>で完成します。</p>
+  近藤が作ったスターターの<strong>★の行を、1行ずつ直すだけ</strong>で完成します。</p>
 
   <h2 id="start">1. <code>=</code> を1文字足すと、地震は何件増える？</h2>
-  <p>アメリカ地質調査所（USGS）は、世界で起きた地震のデータを公開しています。先生が2026年12月21日に取った時は、30日間で <strong>499件</strong>（マグニチュード4.5以上）ありました。</p>
+  <p>アメリカ地質調査所（USGS）は、世界で起きた地震のデータを公開しています。近藤が2026年12月21日に取った時は、30日間で <strong>499件</strong>（マグニチュード4.5以上）ありました。</p>
   <p>この中から「震源の深さが 10km <strong>未満</strong>」の地震を数えます。次に、<code>&lt;</code> を <code>&lt;=</code> に変えて「10km <strong>以下</strong>」を数えます。変えるのは1文字だけ。<strong>何件増えるか、予想してから押してください。</strong></p>
   <div class="hdemo">
     <h4>👆 やってみよう：<code>=</code> を1文字足す</h4>
@@ -64,7 +64,7 @@
       <tr><td>4・5</td><td>JSON から、件数と大きさを取り出す</td><td><code>script.js</code></td></tr>
       <tr><td>6</td><td>点を、地球の形に広げる</td><td><code>script.js</code></td></tr>
       <tr><td>7</td><td>1文字の謎</td><td><code>script.js</code></td></tr>
-      <tr><td>8</td><td>先生のデータから、<strong>いまの地球のデータ</strong>へ</td><td><code>script.js</code></td></tr>
+      <tr><td>8</td><td>近藤のデータから、<strong>いまの地球のデータ</strong>へ</td><td><code>script.js</code></td></tr>
       <tr><td>9</td><td>気になったことを1つ調べて、文章で書く</td><td><code>index.html</code></td></tr>
     </tbody>
   </table></div>
@@ -81,7 +81,7 @@
 ├── script.js      ← ★4・5・6・7・8
 ├── style.css
 ├── check.js       ← ★の答え合わせ（さわらない）
-└── data/          ← 先生が保存した、地震のデータ</code></pre></div>
+└── data/          ← 近藤が保存した、地震のデータ</code></pre></div>
   <p>コードを直す前に、<code>README.md</code> の「予想：」のあとに、自分の予想を1文ずつ書きます。<strong>はずれても減点しません。</strong>書けたら GitHub に新しいリポジトリ <code>bootstrap-earth</code>（Public・中身は空）を作って、最初のコミットをします。</p>
   <div class="code-frame"><span class="code-name">VS Code のターミナル（「自分のユーザー名」は書きかえる）</span><pre><code>git init
 git remote add origin https://github.com/自分のユーザー名/bootstrap-earth.git
@@ -186,7 +186,7 @@ return depth &lt;_ LIMIT;      // ★7 以下</code></pre></div>
   <p>なぜ 10km ちょうどの地震が、こんなに多いのでしょう？　もう一度、予想してから<a href="#answer">答え合わせ</a>へ。</p>
 
   <h2 id="step6">8. STEP 6：いま、この瞬間の地球につなぐ（★8）</h2>
-  <p>ここまでは、先生が保存した12月21日のデータでした。<strong>1行変えるだけで、いまの地球のデータに切りかわります。</strong><code>"data/observation.json"</code> の中身を、次の URL に置きかえてください。両はしの <code>" "</code> は残します。</p>
+  <p>ここまでは、近藤が保存した12月21日のデータでした。<strong>1行変えるだけで、いまの地球のデータに切りかわります。</strong><code>"data/observation.json"</code> の中身を、次の URL に置きかえてください。両はしの <code>" "</code> は残します。</p>
   <div class="code-frame"><span class="code-name">この URL をコピー</span><pre><code>https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson</code></pre></div>
   <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
   <div class="code-frame"><span class="code-name">答え</span><pre><code>const DATA_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson";</code></pre></div>
@@ -264,7 +264,7 @@ git push -u origin main</code></pre></div>
     <li><strong>色を変える</strong>（★）：<code>style.css</code> の <code>#ffb84d</code>（点の色）と <code>#071521</code>（背景）を変える</li>
     <li><strong>見る地震を変える</strong>（★）：★8の URL の <code>4.5_month</code> を <code>2.5_week</code>（M2.5以上・7日間）に変える。点の数や場所は、どう変わる？</li>
     <li><strong>大きい地震の点を大きくする</strong>（★★）：<code>drawMap</code> の <code>r="1.2"</code> を、<code>getMag(q)</code> を使った式に変える</li>
-    <li><strong>深さをつまみで変える</strong>（★★★）：Bootstrap の <a href="https://getbootstrap.com/docs/5.3/forms/range/">Range</a> を使う。完成形は<a href="demo/earth-sample/" target="_blank" rel="noopener">先生の発展見本</a>で見られる（地下をのぞく図や、点を押すと開く小窓もあります）</li>
+    <li><strong>深さをつまみで変える</strong>（★★★）：Bootstrap の <a href="https://getbootstrap.com/docs/5.3/forms/range/">Range</a> を使う。完成形は<a href="demo/earth-sample/" target="_blank" rel="noopener">近藤の発展見本</a>で見られる（地下をのぞく図や、点を押すと開く小窓もあります）</li>
   </ol>
 
   <h2 id="trouble">12. うまくいかない時は</h2>
