@@ -40,13 +40,21 @@
     light.position.set(2, 3, 4);
     scene.add(light);
 
-    // ⑥ 毎フレーム少しずつ回して撮り直す
-    function animate() {
-      cube.rotation.x += 0.01;
-      cube.rotation.y += 0.01;
+    // ⑥ 1コマごとに、経った時間に合わせて回して、撮り直す
+    function animate(time) {
+      const seconds = time / 1000;      // time はミリ秒。1000 で割って秒にする
+      cube.rotation.x = seconds * 0.6;  // 1秒に 0.6 ラジアン（約34度）
+      cube.rotation.y = seconds * 0.6;
       renderer.render(scene, camera);
     }
     renderer.setAnimationLoop(animate);
+
+    // ⑦ ウィンドウの大きさが変わったら、縦横比と描く大きさを直す
+    window.addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
   </script>
 </body>
 </html>

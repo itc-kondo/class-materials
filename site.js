@@ -5,6 +5,11 @@
   "use strict";
   var params = new URLSearchParams(location.search);
 
+  // 見出しに <iframe> のような文字があっても、タグではなく文字として目次に出す
+  function escapeHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   // ---------- 検索欄に今の検索語を入れておく ----------
   var q = (params.get("q") || "").trim();
   var searchInput = document.querySelector(".header-search input");
@@ -19,7 +24,7 @@
     var open = false;
     heads.forEach(function (h, i) {
       if (!h.id) h.id = "sec-" + (i + 1);
-      var item = '<a href="#' + h.id + '">' + h.textContent + "</a>";
+      var item = '<a href="#' + h.id + '">' + escapeHtml(h.textContent) + "</a>";
       if (h.tagName === "H2") {
         if (open) { html += "</ol></li>"; open = false; }
         html += "<li>" + item;
@@ -54,14 +59,16 @@
   // ---------- 記事ページ：URL をコピー ----------
   document.querySelectorAll("[data-copy]").forEach(function (b) {
     b.addEventListener("click", function () {
-      var done = function () {
+      var show = function (message) {
         var t = document.createElement("div");
         t.className = "copied";
-        t.textContent = "ページの URL をコピーしました";
+        t.textContent = message;
         document.body.appendChild(t);
         setTimeout(function () { t.remove(); }, 1800);
       };
-      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, done);
+      var ng = function () { show("コピーできませんでした。アドレスバーの URL をコピーしてください"); };
+      if (!navigator.clipboard) { ng(); return; }
+      navigator.clipboard.writeText(location.href).then(function () { show("ページの URL をコピーしました"); }, ng);
     });
   });
 
@@ -82,6 +89,15 @@
       c.hidden = !(okTab && okQ);
       if (!c.hidden) shown++;
     });
+    // タグの記事数は、押した時の検索結果と同じ数え方で出す
+    document.querySelectorAll(".rank a").forEach(function (a) {
+      var word = (new URL(a.href).searchParams.get("q") || "").toLowerCase();
+      var n = Array.prototype.filter.call(cards, function (c) { return c.textContent.toLowerCase().indexOf(word) !== -1; }).length;
+      a.querySelector(".tag-count").textContent = n + " 記事";
+    });
+    // 検索中・小話タブでは「この順番で」を出さない
+    var course = document.querySelector(".course");
+    if (course) course.hidden = !!q || tab === "column";
     var info = document.querySelector(".feed-info");
     if (info) info.textContent = q ? "「" + q + "」の検索結果 " + shown + " 件" : shown + " 件の記事";
     var empty = document.querySelector(".feed-empty");

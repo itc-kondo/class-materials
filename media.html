@@ -32,7 +32,7 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>外部メディアを利用する ― 地図・YouTube・SNS をページに埋め込んで、OGP でシェアを整えよう（課題 ch07）</h1></div>
   <ul class="tags"><li>HTML</li><li>iframe</li><li>Googleマップ</li><li>YouTube</li><li>OGP</li><li>Fork</li><li>課題</li></ul>
-  <p class="article-dates"><span>投稿日 2026年11月30日</span><span>更新日 2026年12月7日</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年11月30日</span><span>更新日 2026年12月21日</span></p>
 
   <p class="note">教科書 <strong>CHAPTER07「外部メディアを利用する」（p.269〜304）</strong>の内容です。<br>
   ① 外部メディアの<strong>埋め込み（iframe）</strong>ってなに？　② 【復習】ページを開いた時、<strong>裏側で何が起きている？</strong>（<strong>iframe の中身</strong>も）<br>
@@ -43,8 +43,8 @@
 
   <!-- ===================================================== -->
   <h2 id="what">1. 外部メディアの「埋め込み」ってなに？</h2>
-  <figure>
-    <img src="img/media/m1-window.webp" alt="子どもの家の窓から、遠くの地図の建物と映像の建物から届いた地図と動画が見えているイラスト" width="1280" height="721" loading="lazy">
+  <figure class="illust">
+    <img src="img/media/m1-window.webp" alt="1枚のブラウザの画面に窓が2つあいていて、左の窓に地図、右の窓に動画が見え、それぞれ別のサーバーとつながっているイラスト" width="1280" height="720" loading="lazy">
     <figcaption>埋め込みは、自分のページに開けた「窓」。窓の向こうに、よそのサービスの地図や動画が映る</figcaption>
   </figure>
   <p>お店や観光地のサイトには、よく <strong>Google マップ</strong>や <strong>YouTube の動画</strong>がのっています。あれは自分で地図や動画プレーヤーを作っているのではなく、<strong>Google や YouTube のページを、自分のページの中に「窓」として表示</strong>しています。この窓を作るタグが <strong><code>&lt;iframe&gt;</code>（アイフレーム）</strong>です。教科書 7-1 の完成見本（WCB CAFE の Contact ページ）も、地図・Instagram・X・YouTube がすべて「よそから借りてきた窓」です。</p>
@@ -105,7 +105,7 @@
 
   <!-- ===================================================== -->
   <h2 id="behind">2. 【復習】ページを開いた時、裏側で何が起きている？</h2>
-  <p>03-form で「<strong>HTTPS で URL にアクセスすると、サーバーが <code>index.html</code> を返してくれる</strong>」という話をしました。では、地図や動画を埋め込んだページを開くと、その後どうなっているのでしょう。<strong>見本ページ</strong>を例に、順番に追ってみます。</p>
+  <p>URL を開くと、<strong>まずサーバーが <code>index.html</code> を返してくれます</strong>（ここまでの流れは<a href="network.html#overview">「通信のしくみ」の全体図</a>）。では、地図や動画を埋め込んだページを開くと、その後どうなっているのでしょう。<strong>見本ページ</strong>を例に、順番に追ってみます。</p>
   <figure>
     <svg viewBox="0 0 760 420" role="img" aria-label="ブラウザが GitHub Pages から index.html と CSS を受け取り、HTML の中の iframe を見つけて、Google と YouTube にそれぞれ自分で取りに行く流れ" font-size="12.5">
       <defs>
@@ -143,20 +143,20 @@
 
       <text x="380" y="396" text-anchor="middle" font-size="12" class="dg-quiet">③〜⑤ を頼んでいるのは GitHub Pages ではなく「ブラウザ自身」。だから地図の通信は GitHub を通らない</text>
     </svg>
-    <figcaption>サーバーが返すのは index.html だけ。そこに書かれた URL を、ブラウザが1つずつ取りに行っている</figcaption>
+    <figcaption>最初に届くのは index.html。そこに書かれた URL を見つけて、続きを取りに行くのはブラウザ（実際には、いくつかを同時に取りに行く）</figcaption>
   </figure>
-  <p>見本ページを1回開いた時の通信を、先生の PC（Chrome・2026年12月7日）で実際に数えてみました。数は開くたびに少し変わります（何回か開くと 83〜89 件でした）。</p>
+  <p>見本ページを1回開いた時に開発ツールに並んだ行を、先生の PC（Chrome・2026年12月7日）で実際に数えてみました。数は開くたびに少し変わります（何回か開くと 83〜89 件でした）。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>通信の相手</th><th>回数</th><th>何を取ってきた？</th></tr></thead>
+    <thead><tr><th>相手</th><th>行の数</th><th>何を取ってきた？</th></tr></thead>
     <tbody>
       <tr><td><code>itc-kondo.github.io</code>（自分の GitHub Pages）</td><td>3</td><td><code>index.html</code>・<code>style.css</code>・背景画像 <code>cover.webp</code></td></tr>
-      <tr><td>Google マップ関係（<code>www.google.com</code>・<code>maps.googleapis.com</code>・<code>maps.gstatic.com</code>・<code>fonts.gstatic.com</code> など）</td><td>62</td><td>地図のページ（1回）、地図を動かすプログラム（JavaScript）、地図の絵やアイコン、文字のフォント。うち28件は、地図のプログラムがブラウザの中で作った小さな画像（<code>data:</code>）</td></tr>
+      <tr><td>Google マップ関係（<code>www.google.com</code>・<code>maps.googleapis.com</code>・<code>maps.gstatic.com</code>・<code>fonts.gstatic.com</code> など）</td><td>62</td><td>地図のページ（1回）、地図を動かすプログラム（JavaScript）、地図の絵やアイコン、文字のフォント。うち28件は、ファイルの中に埋めこまれた小さな画像（<code>data:</code>）で、<strong>通信はしていない</strong></td></tr>
       <tr><td>YouTube 関係（<code>www.youtube.com</code>・<code>i.ytimg.com</code>・<code>doubleclick.net</code> など）</td><td>18</td><td>プレーヤーのページ（1回）、プレーヤーのプログラム、サムネイル画像（<code>i.ytimg.com</code>）、広告関係（<code>doubleclick.net</code>）</td></tr>
-      <tr><td><strong>合計</strong></td><td><strong>83</strong></td><td>自分のサーバーとの通信は、たったの3件</td></tr>
+      <tr><td><strong>合計</strong></td><td><strong>83</strong></td><td><code>data:</code> の28件を引くと、別の URL から読みこむものは <strong>55件</strong>（保存済みのコピーが使われると、実際の通信はもっと少ない）。そのうち自分のサーバーは、たったの3件</td></tr>
 
     </tbody>
   </table></div>
-  <p class="note">自分で書いた HTML は1枚なのに、<strong>通信の9割以上はよその会社のサーバー</strong>とやりとりしています。地図を埋め込むと、地図の中身は「見に来た人のブラウザ」と Google の間で直接やりとりされます。</p>
+  <p class="note">自分で書いた HTML は1枚なのに、<strong>取ってきたものの9割以上は、よその会社のサーバー</strong>からです。地図を埋め込むと、地図の中身は「見に来た人のブラウザ」と Google の間で直接やりとりされます。</p>
   <p class="note warn">裏を返すと、<strong>埋め込みのあるページを開いた人のブラウザは、Google や YouTube と通信している</strong>ということです。YouTube の通信の中には広告関係のサーバー（<code>doubleclick.net</code>）もありました。7章で出てくる <strong>プライバシー強化モード（<code>youtube-nocookie.com</code>）</strong>や、<code>referrerpolicy</code>（「どのページから来たか」をどこまで教えるか）は、このためにあります。見本の <code>strict-origin-when-cross-origin</code> だと、Google に伝わるのは <code>https://itc-kondo.github.io/</code> までで、ページの細かい場所までは伝わりません。</p>
 
   <h3 id="devtools">やってみよう：開発ツールで通信を追いかける</h3>
@@ -171,7 +171,7 @@
   </ol>
   <details class="quiz">
     <summary>Q. ③で地図を Google に頼んでいるのは、GitHub Pages？ ブラウザ？</summary>
-    <p><strong>ブラウザ</strong>です。ネットワークタブの「イニシエーター（Initiator）」列を見ると、地図のリクエストを出したのが <code>media-sample/</code> の HTML（を読んだブラウザ）だとわかります。GitHub Pages は index.html を渡したところで仕事が終わっています。</p>
+    <p><strong>ブラウザ</strong>です。ネットワークタブの「イニシエーター（Initiator）」列を見ると、地図のリクエストを出したのが <code>media-sample/</code> の HTML（を読んだブラウザ）だとわかります。GitHub Pages は、自分が持っているファイル（HTML・CSS・画像）を頼まれて渡すだけで、地図や動画には関わっていません。</p>
   </details>
   <p>ほかのサイトでも同じことができます。たとえば <a href="https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/iframe">MDN の iframe のページ</a>には、動く見本が iframe で埋め込まれています。<strong>ネットワークタブは「自分のブラウザが何をしたか」の記録を見るだけ</strong>なので、ふだん見ているサイトで試しても問題ありません（相手のサーバーに何か仕掛けるわけではない）。好きなサイトを開いて「どこと通信しているか」をのぞいてみましょう。</p>
   <p class="note">開発ツールの使い方は、Chrome の公式ガイド <a href="https://developer.chrome.com/docs/devtools/network?hl=ja">「ネットワーク アクティビティを検査する」</a>にくわしく書いてあります。</p>
@@ -181,7 +181,7 @@
   <ul>
     <li><strong>HTML（<code>document</code>）</strong>…… Google が返した、地図のページそのもの</li>
     <li><strong>JavaScript の世界（<code>window</code>）</strong>…… 地図を動かすプログラムが、そこで動いている</li>
-    <li><strong>URL と「戻る」の履歴</strong>…… 窓の中だけで別に持っている</li>
+    <li><strong>URL</strong>…… 自分のページとは別の URL を持っている</li>
   </ul>
   <p>が丸ごとあります。仕様書ではこれを<strong>「入れ子のブラウジング コンテキスト（nested browsing context）」</strong>と呼んでいます。開発ツールの「要素」タブで iframe の下に <code>#document</code> がもう1つ出てくるのは、このためです。</p>
 
@@ -238,7 +238,7 @@ document.querySelector('.map iframe').contentWindow.location.href
   <p class="note">開発ツールで中を見られるのは、<strong>開発ツールがブラウザそのものの機能</strong>だからです（ページの JavaScript ではない）。コンソールの左上の <code>top</code> と書かれた▼を押すと、<code>www.google.com</code> などの窓を選んで、<strong>窓の中でコマンドを実行</strong>することもできます。</p>
 
   <h4>窓の向こうは「別のプログラム」で動いている</h4>
-  <p>Chrome は、別のサイトの iframe を<strong>別のプロセス（別のプログラム）</strong>で動かしています（<strong>サイト分離</strong>）。地図のプログラムが重くなったり落ちたりしても、自分のページは巻きこまれにくく、メモリの中を盗み見されるような攻撃も防げます。</p>
+  <p>PC の Chrome は、別のサイトの iframe を<strong>別のプロセス（別のプログラム）</strong>で動かします（<strong>サイト分離</strong>。ブラウザやメモリの少ないスマホでは、ちがうこともあります）。地図のプログラムが重くなったり落ちたりしても、自分のページは巻きこまれにくく、メモリの中を盗み見されるような攻撃も防げます。</p>
   <p>Chrome で見本ページを開いたまま、<kbd>Shift</kbd>+<kbd>Esc</kbd> で<strong>タスク マネージャー</strong>を開くと、「<strong>サブフレーム: https://google.com</strong>」「<strong>サブフレーム: https://youtube.com</strong>」のような行が出てきます（出る名前は Chrome のバージョンで少し変わります）。これが窓の向こうで動いているプログラムです。</p>
 
   <h4>埋め込みを「断る」サイトもある</h4>
@@ -253,7 +253,7 @@ document.querySelector('.map iframe').contentWindow.location.href
       <tr><td><code>https://www.youtube.com/embed/…</code></td><td>（<code>X-Frame-Options</code> なし）</td><td>○</td></tr>
     </tbody>
   </table></div>
-  <p>だから埋め込みには、ふつうのページの URL ではなく、<strong>「埋め込む」ボタンがくれる専用の URL（<code>/embed</code>）</strong>を使うのです。開発ツールのネットワークタブで、ページの行 →「ヘッダー」→「レスポンス ヘッダー」を見ると、自分でも確かめられます。</p>
+  <p>最近は <code>Content-Security-Policy: frame-ancestors …</code> という別のヘッダーで断るサイトもあります。だから埋め込みには、ふつうのページの URL ではなく、<strong>「埋め込む」ボタンがくれる専用の URL（<code>/embed</code>）</strong>を使うのです。開発ツールのネットワークタブで、ページの行 →「ヘッダー」→「レスポンス ヘッダー」を見ると、自分でも確かめられます。</p>
 
   <details class="yodan">
     <summary>☕ 余談：窓の中と外が「会話」する方法（postMessage）</summary>
@@ -325,7 +325,7 @@ document.querySelector('.map iframe').contentWindow.location.href
   <p class="note warn"><code>example.com</code> は「説明用の例」専用に取っておかれたドメインで、メールは誰にも届きません。課題で <strong>自分の本物のメールアドレスを公開ページに書く必要はありません</strong>（公開すると迷惑メールが来る原因になります）。<code>example.com</code> のままでOKです。</p>
   <details class="yodan">
     <summary>☕ 余談：<code>mailto:</code> も URL の仲間。どこで決まっている？</summary>
-    <p>03-form でやった URL の分解を思い出してください。<code>https:</code> の部分は<strong>スキーム</strong>（どうやって取りに行くか）でした。<code>mailto:</code> もスキームの1つで、「メールを書く」という意味です。ほかにも <code>tel:090…</code>（電話をかける）などがあります。</p>
+    <p><a href="network.html#url">「通信のしくみ」の2章</a>で説明したとおり、URL の <code>https:</code> の部分を<strong>スキーム</strong>（どうやって取りに行くか）と呼びます。<code>mailto:</code> もスキームの1つで、「メールを書く」という意味です。ほかにも <code>tel:090…</code>（電話をかける）などがあります。</p>
     <p>mailto の正式なルールは、インターネットの約束ごとをまとめた <strong>RFC</strong> という文書の <a href="https://www.rfc-editor.org/rfc/rfc6068">RFC 6068「The 'mailto' URI Scheme」</a>に書かれています（英語）。そこには「スペースは <code>%20</code> に変換して書く」というルールもあります。教科書が「スペースを入れない」と言っているのはこのためです。</p>
     <p>この変換（<strong>URL エンコード</strong>）は、Python なら <code>urllib.parse.quote()</code>、JavaScript なら <code>encodeURIComponent()</code> でできます。どちらも公式ドキュメントに説明があります。</p>
   </details>
@@ -364,7 +364,7 @@ document.querySelector('.map iframe').contentWindow.location.href
       <li>GitHub Pages（<code>https://…</code>）で開いた時 → <code>https://www.instagram.com/embed.js</code> になる → 取れる</li>
       <li>自分の PC でファイルを直接開いた時（<code>file:///…</code>）→ <code>file://www.instagram.com/embed.js</code> になる → <strong>そんなファイルは PC にないので失敗</strong></li>
     </ul>
-    <p>だから教科書は <code>https:</code> を足していたのです。03-form の URL の分解が、こんなところで効いてきます。</p>
+    <p>だから教科書では、どこで開いても HTTPS で取りに行けるように、先頭に <code>https:</code> を足していたのです。</p>
     <p>また、X の <code>widgets.js</code> はただの JavaScript ファイルなので、<a href="https://platform.twitter.com/widgets.js">https://platform.twitter.com/widgets.js</a> をブラウザで開けば<strong>中身が読めます</strong>。ぎゅっと詰めて書かれている（圧縮されている）ので読みにくいですが、開発ツールの「ソース」タブで開いて左下の <code>{}</code> を押すと、改行を入れて読みやすくしてくれます。「blockquote や a タグを見つけて、iframe に置きかえる」処理がどこかに入っています。</p>
   </details>
 
@@ -391,11 +391,10 @@ document.querySelector('.map iframe').contentWindow.location.href
       <tbody>
         <tr><td><code>?start=30</code></td><td>30秒目から再生</td></tr>
         <tr><td><code>?end=60</code></td><td>60秒目で止まる</td></tr>
-        <tr><td><code>?mute=1</code></td><td>音を消した状態で始まる</td></tr>
         <tr><td><code>?controls=0</code></td><td>再生ボタンなどのバーを出さない</td></tr>
       </tbody>
     </table></div>
-    <p>2つ以上は mailto と同じく <code>&amp;</code> でつなぎます（<code>?start=30&amp;mute=1</code>）。<code>?</code> と <code>&amp;</code> は、03-form の URL の「クエリ」そのものです。</p>
+    <p>2つ以上は mailto と同じく <code>&amp;</code> でつなぎます（<code>?start=30&amp;end=60</code>）。<code>?</code> と <code>&amp;</code> は、03-form の URL の「クエリ」そのものです。</p>
   </details>
 
   <!-- ===================================================== -->
@@ -431,7 +430,10 @@ document.querySelector('.map iframe').contentWindow.location.href
   aspect-ratio: 16/9;
 }
 .sns-youtube iframe {
+  display: block;
+  width: 100%;      /* 教科書では、ほかの iframe とまとめて書いてある */
   height: 100%;
+  border: 0;
 }</code></pre></div>
   <p>どちらでも同じ見た目になります。<strong>やっていることは「幅は親に合わせる・高さは 16:9 で決める」</strong>で同じです。</p>
   <p class="note">少し前の資料では、包んだ div に <code>padding-top: 56.25%</code> を付けて比率を作る方法もよく出てきます（56.25% ＝ 9 ÷ 16）。<code>aspect-ratio</code> が使えるようになる前からある、昔ながらの書き方です。</p>
@@ -555,12 +557,12 @@ document.querySelector('.map iframe').contentWindow.location.href
       <rect x="250" y="230" width="220" height="56" rx="10" class="dg-box"/>
       <text x="360" y="256" text-anchor="middle" font-weight="600" class="dg-ink">💻 自分の PC</text>
       <text x="360" y="276" text-anchor="middle" font-size="11.5" class="dg-quiet">VS Code で ③ 編集</text>
-      <path d="M560 106C560 200 520 250 472 252" class="dg-line" marker-end="url(#me4)"/>
-      <text x="476" y="228" class="dg-ink">② clone</text>
-      <path d="M472 270C560 270 580 230 590 202" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
+      <path d="M500 92H440V228" fill="none" class="dg-line" marker-end="url(#me4)"/>
+      <text x="430" y="170" text-anchor="end" class="dg-ink">② clone</text>
+      <path d="M470 272H751V90H743" fill="none" class="dg-line" stroke-dasharray="6 4" marker-end="url(#me4)"/>
       <text x="560" y="290" class="dg-ink">④ push</text>
     </svg>
-    <figcaption>自分が書きかえるのは「自分の Fork」だけ。先生のリポジトリは何も変わらない</figcaption>
+    <figcaption>④ push の送り先は「自分の Fork」。⑤ GitHub Pages が、そのファイルを使ってページを公開する。先生のリポジトリは何も変わらない</figcaption>
   </figure>
 
   <h3 id="rules">必ず入れるもの</h3>
@@ -574,10 +576,12 @@ document.querySelector('.map iframe').contentWindow.location.href
       <tr><td>動画</td><td>その場所や、関係のある YouTube 動画の埋め込み（公式チャンネルの動画がおすすめ）。下に動画の出どころを書く</td></tr>
       <tr><td>お問い合わせ</td><td>お問い合わせフォーム（03-form で作ったものを持ってきてOK）。<code>mailto</code> のボタンもあるとなおよい</td></tr>
       <tr><td>レスポンシブ</td><td>スマホの幅で、地図と動画がはみ出さない</td></tr>
-      <tr><td>OGP</td><td><code>og:title</code>・<code>og:description</code>・<code>og:url</code>・<code>og:image</code>・<code>twitter:card</code></td></tr>
+      <tr><td>OGP</td><td><code>og:title</code>・<code>og:description</code>・<code>og:type</code>・<code>og:url</code>・<code>og:image</code>・<code>twitter:card</code></td></tr>
       <tr><td>提出</td><td>Classroom に <strong>URL を2つ</strong>（自分の Fork・公開ページ）</td></tr>
     </tbody>
   </table></div>
+
+  <p class="note warn"><strong>フォームは練習用です。</strong>だれでも見られるページに置くので、本物の施設の受付とまちがえられないよう、<strong>「練習用なので、お問い合わせは受け付けていません」とフォームの前に書いておきます</strong>。試す時も「テスト太郎」「taro@example.com」のような架空の内容を入れてください（入力した内容は URL に付いて、ページを配るサーバーまで送られます）。</p>
 
   <h3 id="step1">STEP 1. Fork して、自分の PC に clone する</h3>
   <ol>
@@ -595,7 +599,7 @@ code .</code></pre></div>
   <p class="note warn"><strong>先生の <code>itc-kondo/ch07</code> を直接 clone しないこと。</strong>先生のリポジトリには push できません（権限がないのでエラーになる）。clone するのは必ず <strong>自分の</strong> Fork です。すでに自分で <code>ch07</code> という名前のリポジトリを作っていた人は、Fork の画面で名前を <code>ch07-spot</code> などに変えてください（その時は URL の <code>ch07</code> も読みかえる）。</p>
 
   <h3 id="step2">STEP 2. ページを作る</h3>
-  <p>Fork したリポジトリには、下の見本と同じファイルが最初から入っています。<strong>「★」の場所を自分のおすすめスポットに変えていきましょう。</strong>全部消してゼロから書いてもOK。ただし <strong>★⑦（背景画像）は穴埋め</strong>なので、自分で書きます。</p>
+  <p>Fork したリポジトリには、下の見本とほぼ同じファイルが最初から入っています（紹介文などは、この資料の方が新しい所があります）。<strong>「★」の場所を自分のおすすめスポットに変えていきましょう。</strong>全部消してゼロから書いてもOK。ただし <strong>★⑦（背景画像）は穴埋め</strong>なので、自分で書きます。</p>
   <div class="code-frame"><span class="code-name">フォルダの形（Fork した時の中身）</span><pre><code>ch07/
 ├── index.html
 ├── thanks.html
@@ -634,7 +638,7 @@ code .</code></pre></div>
   &lt;main class="container"&gt;
     &lt;section&gt;
       &lt;h2&gt;どんな場所？&lt;/h2&gt;
-      &lt;p&gt;首里城は、450年ほど続いた琉球王国のお城です。赤い瓦と石垣がきれいで、高台から那覇の街も見わたせます。正殿は復元工事が進んでいて、今しか見られない姿を見に行くのもおすすめです。&lt;/p&gt;
+      &lt;p&gt;首里城は、450年ほど続いた琉球王国のお城です。赤い瓦と石垣がきれいで、高台から那覇の街も見わたせます。2019年の火災で焼けた正殿は復元され、2026年11月23日から中も見られるようになりました。&lt;/p&gt;
     &lt;/section&gt;
 
     &lt;section&gt;
@@ -664,6 +668,7 @@ code .</code></pre></div>
 
     &lt;section&gt;
       &lt;h2&gt;お問い合わせ&lt;/h2&gt;
+      &lt;p class="note"&gt;これは授業の練習用フォームです。実際のお問い合わせは受け付けていません。本当の名前やメールアドレスは入れないでください。&lt;/p&gt;
       &lt;!-- ★④ 03-form で作ったフォームを持ってきてOK --&gt;
       &lt;form class="contact" action="thanks.html" method="get"&gt;
         &lt;label for="name"&gt;お名前&lt;/label&gt;
@@ -825,15 +830,15 @@ h2 {
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
   &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;送信ありがとうございました&lt;/title&gt;
+  &lt;title&gt;送信の練習&lt;/title&gt;
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
   &lt;header class="site-header"&gt;
-    &lt;h1&gt;送信ありがとうございました&lt;/h1&gt;
+    &lt;h1&gt;送信できました（練習）&lt;/h1&gt;
   &lt;/header&gt;
   &lt;main class="container"&gt;
-    &lt;p&gt;お問い合わせを受け付けました（練習用のページなので、本当には届きません）。&lt;/p&gt;
+    &lt;p&gt;フォームからこのページに移動できました。アドレスバーの「?」より後ろに、入力した内容が付いています（練習用なので、お問い合わせの受付やメールの送信はしていません）。&lt;/p&gt;
     &lt;p&gt;&lt;a href="./"&gt;トップにもどる&lt;/a&gt;&lt;/p&gt;
   &lt;/main&gt;
 &lt;/body&gt;
@@ -888,7 +893,8 @@ git push</code></pre></div>
     <li>動画が再生できる。下に動画の出どころが書いてある</li>
     <li>フォームの部品に <code>name</code> と <code>label</code> がある</li>
     <li>スマホの幅で、地図と動画が画面からはみ出さない</li>
-    <li><code>og:url</code> と <code>og:image</code> が <strong>自分の</strong> <code>https://…/ch07/</code> になっている（<code>ユーザー名</code> のままになっていない）</li>
+    <li><code>og:url</code> が <code>https://自分のユーザー名.github.io/ch07/</code>、<code>og:image</code> が <code>https://自分のユーザー名.github.io/ch07/images/ogp.jpg</code> になっている（<code>og:image</code> の URL を直接開いて、画像が出るか確かめる）</li>
+    <li>フォームの前に「練習用で、お問い合わせは受け付けていない」と書いてある</li>
     <li>公開ページの URL を貼ると、カードに自分の画像とタイトルが出る</li>
     <li>Classroom に URL を2つ（Fork・公開ページ）貼った</li>
   </ul>
@@ -902,7 +908,7 @@ git push</code></pre></div>
     <li>上の検索欄で場所を検索 → ふき出しの<strong>「地図に追加」</strong></li>
     <li>ふき出しの<strong>「スタイル」（バケツのアイコン）</strong>で、ピンの色や形を変える。「他のアイコン」→「カスタム アイコン」で<strong>自分の画像</strong>にもできる（ChatGPT で作ったアイコンでもOK）</li>
     <li>左の<strong>「基本地図」</strong>の▼で、地図全体の見た目を9種類から選ぶ（教科書は「シンプルな地図」）</li>
-    <li><strong>「共有」</strong>で「このリンクを知っている人なら誰でも表示できる」と「インターネットで検索しているユーザーにこの地図を公開する」を<strong>オン</strong>にする（オフのままだと、埋め込んでも誰にも見えない）</li>
+    <li><strong>「共有」</strong>で「このリンクを知っている人なら誰でも表示できる」と「インターネットで検索しているユーザーにこの地図を公開する」を<strong>オン</strong>にする（オフのままだと、埋め込んでも誰にも見えない）。<strong>だれでも見られる地図になる</strong>ので、自分や友だちの家は入れず、観光地やお店だけにする。ログインしていないブラウザ（シークレットウィンドウ）で見えるか確かめる</li>
     <li>タイトル右の<strong>「⋮」→「自分のサイトに埋め込む」</strong>でコードをコピーし、★② の地図と入れかえる</li>
   </ol>
   <div class="code-frame"><span class="code-name">もらえるコードの形（教科書 p.304）</span><pre><code>&lt;iframe src="https://www.google.com/maps/d/embed?mid=…" width="640" height="480"&gt;&lt;/iframe&gt;</code></pre></div>

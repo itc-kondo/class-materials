@@ -44,7 +44,7 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>量子コンピューターってなに？ ― 普通のパソコンと何が違う？</h1></div>
   <ul class="tags"><li>量子コンピューター</li><li>ビット</li><li>暗号</li><li>HTTPS</li><li>Python</li></ul>
-  <p class="article-dates"><span>投稿日 2026年12月13日</span><span>12月14日の授業の小話</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月13日</span><span>12月14日の授業の小話</span></p>
   <p class="note">ニュースでよく聞く「量子コンピューター」。何がすごくて、何がすごくないのか、普通のパソコンと比べながら、できるだけやさしくまとめました。ページの中で<strong>量子ビットを「測る」体験</strong>もできます。</p>
 
   <h2 id="summary">3行でいうと</h2>
@@ -55,7 +55,7 @@
   </ol>
 
   <h2 id="bit">1. 普通のコンピューターは「ビット」</h2>
-  <p>パソコンもスマホも、中ではすべてを <strong>0 と 1</strong> で表しています。この 0 か 1 の1けたを<strong>ビット</strong>と言います。正体は、CPU の中にある何十億個もの小さなスイッチ（トランジスタ）の <strong>OFF（0）と ON（1）</strong>です。</p>
+  <p>パソコンもスマホも、中ではすべてを <strong>0 と 1</strong> で表しています。この 0 か 1 の1けたを<strong>ビット</strong>と言います。正体は、CPU の中にある何十億個もの小さなスイッチ（<a href="hardware.html#transistor">トランジスタ</a>）の <strong>OFF（0）と ON（1）</strong>です。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>ビットの数</th><th>表せるパターン</th><th>例</th></tr></thead>
     <tbody>
@@ -86,17 +86,18 @@
     <div class="bars"><span>0</span><span class="track"><span class="bar" id="b0" style="display:block"></span></span><span id="c0">0回</span><span>1</span><span class="track"><span class="bar" id="b1" style="display:block"></span></span><span id="c1">0回</span></div>
     <p class="date" style="margin:10px 0 0">※ このデモは、普通のパソコンが乱数で「まね」をしているだけです（本物の量子ビットの結果は、自然が決める本当のランダム）。</p>
   </div>
-  <p>何回測っても、<strong>1回の結果は 0 か 1 のどちらか1つ</strong>です。重ね合わせの割合は、<strong>たくさん測った時の「出やすさ」</strong>としてしか分かりません。</p>
+  <p>「100回測る」は、<strong>同じ量子ビットを毎回用意し直して、1回ずつ測る</strong>のを100回くり返す、という意味です（一度測ると重ね合わせは消えるので、同じ1個を測り続けても同じ値しか出ません）。<strong>1回の結果は 0 か 1 のどちらか1つ</strong>です。重ね合わせの割合は、<strong>たくさん測った時の「出やすさ」</strong>としてしか分かりません。</p>
 
   <h2 id="entangle">3. 量子もつれ ― 離れていても「結果がそろう」2個</h2>
-  <p>量子ビットを2個以上使うと、<strong>量子もつれ</strong>という状態を作れます。もつれた2個は、それぞれは重ね合わせのまま（0 か 1 かは決まっていない）なのに、<strong>測ると必ず同じ結果になる</strong>、というふしぎな関係になります。</p>
+  <p>量子ビットを2個以上使うと、<strong>量子もつれ</strong>という状態を作れます。もつれた2個は、それぞれは重ね合わせのまま（0 か 1 かは決まっていない）なのに、<strong>2個の結果がつながっている</strong>、というふしぎな関係になります。どうつながるかは作り方で変わり、「必ず同じになる」ものも「必ず反対になる」ものもあります。ここでは、<strong>必ず同じになる</strong>例を見てみます。</p>
   <div class="qdemo" id="demo2">
-    <h4>🔗 やってみよう：もつれた2個を測ってみる</h4>
+    <h4>🔗 やってみよう：もつれた2個（同じ結果になる例）を測ってみる</h4>
     <div class="row"><label><input type="checkbox" id="ent" checked> もつれさせる</label></div>
     <div class="row"><button class="main" id="m2">測る</button><button id="m2x">100回測る</button><button id="r2">リセット</button><span class="big" id="last2">??</span></div>
     <div class="bars" id="bars2"></div>
   </div>
   <p>「もつれさせる」を外すと、00・01・10・11 がバラバラに出ます。もつれさせると、<strong>00 と 11 しか出ません</strong>。1個目が 0 なら2個目も必ず 0。この「つながり」を、計算の中でたくさん使います。</p>
+  <p class="note">このデモは、<strong>結果の出方だけ</strong>をまねしたものです。「同じ結果になる」だけなら、同じカードを2つの箱に入れておくだけでもできます。本物の量子もつれは、<strong>測り方をいろいろ変えた時の結果のそろい方</strong>が、そういう「はじめから決まっていた」しくみでは説明できないところが特別です。</p>
 
   <h2 id="fast">4. じゃあ、何がそんなに速いの？</h2>
   <p>よくある説明に「重ね合わせで、全部の答えを同時に計算するから速い」というものがあります。半分正解で、半分まちがいです。</p>
@@ -124,7 +125,7 @@
   <div class="table-wrap"><table>
     <thead><tr><th>いつ</th><th>できごと</th></tr></thead>
     <tbody>
-      <tr><td>2024年8月</td><td>アメリカの標準化機関 NIST が、<strong>量子コンピューターでも破れない暗号（耐量子暗号）</strong>の最初の3つの標準を発表</td></tr>
+      <tr><td>2024年8月</td><td>アメリカの標準化機関 NIST が、<strong>量子コンピューターでも破るのが難しいと考えられている暗号（耐量子暗号）</strong>の最初の3つの標準を発表</td></tr>
       <tr><td>2024年12月</td><td>Google が量子チップ <strong>Willow</strong>（105量子ビット）を発表。<strong>量子ビットを増やすほどエラーが減る</strong>（しきい値を下回る）ことを初めて示した。ある計算を5分以内で終えたが、スーパーコンピューターだと 10<sup>25</sup> 年かかる、と発表（ただしその計算自体に実用的な使い道はまだない）</td></tr>
       <tr><td>2025年4月</td><td>理化学研究所と富士通が、<strong>256量子ビット</strong>の国産の超電導量子コンピューターを発表。次は1000量子ビット級をめざす</td></tr>
       <tr><td>2026年7月</td><td>IBM とシカゴ大学が、エラー訂正した論理量子ビット70個で、普通のコンピューターでは難しい問題を解いたと発表</td></tr>
@@ -134,7 +135,7 @@
   <p class="note">各社の発表は、<strong>会社が自分で言っている数字</strong>も多く、数え方もそれぞれ違います。「量子コンピューターがついに完成！」という見出しを見たら、「<strong>何の計算で、何と比べて速いの？</strong>」と考えるクセをつけましょう。</p>
 
   <h2 id="crypto">7. 【復習】暗号はどうなる？ ― HTTPS とのつながり</h2>
-  <p><a href="form-basics.html">03-form</a> で、HTTPS は通信を暗号にして守っている、という話をしました。その暗号の一部（RSA など）は、<strong>「大きな数の素因数分解は、普通のコンピューターではものすごく時間がかかる」</strong>ことを安全の根拠にしています。ショアのアルゴリズムを動かせる量子コンピューターができると、この前提がくずれます。</p>
+  <p>HTTPS は、通信を暗号にして守るしくみです（<a href="network.html#https">通信のしくみ：HTTPS</a>）。その暗号の一部（RSA など）は、<strong>「大きな数の素因数分解は、普通のコンピューターではものすごく時間がかかる」</strong>ことを安全の根拠にしています。ショアのアルゴリズムを動かせる量子コンピューターができると、この前提がくずれます。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>見積もり</th><th>RSA-2048（今よく使われる長さの鍵）を破るのに必要なもの</th></tr></thead>
     <tbody>
@@ -166,6 +167,7 @@
   <div class="code-frame"><span class="code-name">ターミナル（準備）</span><pre><code>python3 -m venv qenv
 source qenv/bin/activate
 pip install qiskit</code></pre></div>
+  <p class="note">Ubuntu で <code>venv</code> が作れないと言われたら、先に <code>sudo apt install python3-venv</code> を実行します。</p>
   <div class="code-frame"><span class="code-name">superposition.py（重ね合わせ）</span><pre><code>from qiskit import QuantumCircuit
 from qiskit.primitives import StatevectorSampler
 
@@ -192,7 +194,7 @@ print(result[0].data.meas.get_counts())</code></pre></div>
 $ python entangle.py
 {'00': 507, '11': 493}</code></pre></div>
   <p>1000回測って、重ね合わせは 0 と 1 がほぼ半分ずつ、もつれた2個は <strong>00 と 11 しか出ない</strong>ことが分かります。上のデモと同じですね。</p>
-  <p class="note">これはパソコンの中のシミュレーターですが、<a href="https://quantum.cloud.ibm.com/">IBM Quantum Platform</a> に登録すると、<strong>同じプログラムを本物の量子コンピューターで動かす</strong>こともできます（無料の <a href="https://www.ibm.com/quantum/pricing">Open Plan</a> で月10分まで）。ちなみに、量子ビットを1個増やすごとにシミュレーションに必要なメモリは<strong>2倍</strong>になるので、50個くらいになるとスーパーコンピューターでもまねするのが大変になります。これが「本物の量子コンピューターが必要な理由」です。</p>
+  <p class="note">これはパソコンの中のシミュレーターですが、<a href="https://quantum.cloud.ibm.com/">IBM Quantum Platform</a> に登録すると、<strong>同じ回路を本物の量子コンピューターで動かす</strong>こともできます。その時は、接続の設定と、機械に合わせて回路を変換する手順が追加で必要です（無料の <a href="https://www.ibm.com/quantum/pricing">Open Plan</a> で月10分まで）。ちなみに、量子ビットを1個増やすごとにシミュレーションに必要なメモリは<strong>2倍</strong>になるので、50個くらいになるとスーパーコンピューターでもまねするのが大変になります。これが「本物の量子コンピューターが必要な理由」です。</p>
 
   <h2 id="books">もっと知りたい人へ（本）</h2>
   <div class="table-wrap"><table>
@@ -224,7 +226,7 @@ $ python entangle.py
       });
     }
     function measure() { var r = Math.random() * 100 < +p.value ? 1 : 0; c[r]++; return r; }
-    p.oninput = function () { pv.textContent = p.value + '%'; };
+    p.oninput = function () { pv.textContent = p.value + '%'; c = [0, 0]; document.getElementById('last1').textContent = '?'; draw1(); }; // 確率を変えたら数え直す
     document.getElementById('m1').onclick = function () { document.getElementById('last1').textContent = measure(); draw1(); };
     document.getElementById('m100').onclick = function () { var r; for (var i = 0; i < 100; i++) r = measure(); document.getElementById('last1').textContent = r; draw1(); };
     document.getElementById('r1').onclick = function () { c = [0, 0]; document.getElementById('last1').textContent = '?'; draw1(); };

@@ -10,7 +10,7 @@
   --line: #e0e2e3;
   --brand: #55c500;           /* ロゴ・ボタンの緑 */
   --brand-dark: #3e9b00;
-  --link: #0f83fd;
+  --link: #0a6bd0;
   --accent: #0f83fd;          /* 図・チップの色 */
   --accent-soft: #eef6ff;
   --code-bg: #364549;
@@ -190,6 +190,18 @@ a:hover { text-decoration: underline; }
 .rank .tag-name { display: block; font-weight: 700; font-size: 15px; line-height: 1.4; }
 .rank .tag-count { display: block; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .side-note { color: var(--muted); font-size: 12px; margin: -16px 0 24px; }
+
+.course { background: var(--bg); border-radius: 8px; padding: 20px 24px; margin: 0 0 24px; box-shadow: var(--shadow); }
+.course[hidden] { display: none; }
+.course h2 { font-size: 17px; margin: 0 0 12px; color: var(--text-strong); }
+.course ol { list-style: none; margin: 0 0 12px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; counter-reset: course; }
+.course li { margin: 0; counter-increment: course; }
+.course li a { display: block; height: 100%; padding: 10px 12px 10px 44px; border: 1px solid var(--line); border-radius: 8px; position: relative; line-height: 1.5; }
+.course li a:hover { border-color: var(--link); text-decoration: none; }
+.course li a::before { content: counter(course); position: absolute; left: 12px; top: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--link); color: var(--bg); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }
+.course b { display: block; font-size: 14px; color: var(--text-strong); }
+.course span { display: block; font-size: 12px; color: var(--muted); }
+.course p { margin: 0 0 4px; font-size: 14px; }
 
 .feed-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 16px; gap: 12px; }
 .feed-filter {
@@ -408,7 +420,14 @@ th { background: var(--th-bg); font-weight: 700; white-space: nowrap; }
 
 figure { margin: 0 0 1.6em; }
 figure svg { width: 100%; height: auto; display: block; }
+figure.illust { max-width: 600px; margin-left: auto; margin-right: auto; }  /* 場面を伝えるだけの絵は小さめに */
+figure.illust img { border: none; }
 figure img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); }
+/* 文字の入った図は、スマホでは縮めずに横スクロールで読む */
+@media (max-width: 760px) {
+  figure:has(> svg[role="img"]) { overflow-x: auto; }
+  figure > svg[role="img"] { min-width: 620px; }
+}
 figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 6px; }
 .date { color: var(--muted); font-size: 14px; }
 

@@ -26,150 +26,176 @@
   <aside class="home-side home-left">
     <h2>タグ</h2>
     <ol class="rank">
-      <li><a href="./?q=GitHub"><span class="tag-icon">🐙</span><span><span class="tag-name">GitHub</span><span class="tag-count">4 記事</span></span></a></li>
-      <li><a href="./?q=Tips"><span class="tag-icon">💡</span><span><span class="tag-name">Tips</span><span class="tag-count">2 記事</span></span></a></li>
-      <li><a href="./?q=VSCode"><span class="tag-icon">🧩</span><span><span class="tag-name">VSCode</span><span class="tag-count">1 記事</span></span></a></li>
-      <li><a href="./?q=Three.js"><span class="tag-icon">🧊</span><span><span class="tag-name">Three.js</span><span class="tag-count">2 記事</span></span></a></li>
-      <li><a href="./?q=セキュリティ"><span class="tag-icon">🔐</span><span><span class="tag-name">セキュリティ</span><span class="tag-count">1 記事</span></span></a></li>
-      <li><a href="./?q=ホスティング"><span class="tag-icon">🌐</span><span><span class="tag-name">ホスティング</span><span class="tag-count">1 記事</span></span></a></li>
-      <li><a href="./?q=ゲーム"><span class="tag-icon">🎮</span><span><span class="tag-name">ゲーム</span><span class="tag-count">3 記事</span></span></a></li>
-      <li><a href="./?q=読書"><span class="tag-icon">📚</span><span><span class="tag-name">読書</span><span class="tag-count">4 記事</span></span></a></li>
+      <li><a href="./?q=GitHub"><span class="tag-icon">🐙</span><span><span class="tag-name">GitHub</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=Tips"><span class="tag-icon">💡</span><span><span class="tag-name">Tips</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=VSCode"><span class="tag-icon">🧩</span><span><span class="tag-name">VSCode</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=Three.js"><span class="tag-icon">🧊</span><span><span class="tag-name">Three.js</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=セキュリティ"><span class="tag-icon">🔐</span><span><span class="tag-name">セキュリティ</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=ホスティング"><span class="tag-icon">🌐</span><span><span class="tag-name">ホスティング</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=ゲーム"><span class="tag-icon">🎮</span><span><span class="tag-name">ゲーム</span><span class="tag-count"></span></span></a></li>
+      <li><a href="./?q=読書"><span class="tag-icon">📚</span><span><span class="tag-name">読書</span><span class="tag-count"></span></span></a></li>
     </ol>
   </aside>
 
   <!-- 中央：記事一覧 -->
   <section>
+    <nav class="course" aria-label="授業の順番">
+      <h2>はじめての人・休んだ人は、この順番で</h2>
+      <ol>
+        <li><a href="vscode.html"><b>VS Code の準備</b><span>課題を書いて出す道具をそろえる</span></a></li>
+        <li><a href="git-basics.html"><b>Git と GitHub</b><span>セーブして、公開する</span></a></li>
+        <li><a href="form-basics.html"><b>フォーム</b><span>課題 03-form</span></a></li>
+        <li><a href="media.html"><b>地図・動画の埋め込み</b><span>課題 ch07</span></a></li>
+        <li><a href="bootstrap.html"><b>Bootstrap</b><span>課題 bootstrap-spot</span></a></li>
+      </ol>
+      <p>早く終わった人は → <a href="tile-site.html">ゲーム紹介サイト（tile-site）</a>・<a href="extra.html">計算の速さくらべ</a></p>
+      <p>しくみを知りたい人は → <a href="hardware.html">PC の中身</a>・<a href="pc-basics.html">ビットとメモリと OS</a>・<a href="network.html">通信のしくみ</a></p>
+    </nav>
     <div class="feed-head">
       <span class="feed-filter">☰ すべての記事</span>
       <span class="feed-info"></span>
     </div>
     <ul class="feed">
+      <li class="feed-card" data-cat="class">
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日</div></div></div>
+        <a class="feed-title" href="hardware.html">PC の中身 ― 砂からトランジスタ、CPU、メモリができるまで</a>
+        <p class="feed-desc">砂から作ったチップの中で、とても小さなスイッチ（トランジスタ）が計算をして、覚えて、プログラムを動かすまで。本物の写真と図、押して試せるデモつき。</p>
+        <ul class="tags"><li>PC のしくみ</li><li>トランジスタ</li><li>CPU</li><li>メモリ</li><li>SSD</li></ul>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約8分</span></div>
+      </li>
+      <li class="feed-card" data-cat="class">
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日</div></div></div>
+        <a class="feed-title" href="network.html">通信のしくみ ― URL を開いてから、ページが届くまで</a>
+        <p class="feed-desc">0.18 秒の間に何が起きている？ URL・DNS・ping と traceroute・HTTP・HTTPS・CDN を、実際に測ったデータで1ページにまとめました。「push したのに変わらない」「404」「つながらない」の調べ方も。</p>
+        <ul class="tags"><li>通信</li><li>DNS</li><li>HTTP</li><li>HTTPS</li><li>CDN</li><li>URL</li></ul>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約21分</span></div>
+      </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月14日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="java-book.html">基本書を1冊、最後まで読もう ― 『スッキリわかるJava入門』（Python の王道本も）</a>
         <p class="feed-desc">授業の小話。検索や AI は「点」、基本書は「地図」。そもそもプログラムとは？プログラミング言語とは？オブジェクト指向という考え方。new した時にヒープで何が起きるか（実際に動かして「あれ？」を体験）。Python の定番3冊も。</p>
         <ul class="tags"><li>読書</li><li>Java</li><li>Python</li><li>ヒープ</li><li>学び方</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約10分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約10分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月14日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="pc-basics.html">コンピューターの根っこ ― ビット・メモリ・OS・ミドルウェア・アプリ</a>
         <p class="feed-desc">文字も画面のドットもビット（ビットを切りかえて色を作る体験つき）。2進数とビット演算、オーバーフロー。メモリの番地と速さ。コード・データ・ヒープ・スタック領域を C で実際にのぞき、スタックオーバーフローとメモリリークも起こしてみる。OS・ミドルウェア・アプリの層と、キーを押してから画面に文字が出るまで。</p>
         <ul class="tags"><li>ビット</li><li>メモリ</li><li>ヒープ</li><li>OS</li><li>ミドルウェア</li><li>C言語</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約20分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約16分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月13日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="quantum.html">量子コンピューターってなに？ ― 普通のパソコンと何が違う？</a>
         <p class="feed-desc">12月14日の授業の小話。ビットと量子ビット、重ね合わせ・量子もつれ（ページ内で「測る」体験つき）、何が速くて何が速くないか、いまの到達点、暗号（HTTPS）への影響と、ブラウザがもう始めている量子対策。Python（Qiskit）で量子プログラミングも。</p>
         <ul class="tags"><li>量子コンピューター</li><li>ビット</li><li>暗号</li><li>HTTPS</li><li>Python</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約10分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約10分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月13日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="holography.html">紹介：橋本幸士『ホログラフィー原理とはなにか』― この宇宙は「2次元から浮かび上がった像」かもしれない</a>
         <p class="feed-desc">12月7日の授業の小話。量子力学と重力の理論をまとめる、物理学の最前線の考え方を、ホログラムのシールや Three.js にたとえてざっくり紹介。</p>
         <ul class="tags"><li>読書</li><li>物理</li><li>宇宙</li><li>ブルーバックス</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約6分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約4分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月13日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="yokai.html">紹介：河野隼也『なぜ世界は、日本の妖怪に夢中なのか』― 商店街の町おこしが、世界へ広がるまで</a>
         <p class="feed-desc">12月7日の授業の小話。京都のさびれた商店街で始まった妖怪の仮装行列「百鬼夜行」が、電車・お寺・海外へ広がった20年。「好き」を企画にして続けるということ。</p>
         <ul class="tags"><li>読書</li><li>妖怪</li><li>企画</li><li>京都</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約5分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約3分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月13日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="3idiots.html">映画『きっと、うまくいく』― 「機械とは？」と、宇宙で使うペンの話</a>
         <p class="feed-desc">11月9日の授業の小話。インドの工科大学が舞台の映画（原題 3 Idiots）。「覚えている」と「分かっている」の違い、宇宙ペンと鉛筆の本当の話、「Aal Izz Well」。ネタバレなし。</p>
         <ul class="tags"><li>映画</li><li>インド</li><li>エンジニア</li><li>学び方</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約6分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約5分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
         <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月08日</div></div></div>
         <a class="feed-title" href="gallery.html">みんなの作品集 ― 「こんなゲームあったらいいな」（名前なしで掲載）</a>
-        <p class="feed-desc">tile-site で作った架空のゲームの紹介ページを、名前を出さずに並べました。カードを押すとページがそのまま開きます。ほかの人のアイデアや工夫を見てみよう。おすすめスポット（ch07）も、そろったら追加します。</p>
+        <p class="feed-desc">tile-site で作った架空のゲームの紹介ページを、名前を出さずに並べました。カードを押すとページがそのまま開きます。ほかの人のアイデアや工夫を見てみよう。</p>
         <ul class="tags"><li>作品集</li><li>ゲーム</li><li>tile-site</li></ul>
         <div class="feed-foot"><span class="read">🎮 作品集</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月07日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="bootstrap.html">フレームワークってなに？ ― Bootstrap で「クラスを付けるだけ」のページづくり（課題 bootstrap-spot）</a>
         <p class="feed-desc">ライブラリとフレームワークの違い、Bootstrap の歴史と便利なところ・弱点、CDN と integrity（指紋を自分で計算）、グリッド12マスとブレークポイント、ユーティリティ、コンポーネント、カスタマイズ。Bootstrap の中身の CSS を CH07 で自分で書いた CSS と見比べながら。【復習】Javadoc と本物のコード（Java の == と equals はなぜ結果が変わる？）。課題は CH07 のおすすめスポットを Bootstrap で作り直す。</p>
         <ul class="tags"><li>Bootstrap</li><li>フレームワーク</li><li>CSS</li><li>グリッド</li><li>課題</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約35分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約54分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月30日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="media.html">外部メディアを利用する ― 地図・YouTube・SNS をページに埋め込んで、OGP でシェアを整えよう（課題 ch07）</a>
         <p class="feed-desc">教科書 CHAPTER07。iframe のしくみと裏側の通信（開発ツールで追う）、背景画像の復習、Google マップ・mailto・Instagram・X・YouTube の埋め込み、レスポンシブ、OGP。先生のリポジトリ itc-kondo/ch07 を Fork して「わたしのおすすめスポット」ページを作り、Pages で公開して URL を提出。できた人はマイマップでカスタマイズ。</p>
         <ul class="tags"><li>HTML</li><li>iframe</li><li>YouTube</li><li>OGP</li><li>課題</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約25分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約47分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月30日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="extra.html">できた人用 追加課題 ― 言語とアルゴリズムで計算の速さを比べてみる ＆ Git で追加提出</a>
         <p class="feed-desc">tile-site が終わった人向け。競プロの問題を Python と C++ で解いて、言語やアルゴリズムで計算の速さがどう変わるかを自分の PC で体験（AtCoder のアカウントは無くてもOK）。tile-site を改良して追加のコミットを3回以上。</p>
         <ul class="tags"><li>競プロ</li><li>Python</li><li>C++</li><li>アルゴリズム</li><li>GitHub</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約12分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約12分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月16日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="tile-site.html">「こんなゲームあったらいいな」サイトを作ろう ― 2カラム × タイル型のレイアウト（できた人向け課題 tile-site）</a>
         <p class="feed-desc">03-form が終わった人向け。普段遊ぶゲームから気づいたことをヒントに、自分が遊びたい架空のゲームの紹介サイトを。画像は ChatGPT で作ってOK、参考コードを改造してもゼロから書いてもOK。</p>
         <ul class="tags"><li>CSS</li><li>レイアウト</li><li>Grid</li><li>ゲーム</li><li>課題</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約10分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約22分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月16日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="form-basics.html">フォームのしくみと、お問い合わせフォームを作ろう ― 入力したデータはどこへ行く？（課題 03-form）</a>
-        <p class="feed-desc">action・method・name の役割、GET と POST、URL の分解、HTTPS のしくみ、さまざまなフォーム部品。お問い合わせフォームを作って GitHub に新しい課題として提出するまで。</p>
+        <p class="feed-desc">action・method・name の役割、GET と POST、HTTPS の要点、さまざまなフォーム部品。お問い合わせフォームを作って GitHub に新しい課題として提出するまで。</p>
         <ul class="tags"><li>HTML</li><li>フォーム</li><li>HTTPS</li><li>URL</li><li>課題</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約18分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約21分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月09日 更新</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="gmo-incident.html">図解：GMO「お名前.com デスクトップクラウド」不正アクセス事件 ― 1本の合鍵から、2万台と利用者のPCまで</a>
-        <p class="feed-desc">1台への侵入から管理者の合鍵を奪われ、最大26,739台へ。ドライブ共有で自宅PCのファイルまで。11月2日の会見で分かったことを図解で。</p>
+        <p class="feed-desc">1台への侵入から管理者の合鍵を奪われ、影響した可能性があるのは最大26,739台。ドライブ共有で自宅PCのファイルまで。会社の発表と会見で分かったことを図解で。</p>
         <ul class="tags"><li>セキュリティ</li><li>不正アクセス</li><li>ランサムウェア</li><li>クラウド</li><li>リモートデスクトップ</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約10分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約8分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年11月09日</div></div></div>
-        <a class="feed-title" href="git-basics.html">小学生でもわかる Git と GitHub とホスティングのしくみ ― 隠しフォルダ「.git」の正体から、サイトが届くまで</a>
-        <p class="feed-desc">add・commit・push で .git の中では本当に何が起きているのか。GitHub Pages でサイトが届くまでを、本物のデータでのぞきます。</p>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
+        <a class="feed-title" href="git-basics.html">Git と GitHub とホスティングのしくみ ― 隠しフォルダ「.git」の正体から、サイトが届くまで</a>
+        <p class="feed-desc">add・commit・push をすると、かくしフォルダ .git の中で何が起きるのか。GitHub がやっていること、Pages で公開されるまでも、図と本物の出力で。</p>
         <ul class="tags"><li>GitHub</li><li>GitHub Pages</li><li>ホスティング</li><li>Tips</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約11分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約12分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年10月27日 更新</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="vscode.html">VS Code 概要とインストール・セットアップ手順書</a>
         <p class="feed-desc">Vim との違い、Ubuntu へのインストール、GitHub への課題の上げ方（03-18）と GitHub Pages での公開、Vagrant からやる場合まで。</p>
         <ul class="tags"><li>VSCode</li><li>GitHub</li><li>Ubuntu</li><li>Tips</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約28分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約30分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年10月05日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="threejs.html">Three.js 入門 ― ブラウザで3Dを動かそう</a>
         <p class="feed-desc">HTML/CSS の次の一歩。なぜ今流行っているのか、3D の基本、HTML 1枚で回る立方体まで。</p>
         <ul class="tags"><li>Three.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>3D</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約5分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約7分</span></div>
       </li>
       
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年10月26日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="games.html">超大作ゲームの技術と数字 ― サイバーパンク2077・GTA V・GTA VI</a>
-        <p class="feed-desc">PC の技術要件、売上、プレイヤー数、何がすごいのか。</p>
+        <p class="feed-desc">GTA VI の発売（2026年11月19日）後に更新。必要な PC の性能、開発費、売れた本数、何がすごいのか。</p>
         <ul class="tags"><li>ゲーム</li><li>GTA</li><li>サイバーパンク2077</li><li>グラフィックス</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約7分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約6分</span></div>
       </li>
       <li class="feed-card" data-cat="column">
-        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年10月05日</div></div></div>
+        <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">2026年12月21日 更新</div></div></div>
         <a class="feed-title" href="sekai-seifuku.html">要約：岡田斗司夫『「世界征服」は可能か？』</a>
         <p class="feed-desc">悪の組織から学ぶ、組織と社会のしくみ。結論は「たぶん可能。でも割に合わない」。</p>
         <ul class="tags"><li>読書</li><li>要約</li><li>組織論</li></ul>
-        <div class="feed-foot"><span class="read">🕒 約4分で読めます</span></div>
+        <div class="feed-foot"><span class="read">🕒 読むだけなら約4分</span></div>
       </li>
       <li class="feed-card" data-cat="class">
         <div class="feed-user"><span class="avatar">K</span><div><div class="name">@itc-kondo</div><div class="date">サンプル</div></div></div>
@@ -191,8 +217,9 @@
     <div class="box">
       <h2>まずはここから</h2>
       <ul>
-        <li><a href="git-basics.html">Git と GitHub のしくみ（小学生でもわかる）</a></li>
+        <li><a href="git-basics.html">Git と GitHub のしくみ</a></li>
         <li><a href="vscode.html#git">課題を GitHub に上げる手順（03-18）</a></li>
+        <li><a href="network.html#cache">push したのにページが変わらない時</a></li>
         <li><a href="vscode.html#nested-git">うまく push できない時（親フォルダの Git）</a></li>
       </ul>
     </div>

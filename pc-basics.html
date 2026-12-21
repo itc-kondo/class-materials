@@ -47,14 +47,14 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>コンピューターの根っこ ― ビット・メモリ・OS・ミドルウェア・アプリ</h1></div>
   <ul class="tags"><li>ビット</li><li>メモリ</li><li>ヒープ</li><li>OS</li><li>ミドルウェア</li><li>C言語</li></ul>
-  <p class="article-dates"><span>投稿日 2026年12月14日</span></p>
-  <p class="note">HTML・CSS・JavaScript、Python、Java……どんな言語で書いたプログラムも、最後はコンピューターの中で<strong>0 と 1</strong> になって動いています。このページでは、ふだん見えない「コンピューターの根っこ」を、下から順にのぞきます。<br>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月14日</span><span>更新日 2026年12月21日</span></p>
+  <p class="note">HTML・CSS・JavaScript、Python、Java……どんな言語で書いたプログラムも、最後はコンピューターの中で<strong>0 と 1</strong> になって動いています。このページでは、ふだん見えない「コンピューターの根っこ」を、下から順にのぞきます。部品そのもの（トランジスタ・CPU・メモリ）の話は、前編の<a href="hardware.html">「PC の中身」</a>にあります。<br>
   ① <strong>ビット</strong>（画面のドットもビット）　② <strong>ビット計算</strong>　③ <strong>メモリ</strong>　④ プログラムの<strong>メモリ領域</strong>（スタック・<strong>ヒープ</strong>）　⑤ <strong>OS・ミドルウェア・アプリ</strong>の層　⑥ キーを押してから画面に文字が出るまで</p>
   <p class="note">C 言語のプログラムは、どれも<strong>先生の PC（Mac・Apple M3 Pro）で実際に動かした結果</strong>を載せています。Ubuntu でも <code>gcc ファイル名.c -o 名前</code> → <code>./名前</code> で同じように試せます（番地の数字は PC ごと・毎回ちがいます）。</p>
 
   <!-- ===================================================== -->
   <h2 id="bit">1. すべては「ビット」― 0 か 1 か</h2>
-  <p>コンピューターの中にあるのは、<strong>ON か OFF かの小さなスイッチ（トランジスタ）</strong>だけです。これを <strong>1 と 0</strong> で表し、その1けたを<strong>ビット（bit）</strong>と言います。8ビットまとめたものが<strong>1バイト（byte）</strong>です。</p>
+  <p>コンピューターは、電圧が高いか低いかのような<strong>はっきり区別できる2つの状態</strong>を <strong>1 と 0</strong> で表します。その1けたが<strong>ビット（bit）</strong>です。小さなスイッチの<a href="hardware.html#transistor">トランジスタ</a>をいくつも組み合わせると、この 0 と 1 を<a href="hardware.html#adder">計算</a>したり<a href="hardware.html#memory">覚え</a>たりできます。8ビットまとめたものが<strong>1バイト（byte）</strong>です。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>単位</th><th>大きさ</th><th>だいたい何が入る？</th></tr></thead>
     <tbody>
@@ -78,9 +78,9 @@
       <tr><td><code>あ</code></td><td class="mono">E3 81 82</td><td class="mono">11100011 10000001 10000010（3バイト）</td></tr>
     </tbody>
   </table></div>
-  <p><code>A</code> と <code>a</code> は、<strong>左から3番目のビットが1つ違うだけ</strong>です。大文字と小文字の変換は、このビットを切りかえるだけでできる、うまい作りになっています。数字の <code>1</code> と、文字の <code>"1"</code> も、中身のビットはまったく別物です。</p>
+  <p><code>A</code> と <code>a</code> は、<strong>左から3番目のビットが1つ違うだけ</strong>です。大文字と小文字の変換は、このビットを切りかえるだけでできます（英字の話です）。数の <code>1</code>（00000001）と、文字の <code>"1"</code>（00110001）も、中身のビットは別物です。</p>
 
-  <h3 id="screen">画面もビット ― 1ドットは24個のスイッチ</h3>
+  <h3 id="screen">画面もビット ― 1ドットは24ビット</h3>
   <p>画面は、小さな点（<strong>ピクセル</strong>）の集まりです。1つのピクセルの色は、<strong>赤（R）・緑（G）・青（B）の光の強さ</strong>をそれぞれ 0〜255（8ビット）で表します。つまり<strong>1ピクセル ＝ 24ビット</strong>。CSS の <code>#FF8800</code> は、R=FF・G=88・B=00 という、このビットそのものです。</p>
   <div class="bdemo">
     <h4>🎨 やってみよう：ビットを切りかえて、1ピクセルの色を作る</h4>
@@ -88,7 +88,7 @@
       <div id="rgbbits"></div>
       <div><div class="swatch" id="sw"></div><p class="mono" id="hex" style="margin:8px 0 0;font-size:1.2rem"></p><p class="mono" id="dec" style="margin:0"></p></div>
     </div>
-    <p class="date" style="margin:10px 0 0">左のビットが「重い」（いちばん左は 128、いちばん右は 1）。R の左はしだけ ON にすると、赤の明るさが半分（128）になります。</p>
+    <p class="date" style="margin:10px 0 0">左のビットが「重い」（いちばん左は 128、いちばん右は 1）。R の左はしだけ ON にすると、赤の数値が 128 になります。</p>
   </div>
   <p>白黒の絵なら、もっと単純で <strong>1ピクセル ＝ 1ビット</strong>（1 なら黒、0 なら白）です。下のマスを押すと、各行の8ビットが1バイトの数字になります。昔のゲーム機の文字や絵は、こうやって<strong>バイトの並び</strong>として作られていました。</p>
   <div class="bdemo">
@@ -104,14 +104,14 @@
       <tr><td>先生の Mac（3456×2234）</td><td>約772万</td><td>約23MB（色の透明度もふくめ1ピクセル4バイトだと約31MB）</td></tr>
     </tbody>
   </table></div>
-  <p>この「画面1枚ぶんのビット」は、メモリの中に置かれていて（<strong>フレームバッファ</strong>）、画面はそれを<strong>1秒に60回ほど</strong>読み取って光らせています。フルHDでも、毎秒 6MB × 60 ＝ <strong>約360MB</strong>。動画やゲームがメモリと GPU（画面専用の計算装置）をたくさん使うのは、このためです。</p>
+  <p>この「画面1枚ぶんのビット」は、メモリの中に置かれていて（<strong>フレームバッファ</strong>）、画面はそれを<strong>1秒に60回ほど</strong>読み取って光らせています。フルHDでも、毎秒 6MB × 60 ＝ <strong>約360MB</strong>。動画やゲームがメモリと GPU（同じような計算を大量に同時に進めるのが得意な部品）をたくさん使うのは、このためです。</p>
 
   <!-- ===================================================== -->
   <h2 id="calc">2. ビット計算 ― 2進数とビット演算</h2>
   <h3 id="binary">2進数</h3>
   <p>ふだん使う10進数は「10になったら位が上がる」、2進数は「<strong>2になったら位が上がる</strong>」数え方です。各けたの重みは、右から <strong>1, 2, 4, 8, 16, 32, 64, 128</strong>……と2倍になります。</p>
-  <div class="code-frame"><span class="code-name">2進数 → 10進数</span><pre><code>  0 0 0 0 1 1 0 0   （2進数）
-128 64 32 16 8 4 2 1   （各けたの重み）
+  <div class="code-frame"><span class="code-name">2進数 → 10進数</span><pre><code>  0   0   0   0   1   1   0   0   （2進数）
+128  64  32  16   8   4   2   1   （各けたの重み）
 
 → 8 + 4 = 12</code></pre></div>
   <div class="code-frame"><span class="code-name">2進数の足し算（くり上がり）</span><pre><code>   0 1 1 0   ( 6)
@@ -123,7 +123,6 @@
   <p>ビットどうしを1けたずつ計算する方法です。C・Java・Python・JavaScript など、多くの言語で同じ記号が使えます。</p>
   <div class="code-frame"><span class="code-name">bits.c</span><pre><code>#include &lt;stdio.h&gt;
 #include &lt;stdint.h&gt;
-#include &lt;limits.h&gt;
 
 void bin8(const char *label, uint8_t v) {
     printf("%-10s", label);
@@ -143,11 +142,10 @@ int main(void) {
 
     uint8_t max8 = 255;
     max8 = max8 + 1;                 // 8ビットにおさまらない！
-    printf("\n255 + 1 (8ビット) = %d\n", max8);
+    printf("\n255 + 1 (8ビット)         = %d\n", max8);
 
-    int big = INT_MAX;               // 32ビットの int の最大値
-    printf("INT_MAX       = %d\n", big);
-    printf("INT_MAX + 1   = %d\n", (int)((unsigned)big + 1u));
+    uint32_t max32 = 4294967295u;    // 32ビットで表せる、いちばん大きい数
+    printf("4294967295 + 1 (32ビット) = %u\n", max32 + 1);
 
     uint32_t color = 0xFF8800;       // オレンジ色（R=FF, G=88, B=00）
     printf("\ncolor = #%06X → R=%d G=%d B=%d\n", color,
@@ -162,9 +160,8 @@ a ^ b     00000110  (  6)
 a &lt;&lt; 1    00011000  ( 24)
 a &gt;&gt; 2    00000011  (  3)
 
-255 + 1 (8ビット) = 0
-INT_MAX       = 2147483647
-INT_MAX + 1   = -2147483648
+255 + 1 (8ビット)         = 0
+4294967295 + 1 (32ビット) = 0
 
 color = #FF8800 → R=255 G=136 B=0</code></pre></div>
   <div class="table-wrap"><table>
@@ -173,28 +170,29 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
       <tr><td><code>&amp;</code>（AND）</td><td>両方 1 の時だけ 1</td><td>必要なビットだけ取り出す（上の <code>&amp; 0xFF</code> で色の1つ分だけ取り出している）</td></tr>
       <tr><td><code>|</code>（OR）</td><td>どちらかが 1 なら 1</td><td>ビットを ON にする（設定のフラグを足す）</td></tr>
       <tr><td><code>^</code>（XOR）</td><td>ちがえば 1</td><td>ビットを反転する、暗号</td></tr>
-      <tr><td><code>&lt;&lt;</code> / <code>&gt;&gt;</code>（シフト）</td><td>左右にずらす</td><td>左に1つで2倍、右に1つで半分。色を R・G・B に分ける</td></tr>
+      <tr><td><code>&lt;&lt;</code> / <code>&gt;&gt;</code>（シフト）</td><td>左右にずらす</td><td>0以上の数なら、左に1つで2倍（けたに収まる時）、右に1つで半分（はしたは切り捨て）。色を R・G・B に分ける</td></tr>
     </tbody>
   </table></div>
 
   <h3 id="overflow">あふれる数（オーバーフロー）</h3>
-  <p>上の結果で、<strong>8ビットの 255 に 1 を足すと 0</strong> に、<strong>32ビットの最大値 2,147,483,647 に 1 を足すとマイナス</strong>になりました。用意したビットのけた数を超えると、<strong>くり上がった1が入る場所がなく、消えてしまう</strong>からです（車の走行距離メーターが 999999 の次に 000000 に戻るのと同じ）。</p>
+  <p>上の結果で、<strong>8ビットの 255 に 1 を足しても、32ビットの 4,294,967,295 に 1 を足しても 0</strong> になりました。用意したビットのけた数を超えると、<strong>くり上がった1が入る場所がなく、消えてしまう</strong>からです（車の走行距離メーターが 999999 の次に 000000 に戻るのと同じ）。</p>
+  <p>プラスとマイナスの両方を表す整数（C の <code>int</code> など）は、1ビットを符号に使うので、32ビットなら上限は約21億です。上限を超えた時にどうなるかは言語ごとに決まりがちがい、<strong>C の <code>int</code> では「何が起きるか決まっていない」</strong>ので、超えないように書く必要があります。</p>
   <ul>
-    <li><strong>YouTube の再生回数</strong>：2014年、PSY の「江南スタイル」の再生回数が 32ビットの上限（約21億）を超えそうになり、YouTube は数え方を 64ビットに変えた</li>
+    <li><strong>YouTube の再生回数</strong>：2014年、PSY の「江南スタイル」の再生回数が、符号つき 32ビットの上限（約21億）を超えそうになり、YouTube は数え方を 64ビットに変えた</li>
     <li><strong>2038年問題</strong>：時刻を「1970年からの秒数」として 32ビットで数えている古いシステムは、2038年1月19日にあふれてしまう</li>
   </ul>
 
   <!-- ===================================================== -->
   <h2 id="memory">3. メモリ ― 番地のついた、巨大なロッカー</h2>
-  <p>プログラムやデータは、動いている間<strong>メモリ（RAM）</strong>に置かれます。メモリは<strong>1バイトずつ番号（アドレス・番地）がついた、巨大なロッカー</strong>のようなものです。先生の Mac のメモリは 18GB、つまり<strong>約193億個のロッカー</strong>があります。</p>
-  <p>CPU は「○番地の中身を持ってきて」「○番地にこれをしまって」をものすごい速さでくり返して計算しています。ただし、置き場所によって速さがまるで違います。</p>
+  <p>プログラムやデータは、動いている間<strong>メモリ（RAM）</strong>に置かれます。メモリは<strong>1バイトずつ番号（アドレス・番地）がついた、巨大なロッカー</strong>のようなものです。先生の Mac のメモリは 18GB。メモリでは 1GB を 1,024×1,024×1,024 バイト（正確に書くと GiB）で数えるので、<strong>約193億個のロッカー</strong>があります。</p>
+  <p>CPU は「○番地の中身を持ってきて」「○番地にこれをしまって」をものすごい速さでくり返して計算しています（<a href="hardware.html#memory">1ビットを覚えるしくみ</a>）。ただし、置き場所によって速さがまるで違います（くらべ方は<a href="hardware.html#speed">PC の中身：速さのちがい</a>）。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>置き場所</th><th>大きさ（だいたい）</th><th>速さ（だいたい）</th><th>電源を切ると</th></tr></thead>
+    <thead><tr><th>置き場所</th><th>大きさ（だいたい）</th><th>中身が届くまでの待ち時間</th><th>電源を切ると</th></tr></thead>
     <tbody>
-      <tr><td>レジスタ（CPU の中）</td><td>数百バイト</td><td>いちばん速い</td><td>消える</td></tr>
-      <tr><td>キャッシュ（CPU の中）</td><td>数MB〜数十MB</td><td>とても速い</td><td>消える</td></tr>
-      <tr><td><strong>メモリ（RAM）</strong></td><td>8〜64GB</td><td>速い（キャッシュの数十〜百分の一）</td><td><strong>消える</strong></td></tr>
-      <tr><td>SSD / HDD（ストレージ）</td><td>数百GB〜数TB</td><td>遅い（メモリの数百〜数万分の一）</td><td><strong>残る</strong></td></tr>
+      <tr><td>レジスタ（CPU の中）</td><td>数百バイト</td><td>いちばん短い</td><td>消える</td></tr>
+      <tr><td>キャッシュ（CPU の中）</td><td>数MB〜数十MB</td><td>とても短い</td><td>消える</td></tr>
+      <tr><td><strong>メモリ（RAM）</strong></td><td>8〜64GB</td><td>短い（それでも、いちばん近いキャッシュの約100倍）</td><td><strong>消える</strong></td></tr>
+      <tr><td>SSD / HDD（ストレージ）</td><td>数百GB〜数TB</td><td>長い（SSD でメモリの約1,000倍、HDD はさらにその約100倍）</td><td><strong>残る</strong></td></tr>
     </tbody>
   </table></div>
   <p class="note">保存していない文章が、パソコンが落ちると消えるのは、それが<strong>メモリ（電源を切ると消える）</strong>にしかなかったからです。「保存」は、メモリの中身を<strong>ストレージ（残る）</strong>に書き出すことです。メモリが足りなくなると、OS はストレージを「仮のメモリ」として使い始めるので、パソコンが急に重くなります。</p>
@@ -202,9 +200,9 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
 
   <!-- ===================================================== -->
   <h2 id="regions">4. プログラムのメモリ領域 ― コード・データ・ヒープ・スタック</h2>
-  <p>プログラムを実行すると、OS はそのプログラム専用のメモリを用意し、<strong>使い道ごとに4つの場所（領域）</strong>に分けて使います。</p>
+  <p>プログラムを実行すると、OS はそのプログラム専用の<strong>番地の世界（仮想アドレス空間）</strong>を用意します。その中は<strong>使い道ごとの場所（領域）</strong>に分かれています。ほかにもありますが、代表的な4つを見てみましょう。</p>
   <figure>
-    <svg viewBox="0 0 760 380" role="img" aria-label="プログラムのメモリは、番地の小さい方からコード領域、データ領域、ヒープ領域（上に伸びる）、空き、スタック領域（下に伸びる）の順に並ぶ" font-size="13">
+    <svg viewBox="0 0 760 392" role="img" aria-label="プログラムのメモリは、番地の小さい方からコード領域、データ領域、ヒープ領域（上に伸びる）、空き、スタック領域（下に伸びる）の順に並ぶ" font-size="13">
       <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
       <text x="40" y="24" class="dg-quiet">番地が大きい</text>
       <rect x="40" y="34" width="300" height="60" rx="6" class="dg-main"/>
@@ -223,7 +221,7 @@ color = #FF8800 → R=255 G=136 B=0</code></pre></div>
       <text x="190" y="324" text-anchor="middle" class="dg-ink">データ領域（グローバル変数）</text>
       <rect x="40" y="338" width="300" height="30" rx="6" class="dg-box"/>
       <text x="190" y="358" text-anchor="middle" class="dg-ink">コード領域（プログラムの命令）</text>
-      <text x="40" y="380" class="dg-quiet">番地が小さい</text>
+      <text x="40" y="384" class="dg-quiet">番地が小さい</text>
       <text x="380" y="64" class="dg-ink" font-family="ui-monospace,monospace">hp    0x16d3ee588</text>
       <text x="380" y="280" class="dg-ink" font-family="ui-monospace,monospace">items 0x147606080</text>
       <text x="380" y="324" class="dg-ink" font-family="ui-monospace,monospace">score 0x102a18000</text>
@@ -270,11 +268,11 @@ int main(void) {
 データ領域   score     : 0x104b4c000
 ヒープ領域   items     : 0x121606080
 スタック領域 hp        : 0x16b2ba588</code></pre></div>
-  <p><code>0x</code> で始まる数字が<strong>番地（16進数）</strong>です。<strong>コード ＜ データ ＜ ヒープ ＜ スタック</strong>の順に番地が大きくなっているのが分かります。そして、<strong>実行するたびに番地が変わっています</strong>。これは、攻撃する人に「どこに何があるか」を読まれないよう、OS がわざと毎回ずらしているからです（<strong>ASLR</strong> というセキュリティの仕組み）。</p>
+  <p><code>0x</code> で始まる数字が<strong>番地（16進数）</strong>です。<strong>コード ＜ データ ＜ ヒープ ＜ スタック</strong>の順に番地が大きくなっているのが分かります（並び方は OS によって変わります）。そして、<strong>実行するたびに番地が変わっています</strong>。これは、攻撃する人に「どこに何があるか」を読まれないよう、OS がわざと毎回ずらしているからです（<strong>ASLR</strong> というセキュリティの仕組み）。</p>
   <p class="note">Ubuntu では、<code>cat /proc/self/maps</code> と打つと、いま動いている <code>cat</code> コマンド自身のメモリの地図が表示されます。<code>[heap]</code> や <code>[stack]</code> と書かれた行を探してみよう。</p>
 
   <h3 id="stack">スタック ― 使い切るとプログラムが落ちる</h3>
-  <p>スタックは、関数を呼ぶたびに<strong>お皿を積むように</strong>上に積み、関数が終わると一番上から片づける場所です（後から積んだものから先に取る＝<strong>後入れ先出し</strong>）。速くて自動で片づくので便利ですが、<strong>大きさが決まっていて小さい</strong>（Mac や Ubuntu では、ふつう 8MB ほど）という弱点があります。</p>
+  <p>スタックは、関数を呼ぶたびに<strong>お皿を積むように</strong>重ね、関数が終わると最後に積んだものから片づける場所です（後から積んだものから先に取る＝<strong>後入れ先出し</strong>。上の図では、番地の小さい方へ「下向きに」積んでいきます）。速くて自動で片づくので便利ですが、<strong>大きさが決まっていて小さい</strong>（Mac や Ubuntu では、ふつう 8MB ほど）という弱点があります。</p>
   <div class="code-frame"><span class="code-name">overflow.c（わざとスタックを使い切る）</span><pre><code>#include &lt;stdio.h&gt;
 
 int depth = 0;
@@ -294,8 +292,8 @@ int main(void) {
   <div class="code-frame"><span class="code-name">実行結果</span><pre><code>…
 6000 回目（約 6000 KB）
 7000 回目（約 7000 KB）
-（ここでプログラムが止まる。終了コードは 139）</code></pre></div>
-  <p class="note">終了コード 139 は「OS に強制終了された（Segmentation fault）」という印です。ターミナルには <code>segmentation fault</code>（Ubuntu の bash なら <code>Segmentation fault (core dumped)</code>）のように表示されます。</p>
+（ここでプログラムが止まる。先生の PC では終了コード 139）</code></pre></div>
+  <p class="note">試す時は <code>gcc -O0 overflow.c -o overflow</code> のように <code>-O0</code>（最適化しない）を付けます。付けないと、コンパイラが気をきかせてスタックを使わない形に直すことがあります。終了コード 139 は「OS に強制終了された（Segmentation fault）」という印です。ターミナルには <code>segmentation fault</code>（Ubuntu の bash なら <code>Segmentation fault (core dumped)</code>）のように表示されます。</p>
   <p>約 7〜8MB 積んだところで、スタックの外にはみ出して、<strong>OS にプログラムを強制終了</strong>されました（<strong>スタックオーバーフロー</strong>）。プログラマーの質問サイト「Stack Overflow」の名前は、このエラーから来ています。終わりのない再帰（自分で自分を呼び続ける関数）を書いてしまった時によく起きます。</p>
 
   <h3 id="heap">ヒープ ― 借りたら、返す</h3>
@@ -304,21 +302,23 @@ int main(void) {
 #include &lt;stdlib.h&gt;
 
 int main(void) {
+    int size = 100 * 1024 * 1024;              // 100MB
     for (int i = 1; i &lt;= 5; i++) {
-        char *p = malloc(100 * 1024 * 1024);   // ヒープから 100MB 借りる
-        for (int j = 0; j &lt; 100 * 1024 * 1024; j += 4096) p[j] = 1;  // 実際に使う
+        char *p = malloc(size);                // ヒープから 100MB 借りる
+        if (p == NULL) { printf("借りられなかった\n"); return 1; }
+        for (int j = 0; j &lt; size; j += 4096) p[j] = 1;  // 実際に使う
         printf("%d 回目：合計 %d MB 借りっぱなし\n", i, i * 100);
         // free(p); を書き忘れている！
     }
     return 0;
 }</code></pre></div>
-  <div class="code-frame"><span class="code-name">実行結果（/usr/bin/time -l で、使ったメモリの最大量も表示）</span><pre><code>1 回目：合計 100 MB 借りっぱなし
+  <div class="code-frame"><span class="code-name">実行結果（Mac：/usr/bin/time -l ./leak で、使ったメモリの最大量も表示）</span><pre><code>1 回目：合計 100 MB 借りっぱなし
 2 回目：合計 200 MB 借りっぱなし
 3 回目：合計 300 MB 借りっぱなし
 4 回目：合計 400 MB 借りっぱなし
 5 回目：合計 500 MB 借りっぱなし
-           525385728  maximum resident set size</code></pre></div>
-  <p>最後の数字が、このプログラムが一番多い時に使っていたメモリ（約 <strong>525MB</strong>）です。返さずに借り続けると、使ったメモリがどんどん増えていきます。これを<strong>メモリリーク（メモリの漏れ）</strong>と言います。何日も動き続けるサーバーやアプリでこれが起きると、だんだん重くなり、最後は落ちてしまいます。</p>
+           525336576  maximum resident set size</code></pre></div>
+  <p>最後の数字が、このプログラムが一番多い時に使っていたメモリ（約 <strong>525MB</strong>。単位はバイト）です。Ubuntu では <code>/usr/bin/time -v ./leak</code> と打ち、<code>Maximum resident set size (kbytes)</code> の行を見ます（<strong>単位は KB</strong>。コマンドがない時は <code>sudo apt install time</code>）。返さずに借り続けると、使ったメモリがどんどん増えていきます。これを<strong>メモリリーク（メモリの漏れ）</strong>と言います。何日も動き続けるサーバーやアプリでこれが起きると、だんだん重くなり、最後は落ちてしまいます。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>言語</th><th>ヒープの片づけ方</th></tr></thead>
     <tbody>
@@ -333,7 +333,7 @@ int main(void) {
     <thead><tr><th></th><th>スタック</th><th>ヒープ</th></tr></thead>
     <tbody>
       <tr><td>大きさ</td><td>小さい（数MB）</td><td>大きい（メモリが許す限り）</td></tr>
-      <tr><td>速さ</td><td>とても速い</td><td>スタックよりは遅い</td></tr>
+      <tr><td>場所を用意する手間</td><td>とても軽い（目印をずらすだけ）</td><td>空いている場所を探して管理するぶん、手間がかかる</td></tr>
       <tr><td>片づけ</td><td>関数が終わると自動</td><td>自分で返す／GC</td></tr>
       <tr><td>起きがちな失敗</td><td>スタックオーバーフロー</td><td>メモリリーク</td></tr>
     </tbody>
@@ -346,16 +346,16 @@ int main(void) {
     <svg viewBox="0 0 760 330" role="img" aria-label="下からハードウェア、OS、ミドルウェア、アプリケーションの4段。それぞれの具体例" font-size="13">
       <rect x="20" y="16" width="720" height="62" rx="10" class="dg-main"/>
       <text x="40" y="42" font-weight="600" class="dg-ink">④ アプリケーション</text>
-      <text x="40" y="64" font-size="12" class="dg-quiet">人が直接使うソフト：VS Code、Chrome、LINE、ゲーム、自分で作った Web アプリ</text>
+      <text x="40" y="64" font-size="13" class="dg-quiet">人が直接使うソフト。例：VS Code、Chrome、自分で作った Web アプリ</text>
       <rect x="20" y="88" width="720" height="62" rx="10" class="dg-box"/>
       <text x="40" y="114" font-weight="600" class="dg-ink">③ ミドルウェア</text>
-      <text x="40" y="136" font-size="12" class="dg-quiet">アプリが共通で使う土台：Web サーバー（nginx）、データベース（MySQL）、Java の実行環境（JVM）</text>
+      <text x="40" y="136" font-size="13" class="dg-quiet">アプリが共通で使う土台。例：Web サーバー、データベース、Java の実行環境（JVM）</text>
       <rect x="20" y="160" width="720" height="62" rx="10" class="dg-box"/>
       <text x="40" y="186" font-weight="600" class="dg-ink">② OS（オペレーティングシステム）</text>
-      <text x="40" y="208" font-size="12" class="dg-quiet">ハードウェアの管理係：Ubuntu（Linux）、Windows、macOS、Android、iOS。メモリを配る、ファイル、ネットワーク、画面</text>
+      <text x="40" y="208" font-size="13" class="dg-quiet">ハードウェアの管理係。例：Ubuntu（Linux）、Windows、macOS</text>
       <rect x="20" y="232" width="720" height="62" rx="10" class="dg-zone"/>
       <text x="40" y="258" font-weight="600" class="dg-ink">① ハードウェア</text>
-      <text x="40" y="280" font-size="12" class="dg-quiet">CPU・メモリ・SSD・GPU・キーボード・画面・ネットワーク（ここでは全部ビット）</text>
+      <text x="40" y="280" font-size="13" class="dg-quiet">実際に計算・記憶・表示する部品。例：CPU、メモリ、SSD</text>
       <text x="380" y="318" text-anchor="middle" font-size="12" class="dg-quiet">上の段は、すぐ下の段に「お願い」するだけで、その下のことを知らなくても動ける</text>
     </svg>
     <figcaption>ソフトウェアは、下の段の上に積み重なって動いている</figcaption>
@@ -386,10 +386,10 @@ int main(void) {
 
   <!-- ===================================================== -->
   <h2 id="journey">6. キーを1つ押してから、画面に文字が出るまで</h2>
-  <p>最後に、VS Code で <kbd>A</kbd> を押してから、画面に「A」が出るまでを、全部の段を通して追いかけてみます（実際にはもっと細かい手順がありますが、大きな流れです）。</p>
+  <p>最後に、VS Code で <kbd>Shift</kbd> を押しながら <kbd>A</kbd> を押してから、画面に「A」が出るまでを、全部の段を通して追いかけてみます（実際にはもっと細かい手順がありますが、大きな流れです）。</p>
   <ol>
-    <li><strong>ハードウェア</strong>：キーボードが「A のキーが押された」という<strong>番号（ビット）</strong>を USB で送る</li>
-    <li><strong>OS</strong>：CPU に「割り込み」が入り、OS のキーボード用のプログラム（ドライバ）が受け取る。いま前にあるウィンドウ（VS Code）に「A が押された」と伝える</li>
+    <li><strong>ハードウェア</strong>：キーボードが「Shift と、A の場所のキーが押された」という<strong>キーの番号（ビット）</strong>を送る。文字コードではなく、キーの番号</li>
+    <li><strong>OS</strong>：CPU に「割り込み」が入り、OS のキーボード用のプログラム（ドライバ）が受け取る。キーの番号と Shift の状態から<strong>「A」という文字に決め</strong>、いま前にあるウィンドウ（VS Code）に伝える（日本語入力がオンなら、ここで変換が入る）</li>
     <li><strong>ミドルウェア</strong>：VS Code は Electron（中身は Chrome と同じ仕組み）の上で動いている。そのイベントを、VS Code の JavaScript に届ける</li>
     <li><strong>アプリ</strong>：VS Code が、文字の列（メモリの中）に <code>A</code>（01000001）を追加し、「画面を描き直して」とお願いする</li>
     <li><strong>ミドルウェア → OS → ハードウェア</strong>：フォントの形から「A」のピクセルを計算し、GPU が<strong>フレームバッファ（メモリの中の画面1枚ぶんのビット）</strong>を書きかえる</li>

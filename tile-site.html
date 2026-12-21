@@ -32,7 +32,7 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>「こんなゲームあったらいいな」サイトを作ろう ― 2カラム × タイル型のレイアウト（できた人向け課題 tile-site）</h1></div>
   <ul class="tags"><li>HTML</li><li>CSS</li><li>レイアウト</li><li>Flexbox</li><li>Grid</li><li>課題</li></ul>
-  <p class="article-dates"><span>投稿日 2026年11月16日</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年11月16日</span></p>
 
   <p class="note"><strong>03-form が終わった人向けの課題です。</strong><br>
   ① <strong>2カラム</strong>と<strong>タイル型</strong>ってどんなレイアウト？<br>
@@ -45,9 +45,9 @@
 
   <!-- ===================================================== -->
   <h2 id="what">1. 2カラムとタイル型ってなに？</h2>
-  <figure>
-    <img src="img/tile/t1-board.webp" alt="壁の掲示板の左の広い区画に同じ大きさのカードが3列×2段に並び、右の細い区画にプロフィールの紙が縦に並んでいて、2人の子どもがカードを貼る場所を相談しているイラスト" width="1280" height="721" loading="lazy">
-    <figcaption>ページは掲示板と同じ。左の広い場所に同じ大きさのカード（タイル）を並べ、右の細い場所に案内を貼る</figcaption>
+  <figure class="illust">
+    <img src="img/tile/t1-board.webp" alt="ホワイトボードの左の広い場所に同じ大きさのカードが3列×2段に並び、右の細い場所に縦長の情報欄があって、2人の学生が配置を相談しているイラスト" width="1280" height="720" loading="lazy">
+    <figcaption>ページの設計は、ボードにカードを並べるのと同じ。左の広い場所に同じ大きさのカード（タイル）を並べ、右の細い場所に案内を貼る</figcaption>
   </figure>
   <p>Web ページの「並べ方」には名前が付いています。</p>
   <div class="table-wrap"><table>
@@ -168,7 +168,7 @@ git push -u origin main</code></pre></div>
     <li><strong>Settings</strong> → <strong>Pages</strong> → Branch：<strong>main</strong> ／ <strong>/(root)</strong> → <strong>Save</strong></li>
     <li>数分後、<code>https://h-kondo.github.io/tile-site/</code> で見られるようになる</li>
   </ol>
-  <p>今回は <code>index.html</code> がリポジトリの<strong>一番上</strong>にあるので、URL は <code>/tile-site/</code> で終わります（ch03 の時の <code>/ch03/03-form/</code> とのちがいを、3章の「URL の分解」を思い出して考えてみよう）。手順の詳しい説明は <a href="vscode.html#step6">VS Code 手順書の STEP 6〜8</a> と同じです。</p>
+  <p>今回は <code>index.html</code> がリポジトリの<strong>一番上</strong>にあるので、URL は <code>/tile-site/</code> で終わります（ch03 の時の <code>/ch03/03-form/</code> とのちがいは、<a href="network.html#url">「通信のしくみ」の2章（URL）</a>で確かめられます）。手順の詳しい説明は <a href="vscode.html#step6">VS Code 手順書の STEP 6〜8</a> と同じです。</p>
 
   <!-- ===================================================== -->
   <h2 id="step2">4. STEP 2. コースを選んで、設計図を描く</h2>
@@ -422,8 +422,8 @@ main {
     <thead><tr><th>目印</th><th>ファイル</th><th>変えること</th><th></th></tr></thead>
     <tbody>
       <tr><td>★①</td><td>index.html</td><td>ゲームの名前とキャッチコピー（<code>title</code> も忘れずに）</td><td><strong>必須</strong></td></tr>
-      <tr><td>★②</td><td>index.html</td><td>タイルの見出しと文を、自分のゲームの見どころに。<strong>7枚目を足してみる</strong>（どこをコピーすればいい？）</td><td><strong>必須</strong></td></tr>
-      <tr><td>★③</td><td>index.html</td><td>画像を自分のゲームのものに（ChatGPT で作ってOK）。<code>alt</code> も書きかえる</td><td><strong>必須</strong></td></tr>
+      <tr><td>★②</td><td>index.html</td><td>タイルの見出しと文を、自分のゲームの見どころに。できたら7枚目を足してみる（どこをコピーすればいい？）</td><td><strong>必須</strong></td></tr>
+      <tr><td>★③</td><td>index.html</td><td>画像を自分のゲームのものに（ChatGPT で作ってOK）。<code>alt</code> も書きかえる。画像を使わず<strong>色の箱</strong>にしてもよい</td><td><strong>必須</strong></td></tr>
       <tr><td>★④</td><td>index.html</td><td>ゲームの基本情報（ジャンル・機種・人数。項目を足してもOK）</td><td><strong>必須</strong></td></tr>
       <tr><td>★⑤</td><td>index.html</td><td><strong>思いついたきっかけ</strong>。普段遊ぶゲームで気づいたことを、自分の言葉で</td><td><strong>必須</strong></td></tr>
       <tr><td>★⑥</td><td>style.css</td><td><code>:root</code> の4色を、ゲームの雰囲気に合う色に。<strong>1か所変えるだけでなぜ全体が変わる？</strong>（<code>var(--main-color)</code> を探してみよう）</td><td><strong>必須</strong></td></tr>
@@ -432,6 +432,7 @@ main {
       <tr><td>★⑨</td><td>style.css</td><td>スマホに切りかわる幅（<code>767px</code>）や、スマホでの列数を変えてみる</td><td>試す</td></tr>
     </tbody>
   </table></div>
+  <p class="note warn">⑦〜⑨は<strong>実験</strong>です。数字を変えて観察したら、提出の前に<strong>「必ず守るルール」（PC で3列、メインが広い、スマホで1〜2列）に戻っているか</strong>確かめましょう。7枚目も任意です。</p>
   <p class="note">★が無い所も、どんどん変えてOK。フォント、角の丸さ（<code>border-radius</code>）、すき間（<code>gap</code>・<code>padding</code>）、サイドバーの項目…。<strong>最後に「参考コードと見た目がちがう」状態になっていれば合格ラインです。</strong></p>
   <p class="note warn">画像には必ず <code>alt</code>（画像の説明）も書きましょう。目の見えない人の読み上げや、画像が表示されなかった時に使われます。</p>
 
@@ -450,7 +451,7 @@ main {
     <li><strong>「横長4:3」</strong>と書くと、タイルの枠にちょうど収まる</li>
     <li>「文字は入れない」と書いておく（AI は文字を書くのが苦手で、変な文字が入りやすい）</li>
     <li>キャラクターは、今あるゲームのキャラではなく、<strong>自分のゲームのオリジナル</strong>にしよう</li>
-    <li>保存したら、ファイル名を<strong>英小文字・数字・ハイフンだけ</strong>に変えて（例：<code>hero.png</code>）、<code>images</code> フォルダへ。日本語やスペースが入った名前は、公開した時に表示されないことがある</li>
+    <li>保存したら、ファイル名を<strong>英小文字・数字・ハイフンだけ</strong>に変えて（例：<code>hero.png</code>）、<code>images</code> フォルダへ。参考コードは <code>.webp</code> なので、<strong>HTML の <code>src</code> も自分のファイル名と拡張子に合わせる</strong>（例：<code>src="images/hero.png"</code>。名前の <code>.png</code> を <code>.webp</code> に書きかえても、画像の形式は変わりません）。日本語やスペースが入った名前は、公開した時に表示されないことがある</li>
   </ul>
 
   <!-- ===================================================== -->
@@ -539,13 +540,14 @@ main {
   <h3 id="think-media">考えよう</h3>
   <p>スマホの幅では、①aside を main の<strong>下</strong>に回し、②タイルを<strong>2列</strong>にしたい。<code>@media</code> の中で、<strong>どのセレクタの、どのプロパティを上書き</strong>すればいい？</p>
   <details class="quiz"><summary>ヒント1</summary><p>@media の中には、<strong>変えたいところだけ</strong>を書きます（全部書き直さなくていい）。変えたいのは「2カラムの並ぶ向き」と「タイルの列の数」の2か所。</p></details>
-  <details class="quiz"><summary>ヒント2</summary><p>並ぶ向きは STEP 4 で <code>display: flex;</code> を書いた<strong>同じセレクタ</strong>に <code>flex-direction</code>。列の数は STEP 5 の <code>grid-template-columns</code> を、<code>repeat</code> の数字を変えて上書き。</p></details>
+  <details class="quiz"><summary>ヒント2</summary><p>並ぶ向きは、7章で <code>display: flex;</code> を書いた<strong>同じセレクタ</strong>に <code>flex-direction</code>。列の数は、8章の <code>grid-template-columns</code> を、<code>repeat</code> の数字を変えて上書き。</p></details>
   <details class="quiz"><summary>ヒント3（効かない時）</summary><p>@media を CSS ファイルの<strong>一番下</strong>に書いていますか？ CSS は後に書いたものが勝つので、上に書くと元の指定に負けます。それでも効かなければ viewport の1行を確認。</p></details>
 
   <h3 id="devtools">開発ツールで確かめる</h3>
   <ul>
     <li><kbd>F12</kbd> で開発ツール → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> で<strong>スマホ表示</strong>に切りかえ（Chrome は「デバイスツールバー」、Firefox は「レスポンシブデザインモード」）。上の幅の数字を 767 と 768 で行き来すると、レイアウトが切りかわる瞬間が見える</li>
     <li>Elements（インスペクター）で grid を書いた要素の横に出る <strong><code>grid</code></strong> のバッジを押すと、マス目の線が表示される</li>
+    <li>箱が画面からはみ出す時は、<strong>中身が長すぎて縮めない</strong>のかもしれない（長い英単語や URL など）。<code>main</code> と <code>.sidebar</code> に <code>min-width: 0;</code>、タイルの列を <code>repeat(3, minmax(0, 1fr))</code> にすると縮むようになる</li>
     <li>うまくいかない時は、要素をクリックして右の <strong>Styles</strong> を見る。<strong>線で消されている</strong>指定は、別の指定に負けている</li>
   </ul>
 

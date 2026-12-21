@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC の中身 ― 砂からトランジスタ、CPU、メモリができるまで</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <style>
+    .photos { display: grid; gap: 16px; margin: 0 0 1.6em; align-items: start; }
+    .photos.p3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .photos figure { margin: 0; }
+    .photos img { aspect-ratio: 4 / 3; object-fit: cover; background: #fff; }
+    .photos img[src*="ram"], .photos img[src*="ssd"], .photos img[src*="transistor"] { object-fit: contain; }
+    .photos figcaption { text-align: left; line-height: 1.6; }
+    .media-row { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; margin: 0 0 1.6em; }
+    .media-row img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+    .media-row p:last-child { margin: 0; }
+    .hdemo { border: 2px solid var(--accent); border-radius: 12px; padding: 16px 20px 20px; margin: 0 0 1.8em; }
+    .hdemo h4 { margin: 0 0 12px; }
+    .hdemo svg { width: 100%; max-width: 620px; height: auto; display: block; margin: 0 auto 10px; }
+    .hdemo button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: #1668c7; color: #fff; cursor: pointer; }
+    .hdemo button.sub { background: var(--bg); color: var(--text); border-color: var(--line); }
+    .hdemo button.bit { width: 44px; height: 44px; padding: 0; font: 700 20px/1 ui-monospace, monospace; background: var(--bg); color: var(--text); border-color: var(--muted); }
+    .hdemo button.bit.on { background: #1668c7; color: #fff; border-color: #1668c7; }
+    .hrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .hrow b { margin-right: 14px; }
+    .gates { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+    .gates div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; text-align: center; font-size: 13px; line-height: 1.5; }
+    .gates div.on { background: #fef08a; color: #1f2937; border-color: #ca8a04; }
+    .gates b { display: block; font-size: 16px; } .gates i { display: block; font: 700 26px/1.3 ui-monospace, monospace; }
+    .adder { display: grid; grid-template-columns: 5.5em repeat(5, 44px); gap: 6px; align-items: center; font-weight: 700; font-size: 14px; }
+    .adder span { text-align: center; } .adder span.l { text-align: left; }
+    .adder .c { color: #1f2937; background: #fef08a; border-radius: 6px; font-family: ui-monospace, monospace; line-height: 26px; height: 26px; } .adder .c.z { background: none; color: var(--muted); font-weight: 400; }
+    .adder .s { font: 700 22px/44px ui-monospace, monospace; border: 2px solid #15803d; border-radius: 8px; height: 44px; line-height: 40px; }
+    .ad-msg { margin: 12px 0 0; font-size: 18px; font-weight: 700; }
+    .cpu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 12px; }
+    #c-mem div { font: 14px/1.5 ui-monospace, monospace; padding: 4px 10px; border: 1px solid var(--line); border-bottom: none; } #c-mem div:last-child { border-bottom: 1px solid var(--line); }
+    #c-mem div.now { background: #fef08a; color: #1f2937; font-weight: 700; } #c-mem div.wr { background: #bbf7d0; color: #14532d; font-weight: 700; }
+    .reg { border: 2px solid #15803d; border-radius: 8px; padding: 8px 12px; margin: 4px 0 10px; } .reg span { font: 700 20px ui-monospace, monospace; }
+    #c-msg { min-height: 5.4em; margin: 0; font-size: 15px; }
+    table.narrow { width: auto; } table.narrow td { text-align: center; }
+    .credits { font-size: 13px; }
+    @media (max-width: 760px) { .photos.p3 { grid-template-columns: 1fr; } .media-row, .cpu { grid-template-columns: 1fr; } .adder { grid-template-columns: 4.4em repeat(5, 36px); gap: 4px; } .hdemo { padding: 14px 12px; } .adder .bit { width: 36px !important; } }
+    @media (prefers-reduced-motion: reduce) { #t-e { display: none; } }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class" class="active">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fhardware.html&amp;text=PC%20%E3%81%AE%E4%B8%AD%E8%BA%AB%20%E2%80%95%20%E7%A0%82%E3%81%8B%E3%82%89%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B8%E3%82%B9%E3%82%BF%E3%80%81CPU%E3%80%81%E3%83%A1%E3%83%A2%E3%83%AA%E3%81%8C%E3%81%A7%E3%81%8D%E3%82%8B%E3%81%BE%E3%81%A7" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fhardware.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/hardware.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>PC の中身 ― 砂からトランジスタ、CPU、メモリができるまで</h1></div>
+  <ul class="tags"><li>PC のしくみ</li><li>トランジスタ</li><li>CPU</li><li>メモリ</li><li>SSD</li></ul>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月21日</span></p>
+  <p class="note">パソコンの正体は、<strong>とても小さなスイッチの集まり</strong>です。この資料では、砂からスイッチ（トランジスタ）ができて、それが計算し、覚え、プログラムを動かすところまでを、写真と図と「触れるデモ」でたどります。<br>
+  この上で動くソフトウェアの話（ビット・ヒープ・OS）は、続きの<a href="pc-basics.html">「コンピューターの根っこ」</a>にあります。</p>
+
+  <h2 id="overview">1. PC の中には何が入っている？</h2>
+  <p>パソコンもスマホもゲーム機もサーバーも、基本の部品は同じです。<strong>キッチン</strong>にたとえると、役割がはっきりします。</p>
+  <figure class="wide">
+    <svg viewBox="0 0 760 290" role="img" aria-label="ストレージからメモリへ読みこみ、CPUがメモリのデータを計算し、結果を画面に出す" font-size="14">
+      <defs><marker id="h1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="16" y="40" width="190" height="130" rx="12" fill="#b45309" fill-opacity=".12" stroke="#b45309" stroke-width="1.5"/>
+      <text x="111" y="70" text-anchor="middle" font-size="17" font-weight="700" class="dg-ink">ストレージ</text><text x="111" y="92" text-anchor="middle" class="dg-quiet">SSD・HDD</text><text x="111" y="126" text-anchor="middle" class="dg-ink">🧊 冷蔵庫</text><text x="111" y="150" text-anchor="middle" font-size="12.5" class="dg-ink">たくさん入る・消えない</text>
+      <rect x="285" y="40" width="190" height="130" rx="12" fill="#2563eb" fill-opacity=".12" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="380" y="70" text-anchor="middle" font-size="17" font-weight="700" class="dg-ink">メモリ</text><text x="380" y="92" text-anchor="middle" class="dg-quiet">RAM</text><text x="380" y="126" text-anchor="middle" class="dg-ink">🔪 調理台</text><text x="380" y="150" text-anchor="middle" font-size="12.5" class="dg-ink">今使うものを広げる</text>
+      <rect x="554" y="40" width="190" height="130" rx="12" fill="#15803d" fill-opacity=".12" stroke="#15803d" stroke-width="1.5"/>
+      <text x="649" y="70" text-anchor="middle" font-size="17" font-weight="700" class="dg-ink">CPU・GPU</text><text x="649" y="92" text-anchor="middle" class="dg-quiet">計算する部品</text><text x="649" y="126" text-anchor="middle" class="dg-ink">👩‍🍳 料理人</text><text x="649" y="150" text-anchor="middle" font-size="12.5" class="dg-ink">レシピどおりに手を動かす</text>
+      <path d="M208 92H281" class="dg-line" marker-end="url(#h1)"/><path d="M283 122H210" class="dg-line" marker-end="url(#h1)"/><text x="245" y="82" text-anchor="middle" font-size="12.5" class="dg-ink">開く</text><text x="245" y="142" text-anchor="middle" font-size="12.5" class="dg-ink">保存</text>
+      <path d="M477 92H550" class="dg-line" marker-end="url(#h1)"/><path d="M552 122H479" class="dg-line" marker-end="url(#h1)"/><text x="514" y="82" text-anchor="middle" font-size="12.5" class="dg-ink">読む</text><text x="514" y="142" text-anchor="middle" font-size="12.5" class="dg-ink">書く</text>
+      <rect x="16" y="200" width="728" height="70" rx="12" class="dg-zone"/>
+      <text x="380" y="228" text-anchor="middle" font-weight="700" class="dg-ink">例：VS Code で index.html を開いて、書いて、Ctrl + S</text>
+      <text x="380" y="252" text-anchor="middle" font-size="13" class="dg-ink">SSD からメモリへ広げる → CPU がメモリの中の文字を書きかえる → 保存で SSD に戻す</text>
+    </svg>
+    <figcaption>調理台（メモリ）が広いほど、一度にたくさんのアプリを広げられる</figcaption>
+  </figure>
+  <div class="photos p3">
+    <figure><img src="img/hardware/die.webp" alt="CPUのチップを上から拡大した写真。四角い区画がびっしり並び、まわりに細い金色の配線が出ている" width="960" height="667" loading="lazy"><figcaption><strong>CPU のチップ</strong>の拡大写真（1990年代の DEC Alpha 21066）</figcaption></figure>
+    <figure><img src="img/hardware/ram.webp" alt="赤いカバーの付いた細長いメモリの板。下に金色の端子が並ぶ" width="960" height="368" loading="lazy"><figcaption><strong>メモリ</strong>（DDR4）。赤いのは熱を逃がすカバー</figcaption></figure>
+    <figure><img src="img/hardware/ssd.webp" alt="ガムのような細長い基板のSSD。右端に金色の端子がある" width="960" height="343" loading="lazy"><figcaption><strong>SSD</strong>（M.2）。板ガムくらいの大きさ</figcaption></figure>
+  </div>
+  <p>見た目は違っても、CPU・メモリ・SSD の中身は、どれも<strong>トランジスタ</strong>という同じ種類の部品でできています。まず、そのトランジスタを作るところから見ていきましょう。</p>
+
+  <h2 id="sand">2. 砂から、チップができるまで</h2>
+  <p>チップの材料は<strong>シリコン（ケイ素）</strong>。砂や石にたくさん含まれている、ありふれた物質です。</p>
+  <div class="photos p3">
+    <figure><img src="img/hardware/ingot.webp" alt="先のとがった、黒く光る大きな円柱形のシリコンのかたまり" width="720" height="720" loading="lazy"><figcaption><strong>① かたまりにする</strong><br>石から取り出したシリコンを、とても純粋な1本の結晶に育てる</figcaption></figure>
+    <figure><img src="img/hardware/wafer.webp" alt="虹色に光る円い板。同じ四角い模様が規則正しく並んでいる" width="720" height="720" loading="lazy"><figcaption><strong>② うすく切って、回路を作る</strong><br>円い板（ウェハ）に、光を使って回路を焼き付ける。同じ四角1つが1個のチップ</figcaption></figure>
+    <figure><img src="img/hardware/die-sq.webp" alt="1個のチップの拡大写真" width="720" height="720" loading="lazy"><figcaption><strong>③ 切り分けて、チップにする</strong><br>1個ずつ切り離し、外とつなぐ配線を付ける</figcaption></figure>
+  </div>
+  <p>②の「焼き付け」は、写真の現像に似ています。光が当たった所と当たらない所を作り分け、けずる・重ねるを何度もくり返して、目に見えない細かさの部品を<strong>一度に何百億個も</strong>作ります。1個ずつ組み立てるわけではないので、こんな数が作れるのです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>チップ</th><th>年</th><th>トランジスタの数</th></tr></thead>
+    <tbody>
+      <tr><td>Intel 4004（世界初の市販マイクロプロセッサーと言われる）</td><td>1971</td><td>2,300 個</td></tr>
+      <tr><td>Apple M3 Pro（先生の Mac）</td><td>2023</td><td><strong>370 億個</strong>（4004 の約 1,600 万倍）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="transistor">3. トランジスタ ― 電気で動かすスイッチ</h2>
+  <p>部屋の電気のスイッチは、<strong>指</strong>で動かします。トランジスタは、<strong>電気で</strong>動かすスイッチです。</p>
+  <p>この違いが決定的です。電気で動くなら、<strong>あるスイッチの出力で、次のスイッチを動かせます</strong>。人の手を借りずに、スイッチがスイッチを動かし続ける。これが「自動で計算する機械」の出発点です。</p>
+  <p>チップの中で使われているのは「<strong>MOSFET</strong>（モスフェット）」という種類です。電気の通り道の両はしを<strong>ソース</strong>と<strong>ドレイン</strong>、通り道を開け閉めする所を<strong>ゲート</strong>（門）と呼びます。</p>
+  <p>下の図では、ソースとドレインの間には<strong>先に電圧</strong>（電気を流そうとする力）をかけてあります。変えるのは、ゲートの電圧だけです。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：ゲートに電圧をかけてみる</h4>
+    <svg viewBox="0 0 620 300" role="img" aria-label="トランジスタの断面図。ゲートに電圧をかけると、ソースとドレインの間に電子の通り道ができる" font-size="14">
+      <rect x="50" y="140" width="520" height="130" rx="6" fill="#94a3b8" fill-opacity=".28" stroke="#64748b"/>
+      <text x="310" y="250" text-anchor="middle" class="dg-ink">シリコンの土台</text>
+      <rect x="80" y="140" width="130" height="62" rx="6" fill="#2563eb" fill-opacity=".45" stroke="#2563eb"/><rect x="410" y="140" width="130" height="62" rx="6" fill="#2563eb" fill-opacity=".45" stroke="#2563eb"/>
+      <text x="145" y="177" text-anchor="middle" font-weight="700" class="dg-ink">ソース</text><text x="475" y="177" text-anchor="middle" font-weight="700" class="dg-ink">ドレイン</text>
+      <rect x="205" y="128" width="210" height="12" fill="#f59e0b" stroke="#b45309"/>
+      <rect x="205" y="84" width="210" height="44" rx="4" id="t-gate" fill="#9ca3af" stroke="#4b5563"/><text x="310" y="112" text-anchor="middle" font-weight="700" fill="#111827">ゲート</text>
+      <path d="M424 122L470 98" class="dg-line"/><text x="474" y="98" font-size="12.5" class="dg-ink">絶縁体（通さない）</text>
+      <rect x="210" y="141" width="200" height="16" id="t-ch" fill="#2563eb" fill-opacity=".45" opacity="0"/>
+      <g id="t-e" fill="#facc15" stroke="#854d0e" opacity="0"><circle r="6"><animateMotion dur="1.6s" repeatCount="indefinite" path="M150 149H470"/></circle><circle r="6"><animateMotion dur="1.6s" begin="-.53s" repeatCount="indefinite" path="M150 149H470"/></circle><circle r="6"><animateMotion dur="1.6s" begin="-1.06s" repeatCount="indefinite" path="M150 149H470"/></circle></g>
+      <text x="310" y="34" text-anchor="middle" font-size="17" font-weight="700" id="t-msg" class="dg-ink"></text>
+      <text x="310" y="60" text-anchor="middle" font-size="13" id="t-sub" class="dg-quiet"></text>
+    </svg>
+    <button type="button" id="t-btn" aria-pressed="false">ゲートに電圧をかける</button>
+  </div>
+  <p>ソースとドレインは離れていて、ふだんは電気が流れません。ゲートの電圧を十分に高くすると、その真下に<strong>電子が引き寄せられて通り道ができ</strong>、電子がソースからドレインへ移動します。間のオレンジ色は電気を通しにくい材料（絶縁体）なので、ゲートは<strong>直接さわらずに</strong>通り道を開け閉めしているわけです。</p>
+  <p>この資料では、<strong>電圧が高い＝1、低い＝0</strong> と呼びます。0 か 1 かの1けたが<strong>1ビット</strong>、8ビットをまとめると<strong>1バイト</strong>です。コンピューターが 0 と 1 を使うのは、「高いか低いか」の2択なら、少しくらい電圧がゆれても<strong>まちがえにくい</strong>からです。</p>
+  <div class="photos p3">
+    <figure><img src="img/hardware/tube.webp" alt="ガラスの管の中に金属の部品が入った真空管が13本ほど並ぶ、1920年ごろの白黒写真" width="720" height="720" loading="lazy"><figcaption><strong>〜1940年代：真空管</strong><br>電球のような管でスイッチを作っていた。大きく、熱く、切れやすい</figcaption></figure>
+    <figure><img src="img/hardware/first.webp" alt="ガラスのドームに入った、金属と配線でできた手作りの装置" width="448" height="448" loading="lazy"><figcaption><strong>1947年：最初のトランジスタ</strong><br>アメリカのベル研究所で誕生（写真は50周年の複製）</figcaption></figure>
+    <figure><img src="img/hardware/transistor.webp" alt="黒い樹脂の本体に、銀色の足が3本出ている部品" width="720" height="720" loading="lazy"><figcaption><strong>今も使われる1個入り</strong><br>3本の足がゲート・ドレイン・ソース。チップの中では、これが目に見えない大きさで並ぶ</figcaption></figure>
+  </div>
+
+  <h2 id="gates">4. 論理ゲート ― スイッチを組み合わせて「判断」させる</h2>
+  <p>スイッチを2つ、<strong>一列に</strong>つなぐ（直列）と「両方 ON の時だけ流れる」。<strong>枝分かれさせて</strong>つなぐ（並列）と「どちらかが ON なら流れる」。つなぎ方だけで、<strong>条件の判断</strong>ができます。</p>
+  <figure>
+    <svg viewBox="0 0 760 236" role="img" aria-label="AがON、BがOFFの時。直列ではBで道が切れて電球は消え、並列ではAの道を通って電球が光る" font-size="14">
+      <g class="dg-ink" text-anchor="middle" font-weight="700"><text x="192" y="24" font-size="16">直列 → AND（両方 ON で光る）</text><text x="572" y="24" font-size="16">並列 → OR（どちらかで光る）</text></g>
+      <g fill="none" stroke="#7b8494" stroke-width="3" stroke-linecap="round"><path d="M40 136V84H92M92 84H132M132 84H190M190 84L222 60M232 84H282M322 84H346V208H40V152"/><path d="M22 136H58M31 152H49" stroke-width="4"/><path d="M470 84V154H514M514 154L546 130M556 154H606V84"/></g>
+      <g fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"><path d="M420 136V84H470H650M690 84H726V208H420V152"/><path d="M402 136H438M411 152H429"/></g>
+      <g fill="#7b8494"><circle cx="92" cy="84" r="4"/><circle cx="132" cy="84" r="4"/><circle cx="190" cy="84" r="4"/><circle cx="232" cy="84" r="4"/><circle cx="514" cy="154" r="4"/><circle cx="556" cy="154" r="4"/></g><g fill="#2563eb"><circle cx="514" cy="84" r="5"/><circle cx="556" cy="84" r="5"/></g>
+      <g class="dg-ink" text-anchor="middle" font-weight="700"><text x="112" y="70">A：ON</text><text x="212" y="112">B：OFF</text><text x="535" y="68">A：ON</text><text x="535" y="182">B：OFF</text></g>
+      <circle cx="302" cy="84" r="20" fill="#9ca3af" fill-opacity=".25" stroke="#7b8494" stroke-width="2"/><circle cx="670" cy="84" r="20" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+      <g class="dg-ink" text-anchor="middle" font-size="13"><text x="302" y="126">消える</text><text x="670" y="126">光る</text></g>
+      <g class="dg-quiet" font-size="13"><text x="66" y="149">電源</text><text x="396" y="149" text-anchor="end">電源</text></g>
+    </svg>
+    <figcaption>A が ON、B が OFF の時。直列は B の所で道が切れるので光らない。並列は A の道を通れるので光る（電気は、電源から出て電源に戻るまで道がつながっている時に流れる）。考え方の図で、本物のチップでは、流す側と止める側のトランジスタを組にして作る</figcaption>
+  </figure>
+  <div class="hdemo">
+    <h4>👆 やってみよう：A と B を押して、出力を見る</h4>
+    <div class="hrow"><span>入力</span><button type="button" class="bit" id="g-a">0</button><b>A</b><button type="button" class="bit" id="g-b">0</button><b>B</b></div>
+    <div class="gates" id="g-out"></div>
+  </div>
+  <p>JavaScript の <code>&amp;&amp;</code>（かつ）、<code>||</code>（または）、<code>!</code>（ではない）も、同じ考え方です。<code>if (age &gt;= 18 &amp;&amp; member)</code> のような条件も、最後はこういう小さな回路が判断しています。</p>
+
+  <h2 id="adder">5. 加算器 ― スイッチが「足し算」を始める</h2>
+  <p>ふだんの10進数は、10 になったらくり上がります。0 と 1 だけを使う<strong>2進数</strong>は、<strong>2 になったらくり上がります</strong>。けたの大きさは、右から 1、2、4、8 と2倍ずつ大きくなります。</p>
+  <ul>
+    <li><code>0011</code> ＝ 2 ＋ 1 ＝ <strong>3</strong></li>
+    <li><code>0110</code> ＝ 4 ＋ 2 ＝ <strong>6</strong></li>
+    <li><code>1001</code> ＝ 8 ＋ 1 ＝ <strong>9</strong></li>
+  </ul>
+  <p>では、1けたどうしの足し算を、全部書き出してみます。</p>
+  <div class="table-wrap"><table class="narrow">
+    <thead><tr><th>A</th><th>B</th><th>くり上がり</th><th>その位</th><th>ふつうの数で</th></tr></thead>
+    <tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0 + 0 = 0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0 + 1 = 1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1 + 0 = 1</td></tr><tr><td>1</td><td>1</td><td><strong>1</strong></td><td>0</td><td>1 + 1 = 2（2進数で 10）</td></tr></tbody>
+  </table></div>
+  <p>よく見ると、「くり上がり」は <strong>AND</strong>（両方 1 なら 1）、「その位」は <strong>XOR</strong>（違えば 1）とぴったり同じです。つまり<strong>ゲートを2つ並べるだけで、1けたの足し算ができる</strong>のです。</p>
+  <p>ただし、2けた目からは<strong>下の位から来たくり上がり</strong>も足します。たとえば 1 ＋ 0 に、下から 1 が来たら合計 2（2進数で <code>10</code>）。その位は 0、次の位へ 1 を渡します。そこで「まず A と B を足す → 次に、下から来た数を足す」と2回に分け、<strong>どちらかでくり上がったら次の位に 1 を渡す</strong>。この回路（<strong>全加算器</strong>）をけたの数だけ並べれば、何けたでも計算できます。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：4けたの加算器</h4>
+    <p class="date">0 と 1 を押して切りかえてみよう。黄色はくり上がり。</p>
+    <div class="adder" id="ad"></div>
+    <p id="ad-msg" class="ad-msg"></p>
+  </div>
+  <p>引き算も、マイナスの数の表し方を工夫して同じ回路でできます。かけ算は「ずらして足す」のくり返しです。<strong>計算の土台は、足し算とくり上がり</strong>なのです（ビットをずらす計算は<a href="pc-basics.html#calc">「コンピューターの根っこ」の2章</a>へ）。</p>
+
+  <h2 id="cpu">6. CPU ― 命令を1つずつ、ものすごい速さで</h2>
+  <p>CPU は、加算器のような<strong>計算の回路</strong>、数を少しだけ置ける<strong>レジスタ</strong>、全体を進める<strong>制御の回路</strong>でできています。やっていることは、いつも同じくり返しです。</p>
+  <ol>
+    <li><strong>取り出す</strong>：次の命令をメモリから読む</li>
+    <li><strong>読み解く</strong>：何をする命令かを調べ、使う回路を選ぶ</li>
+    <li><strong>実行する</strong>：計算や、メモリの読み書きをする → ①に戻る</li>
+  </ol>
+  <p>メモリには、命令や数字をしまう場所がたくさんあり、1つ1つに<strong>番地</strong>という番号が付いています。下のデモでは、0〜3番地に命令、10〜12番地に数字を置いています。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：<code>hp = 50 + 30</code> を CPU になって実行する</h4>
+    <div class="cpu"><div><b>メモリ</b><div id="c-mem"></div></div><div><b>CPU</b><div class="reg">レジスタ <span id="c-reg">（空）</span></div><p id="c-msg"></p></div></div>
+    <button type="button" id="c-btn">次の命令へ</button> <button type="button" id="c-rst" class="sub">最初から</button>
+    <p class="date">わかりやすくするために簡単にした命令です。本物の命令（機械語）は CPU の種類ごとに決まっています。</p>
+  </div>
+  <p>CPU の回路は、<strong>クロック</strong>という一定のリズムに合わせて動きます。「4GHz」なら1秒に <strong>40億回</strong>のリズムです（1回で命令が1つ終わるとは限りません。何回もかかる命令もあれば、いくつも同時に進む時もあります）。光でさえ、その1回の間に約 7.5cm しか進めません（30万km ÷ 40億）。チップを小さく作るのは、信号の通り道を短くするためでもあります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>CPU</th><th>GPU</th></tr></thead>
+    <tbody>
+      <tr><td>得意なこと</td><td>いろいろな仕事を、順番に・すばやく判断しながら</td><td>同じ計算を、たくさんのデータに一度に</td></tr>
+      <tr><td>たとえると</td><td>何でも作れる料理人が数人〜十数人</td><td>同じ作業を分担する人が数千人</td></tr>
+      <tr><td>活躍する場面</td><td>アプリ全般、OS</td><td>画面の数百万ピクセル、3D、AI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="memory">7. メモリ ― 電気をためて覚える</h2>
+  <p>計算するだけでなく、<strong>覚える</strong>のもトランジスタの仕事です。パソコンのメモリ（<strong>DRAM</strong>）は、<strong>トランジスタ1個＋コンデンサ1個</strong>で1ビットを覚えます。コンデンサは、電気をためる小さな<strong>バケツ</strong>。たまっていれば 1、空なら 0 です。</p>
+  <div class="hdemo">
+    <h4>👆 やってみよう：1ビットを覚えさせる</h4>
+    <ol>
+      <li>「1 を書く」を押して、そのまま待つ</li>
+      <li>もう一度「1 を書く」を押し、赤い線より下がる前に「リフレッシュ」を押す</li>
+      <li>「電源を切る」を押すと、どうなる？（「1 を書く」「0 を書く」で、また電源が入ります）</li>
+    </ol>
+    <p class="date">本物は自動でリフレッシュを続けています。ここでは、しくみが見えるように自動を止めて、もれる速さもゆっくりにしています。</p>
+    <svg viewBox="0 0 620 230" role="img" aria-label="1ビットのメモリ。トランジスタが扉、コンデンサがバケツの役割をして、電気の量で0と1を覚える" font-size="14">
+      <path d="M40 90H200M300 90H400V110" fill="none" stroke="#2563eb" stroke-width="3"/><text x="44" y="78" class="dg-ink">データの線</text>
+      <rect x="200" y="66" width="100" height="48" rx="8" class="dg-main"/><text x="250" y="95" text-anchor="middle" font-weight="700" class="dg-ink">トランジスタ</text><text x="250" y="138" text-anchor="middle" font-size="12.5" class="dg-quiet">扉の役（選ばれた時だけ開く）</text>
+      <path d="M350 110V200H450V110" fill="none" stroke="#475569" stroke-width="3"/><rect id="m-lv" x="352" y="198" width="96" height="0" fill="#facc15"/>
+      <path d="M340 160H460" stroke="#dc2626" stroke-dasharray="5 4"/><text x="466" y="164" font-size="12.5" class="dg-ink">これより多ければ 1</text>
+      <text x="400" y="222" text-anchor="middle" font-size="12.5" class="dg-quiet">コンデンサ（電気のバケツ）</text>
+      <text x="536" y="70" text-anchor="middle" font-size="14" class="dg-quiet">読むと</text><text x="536" y="118" text-anchor="middle" font-size="42" font-weight="700" id="m-v" class="dg-ink">0</text>
+      <text x="310" y="30" text-anchor="middle" font-size="15" font-weight="700" id="m-msg" class="dg-ink"></text>
+    </svg>
+    <button type="button" id="m-1">1 を書く</button> <button type="button" id="m-0">0 を書く</button> <button type="button" id="m-r">リフレッシュ（つぎ足す）</button> <button type="button" id="m-off" class="sub">電源を切る</button>
+  </div>
+  <p>バケツはとても小さく、電気が<strong>少しずつもれて</strong>いきます。そこでメモリは、もれきる前に<strong>読んで書き直す</strong>作業（<strong>リフレッシュ</strong>）を続けています。全体をひと回りする時間は、標準で<strong>0.064 秒</strong>ほど。電源を切るとつぎ足せなくなるので、中身は消えます。<strong>保存していない文章が消える理由</strong>がこれです。</p>
+  <p>CPU の中には、よく使うデータのコピーを置いておく、小さくてとても速いメモリもあります。これが<strong>キャッシュ</strong>で、<strong>SRAM</strong> という別の作りです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th></th><th>SRAM（CPU の中のキャッシュ）</th><th>DRAM（メモリ）</th></tr></thead>
+    <tbody>
+      <tr><td>1ビットの作り</td><td>トランジスタ 6 個（ふつうの作り）で、0 と 1 をおたがいに支え合う</td><td>トランジスタ 1 個＋コンデンサ 1 個</td></tr>
+      <tr><td>長所</td><td>とても速い・つぎ足し不要</td><td>小さいので、たくさん詰めこめる・安い</td></tr>
+      <tr><td>大きさ</td><td>数MB〜数十MB</td><td>8〜64GB くらい</td></tr>
+    </tbody>
+  </table></div>
+  <p>8GB のメモリなら、このバケツが <strong>約 687 億個</strong>（8 × 1,024³ バイト × 8ビット）並んでいます（メモリの「1GB」は 1,024³ バイト。10億バイトの 1GB と区別する時は <strong>1GiB</strong> と書きます）。8個ずつの組に<strong>番地</strong>が付いていて、プログラムは番地で場所を指定します（<a href="pc-basics.html#memory">続き：メモリの番地</a>）。</p>
+
+  <h2 id="storage">8. ストレージ ― 電源を切っても忘れない</h2>
+  <p>SSD も電気をためて覚えますが、ためる場所が<strong>絶縁体で囲まれた部屋</strong>になっています。閉じこめた電子は簡単には逃げないので、電源を切っても残ります。</p>
+  <figure>
+    <svg viewBox="0 0 760 210" role="img" aria-label="メモリはふたのないバケツで電気がもれ、SSDは絶縁体で囲まれた部屋に電子を閉じこめる" font-size="14">
+      <text x="190" y="26" text-anchor="middle" font-size="16" font-weight="700" class="dg-ink">メモリ（DRAM）</text><text x="570" y="26" text-anchor="middle" font-size="16" font-weight="700" class="dg-ink">SSD（フラッシュメモリ）</text>
+      <path d="M120 50V150H260V50" fill="none" stroke="#475569" stroke-width="4"/><g fill="#facc15" stroke="#854d0e"><circle cx="150" cy="130" r="9"/><circle cx="180" cy="128" r="9"/><circle cx="210" cy="131" r="9"/><circle cx="238" cy="128" r="9"/><circle cx="195" cy="106" r="9"/><circle cx="282" cy="74" r="9"/></g><path d="M250 98C262 70 266 62 274 66" fill="none" stroke="#dc2626" stroke-width="2"/>
+      <text x="190" y="180" text-anchor="middle" class="dg-ink">少しずつもれる → つぎ足しが必要</text>
+      <rect x="490" y="46" width="160" height="108" rx="8" fill="#f59e0b" fill-opacity=".45" stroke="#b45309" stroke-width="2"/><rect x="510" y="66" width="120" height="68" rx="4" fill="var(--bg)" stroke="#b45309"/><g fill="#facc15" stroke="#854d0e"><circle cx="536" cy="112" r="9"/><circle cx="560" cy="90" r="9"/><circle cx="584" cy="114" r="9"/><circle cx="606" cy="90" r="9"/></g><text x="664" y="104" class="dg-ink">絶縁体</text>
+      <text x="570" y="180" text-anchor="middle" class="dg-ink">閉じこめる → 電源を切っても残る</text>
+    </svg>
+    <figcaption>黄色い丸が電子。絶縁体の壁をこえて出し入れするので、書きこみはメモリより時間がかかる</figcaption>
+  </figure>
+  <div class="media-row"><img src="img/hardware/hdd.webp" alt="ふたを開けたハードディスク。銀色の円盤の上に、細いアームが伸びている" width="720" height="628" loading="lazy">
+    <div><p><strong>HDD（ハードディスク）</strong>は、まったく別の方法です。回る円盤の表面に、<strong>磁石の向き</strong>で 0 と 1 を記録します。</p><p>読みたい場所までアームが動き、円盤が回ってくるのを待つので、動く部品のない SSD より遅くなります。そのかわり大容量を安く作れるので、データセンターやバックアップで今も活躍しています。</p></div></div>
+
+  <h2 id="speed">9. どれくらい速さが違う？ ― 1ナノ秒を「1秒」に引き伸ばす</h2>
+  <p>コンピューターの時間は短すぎて、違いが実感できません。そこで、<strong>1ナノ秒（10億分の1秒）を1秒</strong>に引き伸ばしてみます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>取りに行く場所</th><th>本当の時間（目安）</th><th>引き伸ばすと</th></tr></thead>
+    <tbody>
+      <tr><td>CPU の中のキャッシュ</td><td>約 1 ナノ秒</td><td><strong>1 秒</strong></td></tr>
+      <tr><td>メモリ</td><td>約 100 ナノ秒</td><td><strong>約 1分40秒</strong></td></tr>
+      <tr><td>SSD</td><td>約 0.1 ミリ秒</td><td><strong>約 28 時間</strong></td></tr>
+      <tr><td>HDD</td><td>約 10 ミリ秒</td><td><strong>約 116 日</strong></td></tr>
+      <tr><td>沖縄から Yahoo! のサーバーまで往復（<a href="network.html#ping">実測の約 40 ミリ秒</a>）</td><td>約 40 ミリ秒</td><td><strong>約 1年3か月</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>だから、よく使うものほど CPU の近くに置きます。これで減るのは、返事が来るまでの<strong>待ち時間</strong>です。もう1つ、データを受け取るための<strong>転送時間</strong>もあり、こちらは<strong>画像を軽くする</strong>と減らせます。Web ページを速くする工夫は、この2つを減らすことです。</p>
+
+  <h2 id="mypc">10. 自分の PC の中身を調べてみよう</h2>
+<div class="code-frame"><span class="code-name">ターミナル（Ubuntu）</span>
+<pre><code>lscpu          # CPU の名前、コアの数、キャッシュの大きさ
+free -h        # メモリの大きさと、今使っている量
+lsblk          # SSD・HDD の一覧と大きさ</code></pre></div>
+  <p>Windows は「タスクマネージャー」→「パフォーマンス」、Mac は「この Mac について」と「アクティビティモニタ」で見られます。アプリをいくつか開いて、メモリの使用量がどう変わるか確かめてみましょう。</p>
+
+  <h2 id="quiz">11. クイズ</h2>
+  <details class="quiz"><summary>Q1. トランジスタが、部屋の電気のスイッチと決定的に違うのは？</summary><p><strong>電気で動かせること。</strong>だから、あるスイッチの出力で次のスイッチを動かせて、自動で計算を続けられます。</p></details>
+  <details class="quiz"><summary>Q2. 下の位からのくり上がりがない時、A と B の足し算で「くり上がり」を作るゲートは？</summary><p><strong>AND。</strong>A と B が両方 1 の時だけ 1 になります。その位の数は XOR です。</p></details>
+  <details class="quiz"><summary>Q3. メモリの中身は電源を切ると消えるのに、SSD は消えないのはなぜ？</summary><p>メモリのコンデンサは電気がもれるので、つぎ足し続ける必要があります。SSD は<strong>絶縁体で囲まれた部屋に電子を閉じこめる</strong>ので、電源がなくても残ります。</p></details>
+  <details class="quiz"><summary>Q4. メモリを 8GB から 16GB に増やすと、CPU の計算は2倍速くなる？</summary><p><strong>なりません。</strong>広くなるのは調理台です。ただし、メモリが足りずに SSD を代わりに使っていた場合は、それが減るので、ぐっと快適になります。</p></details>
+
+  <p class="note"><strong>次に読むなら</strong>：<a href="pc-basics.html">コンピューターの根っこ</a>（この部品の上で、ビット・メモリ・OS・アプリがどう動くか）／<a href="network.html">通信のしくみ</a>（コンピューターどうしがどう話すか）／<a href="quantum.html">量子コンピューター</a>（0 と 1 の「スイッチ」ではないコンピューター）</p>
+
+  <h2 id="ref">参考・写真の出典</h2>
+  <ul>
+    <li><a href="https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html">Intel：Intel 4004 の物語</a> ／ <a href="https://www.apple.com/newsroom/2023/10/apple-unveils-m3-m3-pro-and-m3-max-the-most-advanced-chips-for-a-personal-computer/">Apple：M3・M3 Pro・M3 Max の発表</a></li>
+  </ul>
+  <p>写真は Wikimedia Commons から。大きさの変更や切り抜きをして、WebP に変換しています。CC BY-SA の写真は、加工後も同じライセンスです。</p>
+  <ul class="credits">
+    <li>CPU のチップ：<a href="https://commons.wikimedia.org/wiki/File:DEC_Alpha_21066-AA_CPU_die_shot_-_27776409539.jpg">Martijn Boer</a>（パブリックドメイン）</li>
+    <li>メモリ：<a href="https://commons.wikimedia.org/wiki/File:RAM_Module_(SDRAM-DDR4).jpg">ElooKoN</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>）</li>
+    <li>SSD：<a href="https://commons.wikimedia.org/wiki/File:Samsung_980_PRO_PCIe_4.0_NVMe_SSD_1TB-top_PNr%C2%B00915.jpg">D-Kuru</a>（<a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a>）</li>
+    <li>シリコンの結晶：<a href="https://commons.wikimedia.org/wiki/File:Monocrystalline_silicon_ingot.jpg">ArticCynda</a>（<a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a>）</li>
+    <li>ウェハ：<a href="https://commons.wikimedia.org/wiki/File:12-inch_silicon_wafer.jpg">Peellden</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>）</li>
+    <li>真空管：<a href="https://commons.wikimedia.org/wiki/File:Early_triode_vacuum_tube_collection.jpg">Lee De Forest</a>（パブリックドメイン）</li>
+    <li>最初のトランジスタの複製：<a href="https://commons.wikimedia.org/wiki/File:Replica-of-first-transistor.jpg">Federal employee（米国政府職員）</a>（パブリックドメイン）</li>
+    <li>トランジスタ：<a href="https://commons.wikimedia.org/wiki/File:Electronic-Component-Through-Hole-Transistor.jpg">Evan-Amos</a>（パブリックドメイン）</li>
+    <li>HDD：<a href="https://commons.wikimedia.org/wiki/File:Open_hard-drive.jpg">Zzubnik</a>（パブリックドメイン）</li>
+  </ul>
+
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  // トランジスタ
+  var on = false;
+  function T() {
+    $('t-gate').setAttribute('fill', on ? '#facc15' : '#9ca3af'); $('t-ch').setAttribute('opacity', on ? 1 : 0); $('t-e').setAttribute('opacity', on ? 1 : 0);
+    $('t-msg').textContent = on ? 'ゲート = 1 → 流れる（ON）' : 'ゲート = 0 → 流れない（OFF）';
+    $('t-sub').textContent = on ? '黄色い丸は電子。ゲートの真下に通り道ができた' : 'ソースとドレインの間に、通り道がない';
+    $('t-btn').textContent = on ? '電圧を切る' : 'ゲートに電圧をかける'; $('t-btn').setAttribute('aria-pressed', on);
+  }
+  $('t-btn').onclick = function () { on = !on; T(); }; T();
+  // 論理ゲート
+  var a = 0, b = 0, G = [['AND', '両方 1 なら 1', function () { return a & b; }], ['OR', 'どちらか 1 なら 1', function () { return a | b; }], ['XOR', '違えば 1', function () { return a ^ b; }], ['NAND', 'AND の反対', function () { return 1 - (a & b); }], ['NOT A', 'A の反対', function () { return 1 - a; }]];
+  function bit(el, v) { el.textContent = v; el.classList.toggle('on', !!v); el.setAttribute('aria-pressed', !!v); }
+  function g() { bit($('g-a'), a); bit($('g-b'), b); $('g-out').innerHTML = G.map(function (x) { var v = x[2](); return '<div class="' + (v ? 'on' : '') + '"><b>' + x[0] + '</b>' + x[1] + '<i>' + v + '</i></div>'; }).join(''); }
+  $('g-a').onclick = function () { a ^= 1; g(); }; $('g-b').onclick = function () { b ^= 1; g(); }; g();
+  // 4けたの加算器（XOR・AND・OR だけで計算している）
+  var A = [0, 1, 1, 0], B = [0, 0, 1, 1];
+  function val(x) { return x.reduce(function (s, v) { return s * 2 + v; }, 0); }
+  function add() {
+    var c = 0, C = [0, 0, 0, 0, 0], S = [];
+    for (var i = 3; i >= 0; i--) { var h = A[i] ^ B[i]; S[i] = h ^ c; c = (A[i] & B[i]) | (h & c); C[i] = c; }
+    var h2 = '<span class="l">くり上がり</span>' + C.map(function (v) { return '<span class="c' + (v ? '' : ' z') + '">' + v + '</span>'; }).join('');
+    [['A', A], ['B', B]].forEach(function (r) { h2 += '<span class="l">' + r[0] + '（' + val(r[1]) + '）</span><span></span>' + r[1].map(function (v, i) { return '<button type="button" class="bit' + (v ? ' on' : '') + '" data-r="' + r[0] + '" data-i="' + i + '" aria-label="' + r[0] + ' の' + (8 >> i) + 'の位">' + v + '</button>'; }).join(''); });
+    h2 += '<span class="l">答え</span><span class="s">' + c + '</span>' + S.map(function (v) { return '<span class="s">' + v + '</span>'; }).join('');
+    $('ad').innerHTML = h2; $('ad-msg').textContent = val(A) + ' + ' + val(B) + ' = ' + (c * 16 + val(S));
+  }
+  $('ad').onclick = function (e) { var t = e.target; if (!t.dataset.r) return; var r = t.dataset.r, i = t.dataset.i; (r === 'A' ? A : B)[i] ^= 1; add(); $('ad').querySelector('[data-r="' + r + '"][data-i="' + i + '"]').focus(); };
+  add();
+  // CPU
+  var P = [['0番地：10番地を読みこむ', '10番地の「50」を、レジスタに持ってきた。'], ['1番地：11番地を足す', '11番地の「30」を読み、加算器で 50 + 30 を計算。レジスタは 80 になった。'], ['2番地：12番地に書きこむ', 'レジスタの「80」を 12番地に書いた。これで hp = 80。'], ['3番地：止まる', 'おしまい。たった1行の計算でも、中ではこれだけの手順がある。']], st = 0;
+  function cpu() {
+    var d = [50, 30, st >= 3 ? 80 : '？'];
+    $('c-mem').innerHTML = P.map(function (p, i) { return '<div class="' + (i === st - 1 ? 'now' : '') + '">' + p[0] + '</div>'; }).join('') + d.map(function (v, i) { return '<div class="' + (st === 3 && i === 2 ? 'wr' : '') + '">' + (10 + i) + '番地：' + v + (i === 2 ? '（hp）' : '') + '</div>'; }).join('');
+    $('c-reg').textContent = st === 0 ? '（空）' : st === 1 ? '50' : '80'; $('c-msg').textContent = st ? P[st - 1][1] : '命令もデータも、同じメモリに並んでいる。ボタンを押して1つずつ進めよう。'; $('c-btn').disabled = st >= 4;
+  }
+  $('c-btn').onclick = function () { if (st < 4) st++; cpu(); }; $('c-rst').onclick = function () { st = 0; cpu(); }; cpu();
+  // DRAM（もれる速さは、見やすいようにとても遅くしてある）
+  var q = 0, pw = true, msg = 'まずは「1 を書く」を押してみよう';
+  function M() { $('m-lv').setAttribute('height', q * 84); $('m-lv').setAttribute('y', 198 - q * 84); $('m-v').textContent = pw ? (q > .45 ? 1 : 0) : '－'; $('m-msg').textContent = msg; }
+  $('m-1').onclick = function () { pw = true; q = 1; msg = '1 を書いた。でも、少しずつもれていく…'; M(); };
+  $('m-0').onclick = function () { pw = true; q = 0; msg = '0 を書いた（バケツは空）'; M(); };
+  $('m-r').onclick = function () { if (!pw) { msg = '電源が切れているので、つぎ足せない'; } else if (q > .45) { q = 1; msg = 'まだ 1 と読めたので、いっぱいに書き直した'; } else { q = 0; msg = '0 と読めたので、0 のまま。もれた後では、もう 1 には戻せない'; } M(); };
+  $('m-off').onclick = function () { pw = false; msg = '電源を切った。もう、つぎ足せない'; M(); };
+  setInterval(function () { if (q > 0) { var was = q > .45; q = Math.max(0, q - (pw ? .008 : .03)); if (pw && was && q <= .45) msg = 'もれすぎて 0 になってしまった！（データが壊れた）'; if (!pw && q === 0) msg = '全部もれて、記憶は消えた'; M(); } }, 100); M();
+})();
+</script>
+</body>
+</html>

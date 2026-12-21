@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通信のしくみ ― URL を開いてから、ページが届くまで</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <style>
+    #url-out td:first-child { white-space: nowrap; }
+    .demo-form { display: flex; flex-direction: column; gap: 6px; background: var(--page-bg); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin: 0 0 1.4em; }
+    .demo-form label { font-weight: 700; font-size: 14px; }
+    .demo-form input { flex: 1; min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font: inherit; font-size: 15px; background: var(--bg); color: var(--text); }
+    .demo-row { display: flex; gap: 8px; }
+    .demo-form button { padding: 8px 18px; border: none; border-radius: 6px; background: var(--brand-dark); color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .two > * { min-width: 0; }
+    @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 0; } }
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-top">
+    <a class="site-logo" href="./"><span class="logo-mark">ITC 授業資料</span><span class="logo-sub">Web Extension III・IV</span></a>
+    <form class="header-search" action="./" method="get" role="search"><input type="search" name="q" placeholder="記事を検索" aria-label="記事を検索"></form>
+    <a class="header-btn" href="https://github.com/itc-kondo/class-materials">GitHub</a>
+  </div>
+  <nav class="header-tabs" aria-label="カテゴリ">
+    <a data-tab="all" href="./">すべて</a>
+    <a data-tab="class" href="./?tab=class" class="active">授業の手順書</a>
+    <a data-tab="column" href="./?tab=column">小話・コラム</a>
+  </nav>
+</header>
+<div class="article-layout">
+<aside class="rail" aria-label="共有">
+  <a href="https://x.com/intent/post?url=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fnetwork.html&amp;text=%E9%80%9A%E4%BF%A1%E3%81%AE%E3%81%97%E3%81%8F%E3%81%BF%20%E2%80%95%20URL%20%E3%82%92%E9%96%8B%E3%81%84%E3%81%A6%E3%81%8B%E3%82%89%E3%80%81%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%8C%E5%B1%8A%E3%81%8F%E3%81%BE%E3%81%A7" target="_blank" rel="noopener" title="X でシェア">𝕏</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fitc-kondo.github.io%2Fclass-materials%2Fnetwork.html" target="_blank" rel="noopener" title="Facebook でシェア">f</a>
+  <a href="https://b.hatena.ne.jp/entry/s/itc-kondo.github.io/class-materials/network.html" target="_blank" rel="noopener" title="はてなブックマーク">B!</a>
+  <button type="button" data-copy title="URL をコピー">🔗</button>
+  <span class="rail-label">コピー</span>
+</aside>
+<main>
+  <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
+  <div class="article-title"><h1>通信のしくみ ― URL を開いてから、ページが届くまで</h1></div>
+  <ul class="tags"><li>通信</li><li>DNS</li><li>HTTP</li><li>HTTPS</li><li>CDN</li><li>URL</li></ul>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月21日</span></p>
+  <p class="note">この授業資料のトップページで、通信を始めてから HTML を受け取り終わるまでを測ると、<strong>約 0.18 秒</strong>でした（この後に画像などを読みこんで、画面に描きます）。その 0.18 秒に起きていることを、順番に追いかけます。<br>
+  <strong>急いでいる人は「1. 全体図」だけで OK</strong>。ほかの資料から来た人は、リンク先の章だけ読めば大丈夫です。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>知りたいこと</th><th>読む章</th></tr></thead>
+    <tbody>
+      <tr><td>そもそも、ページが届くまでに何が起きている？</td><td><a href="#overview">1. 全体図</a></td></tr>
+      <tr><td>URL の <code>?</code> や <code>#</code> って何？</td><td><a href="#url">2. URL</a></td></tr>
+      <tr><td>名前（itc-kondo.github.io）と番号（185.199…）の関係は？</td><td><a href="#dns">3. DNS</a></td></tr>
+      <tr><td>途中で、どこを通っている？（ping・traceroute）</td><td><a href="#route">4. 道のり</a></td></tr>
+      <tr><td>200 や 404 って何？</td><td><a href="#http">5. HTTP</a></td></tr>
+      <tr><td>HTTPS だと何が安全？</td><td><a href="#https">6. HTTPS</a></td></tr>
+      <tr><td>push したのに、ページが変わらない！</td><td><a href="#cdn">7. CDN とキャッシュ</a></td></tr>
+      <tr><td>「このサイトにアクセスできません」と出た</td><td><a href="#trouble">8. どこで止まった？</a></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="overview">1. 全体図 ― URL を開いてから、ページが届くまで</h2>
+  <p>Web の通信は、いつも<strong>「ください（リクエスト）」と「どうぞ（レスポンス）」の1往復</strong>が基本です。頼む側を<strong>クライアント</strong>（ブラウザ）、答える側を<strong>サーバー</strong>と呼びます。ただし、最初の「ください」を言う前に、3つの準備があります。</p>
+  <p class="note">これは、HTTPS のページに<strong>初めてつなぐ時</strong>の、よくある例（HTTP/2）です。もうつながっている時や、DNS の答えを覚えている時は、準備の一部を省けます。新しい HTTP/3 では、TCP の代わりに QUIC（クイック）を使います。</p>
+  <figure class="wide">
+    <svg viewBox="0 0 760 400" role="img" aria-label="ブラウザが、①DNSに番号を聞く、②サーバーと接続する、③暗号の準備をする、④ページをくださいと頼む、⑤HTMLが返ってくる、の順に進む" font-size="14">
+      <defs><marker id="n1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="20" y="14" width="170" height="44" rx="8" class="dg-main"/><text x="105" y="42" text-anchor="middle" font-weight="700" class="dg-ink">💻 ブラウザ</text>
+      <rect x="296" y="14" width="168" height="44" rx="8" class="dg-box"/><text x="380" y="42" text-anchor="middle" font-weight="700" class="dg-ink">📖 DNS サーバー</text>
+      <rect x="560" y="14" width="180" height="44" rx="8" class="dg-box"/><text x="650" y="42" text-anchor="middle" font-weight="700" class="dg-ink">🏢 Web サーバー</text>
+      <path d="M105 58V386M380 58V140M650 58V386" class="dg-line" stroke-dasharray="3 5"/>
+      <g fill="#0f83fd" fill-opacity=".09"><rect x="20" y="74" width="720" height="58" rx="8"/><rect x="20" y="206" width="720" height="58" rx="8"/></g>
+      <g fill="#16a34a" fill-opacity=".10"><rect x="20" y="272" width="720" height="116" rx="8"/></g>
+      <text x="32" y="98" font-weight="700" class="dg-ink">①</text><text x="242" y="96" text-anchor="middle" class="dg-ink">itc-kondo.github.io の番号は？</text><path d="M108 104H374" class="dg-line" marker-end="url(#n1)"/>
+      <path d="M376 122H110" class="dg-line" stroke-dasharray="6 4" marker-end="url(#n1)"/><text x="396" y="118" class="dg-quiet">185.199.111.153 などです</text>
+      <text x="32" y="172" font-weight="700" class="dg-ink">②</text><text x="380" y="162" text-anchor="middle" class="dg-ink">つなぎたいです ⇄ いいですよ（TCP 接続）</text><path d="M108 174H644" class="dg-line" marker-end="url(#n1)"/><path d="M646 190H110" class="dg-line" stroke-dasharray="6 4" marker-end="url(#n1)"/>
+      <text x="32" y="238" font-weight="700" class="dg-ink">③</text><text x="380" y="226" text-anchor="middle" class="dg-ink">暗号の鍵を決めて、証明書で本物か確かめる（TLS）</text><path d="M108 238H644" class="dg-line" marker-end="url(#n1)"/><path d="M646 254H110" class="dg-line" stroke-dasharray="6 4" marker-end="url(#n1)"/>
+      <text x="32" y="306" font-weight="700" class="dg-ink">④</text><text x="380" y="294" text-anchor="middle" font-weight="700" class="dg-ink">「/class-materials/ をください」（リクエスト）</text><path d="M108 306H644" class="dg-line" marker-end="url(#n1)"/>
+      <text x="32" y="350" font-weight="700" class="dg-ink">⑤</text><text x="380" y="338" text-anchor="middle" font-weight="700" class="dg-ink">「200 OK。はい、HTML です」（レスポンス）</text><path d="M646 350H110" class="dg-line" stroke-dasharray="6 4" marker-end="url(#n1)"/>
+      <text x="380" y="376" text-anchor="middle" font-size="12.5" class="dg-quiet">CSS・画像・JavaScript も、必要に応じて ④⑤ で取りに行く（保存済みのコピーを使うこともある）</text>
+    </svg>
+    <figcaption>①〜③が準備、④⑤が本番。矢印は「ブラウザから聞く → 返事が来る」の1往復</figcaption>
+  </figure>
+  <p>この5つに、実際どれだけ時間がかかるのかを <code>curl</code> で測ってみました（この授業資料のトップページ・2026年12月21日・先生の PC）。</p>
+  <figure class="wide">
+    <svg viewBox="0 0 760 170" role="img" aria-label="合計0.182秒の内訳。DNSが4ミリ秒、接続が62ミリ秒、暗号の準備が59ミリ秒、返事待ちが53ミリ秒、受け取りが5ミリ秒" font-size="14">
+      <text x="20" y="24" font-weight="700" class="dg-ink">合計 約 0.18 秒の内訳（1ミリ秒単位に丸めた値）</text>
+      <g stroke="var(--bg)" stroke-width="2">
+        <rect x="20" y="44" width="16" height="48" fill="#6b7280"/><rect x="36" y="44" width="244" height="48" fill="#2563eb"/><rect x="280" y="44" width="233" height="48" fill="#7c3aed"/><rect x="513" y="44" width="210" height="48" fill="#15803d"/><rect x="723" y="44" width="18" height="48" fill="#b45309"/>
+      </g>
+      <g fill="#fff" font-weight="700" text-anchor="middle"><text x="158" y="73">② 接続 62ms</text><text x="396" y="73">③ 暗号の準備 59ms</text><text x="618" y="73">④ 返事を待つ 53ms</text></g>
+      <path d="M28 92V112M732 92V112" class="dg-line"/><text x="20" y="128" class="dg-ink">① DNS 4ms</text><text x="741" y="128" text-anchor="end" class="dg-ink">⑤ 受け取る 5ms</text>
+      <text x="380" y="158" text-anchor="middle" font-size="13" class="dg-quiet">②③④ は、どれも相手との往復が必要。だから、距離・回線の混み具合・サーバーの処理時間で変わる</text>
+    </svg>
+    <figcaption>①が 4ms と短いのは、近くの DNS サーバーがもう答えを覚えていたからかもしれない</figcaption>
+  </figure>
+<div class="code-frame"><span class="code-name">自分でも測ってみよう（ターミナル）</span>
+<pre><code>curl -s -o /dev/null -w 'DNS %{time_namelookup}\n接続 %{time_connect}\n暗号 %{time_appconnect}\n返事 %{time_starttransfer}\n合計 %{time_total}\n' https://itc-kondo.github.io/class-materials/</code></pre></div>
+  <p class="note">表示されるのは「スタートからの<strong>通算</strong>の秒数」です。1つ前の数字を引くと、その段階だけの時間になります（例：接続 0.0652 − DNS 0.0035 ＝ 0.0617 秒）。測るたびに変わります。</p>
+
+  <h2 id="url">2. URL ― 「どこの・何を」を表す住所</h2>
+  <p>ブラウザが最初にするのは、URL を部品に分けることです。フォームの課題の URL をもとにした、説明用の例です（入力は2つだけにして、ページ内の場所を表す <code>#top</code> を足しています）。</p>
+  <figure>
+    <svg viewBox="0 0 760 236" role="img" aria-label="URL はスキーム、ホスト名、パス、クエリ、フラグメントに分けられる" font-size="13">
+      <text x="24" y="28" font-size="15" font-weight="600" class="dg-ink">URL ＝ 通信のルール ＋ サーバー ＋ ファイル ＋ データ ＋ ページ内の場所</text>
+      <g font-family="SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+        <rect x="24" y="52" width="80" height="36" rx="6" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a"/>
+        <text x="64" y="75" text-anchor="middle" class="dg-ink">https://</text>
+        <rect x="104" y="52" width="150" height="36" rx="6" fill="#0f83fd" fill-opacity="0.15" stroke="#0f83fd"/>
+        <text x="179" y="75" text-anchor="middle" class="dg-ink">h-kondo.github.io</text>
+        <rect x="254" y="52" width="212" height="36" rx="6" fill="#a855f7" fill-opacity="0.15" stroke="#a855f7"/>
+        <text x="360" y="75" text-anchor="middle" class="dg-ink">/ch03/03-form/thanks.html</text>
+        <rect x="466" y="52" width="218" height="36" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b"/>
+        <text x="575" y="75" text-anchor="middle" class="dg-ink">?name=oomoto&amp;question=shop</text>
+        <rect x="684" y="52" width="52" height="36" rx="6" fill="#9ca3af" fill-opacity="0.2" stroke="#9ca3af"/>
+        <text x="710" y="75" text-anchor="middle" class="dg-ink">#top</text>
+      </g>
+      <g font-size="12">
+        <path d="M64 88V108" class="dg-line"/><path d="M179 88V108" class="dg-line"/><path d="M360 88V108" class="dg-line"/><path d="M575 88V108" class="dg-line"/><path d="M710 88V108" class="dg-line"/>
+        <text x="64" y="126" text-anchor="middle" font-weight="600" class="dg-ink">スキーム</text>
+        <text x="64" y="144" text-anchor="middle" font-size="11" class="dg-quiet">通信の</text>
+        <text x="64" y="160" text-anchor="middle" font-size="11" class="dg-quiet">ルール</text>
+        <text x="179" y="126" text-anchor="middle" font-weight="600" class="dg-ink">ホスト名</text>
+        <text x="179" y="144" text-anchor="middle" font-size="11" class="dg-quiet">どのサーバー？</text>
+        <text x="179" y="160" text-anchor="middle" font-size="11" class="dg-quiet">（DNS で番号に）</text>
+        <text x="360" y="126" text-anchor="middle" font-weight="600" class="dg-ink">パス</text>
+        <text x="360" y="144" text-anchor="middle" font-size="11" class="dg-quiet">サーバーの中の</text>
+        <text x="360" y="160" text-anchor="middle" font-size="11" class="dg-quiet">どのページ？</text>
+        <text x="575" y="126" text-anchor="middle" font-weight="600" class="dg-ink">クエリ</text>
+        <text x="575" y="144" text-anchor="middle" font-size="11" class="dg-quiet">フォームのデータ</text>
+        <text x="575" y="160" text-anchor="middle" font-size="11" class="dg-quiet">（GET の時）</text>
+        <text x="736" y="126" text-anchor="end" font-weight="600" class="dg-ink">フラグメント</text>
+        <text x="736" y="144" text-anchor="end" font-size="11" class="dg-quiet">ページ内の場所</text>
+        <text x="736" y="160" text-anchor="end" font-size="11" class="dg-quiet">（サーバーには</text>
+        <text x="736" y="176" text-anchor="end" font-size="11" class="dg-quiet">送られない）</text>
+      </g>
+      <text x="24" y="214" font-size="11.5" class="dg-quiet">※ https の時は、ホスト名の後ろの「:443」（ポート番号＝サーバーの中の窓口の番号）が省略されている</text>
+    </svg>
+    <figcaption>URL の5つの部品。クエリには、GET で送ったフォームの内容が入る</figcaption>
+  </figure>
+  <div class="table-wrap"><table>
+    <thead><tr><th>部品</th><th>例</th><th>意味</th><th>たとえると</th></tr></thead>
+    <tbody>
+      <tr><td>スキーム</td><td><code>https</code></td><td>どのルールで通信するか。後ろの <code>://</code> は区切りの記号</td><td>ふつうに話すか、暗号で話すか</td></tr>
+      <tr><td>ホスト名</td><td><code>h-kondo.github.io</code></td><td>どのサーバーか。<code>github.io</code> の中の <code>h-kondo</code> さんの場所</td><td>建物の名前</td></tr>
+      <tr><td>ポート番号</td><td><code>:443</code>（ふつうは省略）</td><td>サーバーの中のどの窓口か。https は 443、http は 80</td><td>建物の受付の番号</td></tr>
+      <tr><td>パス</td><td><code>/ch03/03-form/thanks.html</code></td><td>そのサーバーの中の、どのページか。GitHub Pages では、<strong>リポジトリのフォルダ構成と同じ</strong>になる</td><td>建物の中の部屋</td></tr>
+      <tr><td>クエリ</td><td><code>?name=oomoto&amp;question=shop</code></td><td><code>?</code> から、<code>#</code> の手前まで。<code>name=値</code> を <code>&amp;</code> でつないだもの。GET で送ったフォームのデータ</td><td>部屋に届けるメモ</td></tr>
+      <tr><td>フラグメント</td><td><code>#top</code></td><td>ページの中のどの場所を表示するか。<strong>サーバーには送られない</strong>（ブラウザだけが使う）</td><td>本にはさんだ「しおり」</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">パスの <code>/ch03/03-form/thanks.html</code> は、自分の PC の <code>~/ch03/03-form/thanks.html</code> とそっくりです。GitHub Pages は、<strong>リポジトリのフォルダ構成をそのまま URL のパスにして配っている</strong>からです。だから URL の最後が <code>/03-form/</code> で終わる時は、その中の <code>index.html</code> が表示されます。</p>
+
+  <h3 id="url-tool">URL 分解ツール</h3>
+  <p>好きな URL を貼って「分解する」を押すと、部品に分けて表示します。フォームを送った後の <code>thanks.html</code> の URL を貼ると、<strong>%E5… の暗号みたいな文字が元の日本語に戻る</strong>のが分かります。</p>
+  <form class="demo-form" id="url-form">
+    <label for="url-in">URL</label>
+    <div class="demo-row"><input id="url-in" type="text" value="https://h-kondo.github.io/ch03/03-form/thanks.html?name=%E5%A4%A7%E6%9C%AC%E7%9C%9F%E5%A5%88%E7%BE%8E&amp;question=shop&amp;agree=yes#top"><button type="submit">分解する</button></div>
+  </form>
+  <div class="table-wrap"><table id="url-out"><tbody><tr><td>（「分解する」を押すと出ます）</td></tr></tbody></table></div>
+
+  <h2 id="dns">3. DNS ― 名前を番号に変える電話帳</h2>
+  <p>コンピューターどうしは、<code>itc-kondo.github.io</code> のような<strong>名前のままでは通信できません</strong>。相手を探すには <strong>IP アドレス</strong>という番号が必要です。名前から番号を調べるしくみが <strong>DNS</strong> です。スマホの電話帳で、名前を選ぶと電話番号にかかるのと同じです。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ dig +short itc-kondo.github.io
+185.199.111.153
+185.199.110.153
+185.199.108.153
+185.199.109.153
+
+$ dig +short yahoo.co.jp
+124.83.187.252
+182.22.23.252
+182.22.23.124      ← 次の章の ping では、これが選ばれた
+118.151.252.124
+118.151.252.252
+124.83.190.124
+124.83.190.252
+124.83.187.124</code></pre></div>
+  <p>1つの名前に、GitHub Pages は 4 個、Yahoo! JAPAN は 8 個の番号がありました。番号がいくつもあると、<strong>アクセスを分散させたり、どれかが止まった時に別の番号で受けたり</strong>できます（番号の数と、サーバーの台数は同じとは限りません。1つの番号の後ろに何台もいることがよくあります）。</p>
+  <p class="note">だれに聞いているの？　ふつうは、つないでいるネットワークが教えてくれた DNS サーバーです。学校の PC では、学校の中の <code>172.16.x.x</code> でした。そこが答えを知らなければ、<code>.jp</code> の担当 → <code>yahoo.co.jp</code> の担当、と順番に聞きに行ってくれます。一度聞いた答えは、しばらく覚えておきます。</p>
+
+  <h2 id="route">4. データの道のり ― ping と traceroute でたどる</h2>
+    <p>番号がわかったら、データを送ります。インターネットでは、データは<strong>パケット</strong>という小さな小包に分けられます。小包には<strong>宛先の IP アドレス</strong>が書いてあり、途中の<strong>ルーター</strong>（中継機）がそれを見て、次のルーターへバケツリレーのように渡していきます。</p>
+  <p>では、途中には何台いるのでしょう。<strong>学校にある先生の PC から Yahoo! JAPAN のサーバーまで</strong>を、コマンドで実際にたどってみました（2026年12月14日）。</p>
+
+  <figure>
+    <svg viewBox="0 0 760 210" role="img" aria-label="自分の PC から、学校の出口のルーター、KDDI のルーター何台か、Yahoo のネットワークを通って Yahoo のサーバーに届く" font-size="12.5">
+      <defs><marker id="rt1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="10" y="60" width="110" height="56" rx="8" class="dg-main"/>
+      <text x="65" y="84" text-anchor="middle" font-weight="600" class="dg-ink">💻 自分の PC</text>
+      <text x="65" y="104" text-anchor="middle" font-size="11" class="dg-quiet">学校の中の IP</text>
+      <rect x="150" y="60" width="120" height="56" rx="8" class="dg-box"/>
+      <text x="210" y="84" text-anchor="middle" class="dg-ink">1台目：学校の出口</text>
+      <text x="210" y="104" text-anchor="middle" font-size="11" class="dg-quiet">172.16.x.x</text>
+      <rect x="300" y="40" width="250" height="96" rx="10" class="dg-zone"/>
+      <text x="425" y="60" text-anchor="middle" font-weight="600" class="dg-ink">途中のルーター（2〜8台目は KDDI）</text>
+      <circle cx="318" cy="96" r="11" class="dg-chip"/><text x="318" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">2</text><circle cx="348" cy="96" r="11" class="dg-chip"/><text x="348" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">3</text><circle cx="379" cy="96" r="11" class="dg-chip"/><text x="379" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">4</text><circle cx="410" cy="96" r="11" class="dg-chip"/><text x="410" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">5</text><circle cx="440" cy="96" r="11" class="dg-chip"/><text x="440" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">6</text><circle cx="470" cy="96" r="11" class="dg-chip"/><text x="470" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">7</text><circle cx="501" cy="96" r="11" class="dg-chip"/><text x="501" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">8</text><circle cx="532" cy="96" r="11" class="dg-chip"/><text x="532" y="100" text-anchor="middle" font-size="11.5" class="dg-ink">9</text>
+      <path d="M329 96H338M360 96H368M390 96H398M420 96H429M451 96H460M482 96H490M512 96H520" class="dg-line"/>
+      <text x="425" y="128" text-anchor="middle" font-size="11" class="dg-quiet">ルーターがバケツリレー</text>
+      <rect x="580" y="60" width="170" height="56" rx="8" class="dg-box"/>
+      <text x="665" y="84" text-anchor="middle" class="dg-ink">🏢 Yahoo のサーバー</text>
+      <text x="665" y="104" text-anchor="middle" font-size="11" class="dg-quiet">182.22.23.124</text>
+      <path d="M120 88H148" class="dg-line" marker-end="url(#rt1)"/>
+      <path d="M270 88H298" class="dg-line" marker-end="url(#rt1)"/>
+      <path d="M550 88H578" class="dg-line" stroke-dasharray="4 4" marker-end="url(#rt1)"/>
+      <text x="380" y="168" text-anchor="middle" font-size="12" class="dg-quiet">各ルーターが知っているのは「この宛先なら、次はあっちに渡す」という道案内の表だけ</text>
+      <text x="380" y="190" text-anchor="middle" font-size="12" class="dg-quiet">ping の往復は約 40ms。traceroute の各行の時間は「そのルーターまでの往復」</text>
+    </svg>
+    <figcaption>先生の PC から Yahoo! JAPAN までの道のり（2026年12月14日の traceroute と whois より）。点線の区間は、返事がなくて何台あるか分からなかった所</figcaption>
+  </figure>
+
+  <h3 id="ping">ping ― 相手まで届くか、往復に何ミリ秒かかるか</h3>
+  <p><code>ping</code> は、相手のサーバーに「聞こえますか？」という小さなパケットを送り、<strong>返事が返ってくるまでの時間</strong>を測るコマンドです。止める時は <kbd>Ctrl</kbd>+<kbd>C</kbd>。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ ping yahoo.co.jp
+PING yahoo.co.jp (182.22.23.124): 56 data bytes
+64 bytes from 182.22.23.124: icmp_seq=0 ttl=56 time=35.818 ms
+64 bytes from 182.22.23.124: icmp_seq=1 ttl=56 time=41.788 ms
+64 bytes from 182.22.23.124: icmp_seq=2 ttl=56 time=37.330 ms
+64 bytes from 182.22.23.124: icmp_seq=3 ttl=56 time=39.082 ms
+64 bytes from 182.22.23.124: icmp_seq=4 ttl=56 time=41.445 ms
+64 bytes from 182.22.23.124: icmp_seq=5 ttl=56 time=41.899 ms
+64 bytes from 182.22.23.124: icmp_seq=6 ttl=56 time=40.849 ms
+64 bytes from 182.22.23.124: icmp_seq=7 ttl=56 time=40.783 ms
+^C
+--- yahoo.co.jp ping statistics ---
+8 packets transmitted, 8 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 35.818/39.874/41.899/2.108 ms</code></pre></div>
+  <p class="note">ひとつ注意：<strong>ping 自体は「道のり」を表示しません</strong>。ping でわかるのは「届くか」「往復に何ミリ秒か」と、TTL から推測できる「だいたい何台通ったか」です。途中の道のりは、このあと <code>traceroute</code> で調べます。</p>
+
+  <h3 id="ping-line">ping の出力を1行ずつ読む</h3>
+  <p>1行目の <code>PING yahoo.co.jp (182.22.23.124)</code> は、<a href="#dns">3章の DNS</a> で名前が番号に変わったところです。8個のうち、今回は <code>182.22.23.124</code> が選ばれました。続く行は、こう読みます。</p>
+<div class="code-frame"><span class="code-name">返事の1行</span>
+<pre><code>64 bytes from 182.22.23.124: icmp_seq=0 ttl=56 time=35.818 ms</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>部分</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td><code>64 bytes from 182.22.23.124</code></td><td>Yahoo のサーバーから 64 バイトの返事が届いた。中身が 56 バイト、「ping の返事です」と書いた見出し（ヘッダー）が 8 バイト。送った時も同じ大きさ</td></tr>
+      <tr><td><code>icmp_seq=0</code></td><td>何番目の返事か（0, 1, 2 …）。<strong>番号が飛んでいたら、返事が遅れているか、届かなかった</strong>可能性がある（最後の <code>packet loss</code> で確かめる）。ICMP は、ping などが使う「通信の調子を確かめるための」ルール</td></tr>
+      <tr><td><code>ttl=56</code></td><td>返事が届くまでに、<strong>何台のルーターを通ったか</strong>の手がかり（次で説明）</td></tr>
+      <tr><td><code>time=35.818 ms</code></td><td><strong>往復</strong>にかかった時間。35.818 ミリ秒＝約 0.036 秒で、まばたき（約 0.1〜0.3 秒）よりずっと短い間に、沖縄から Yahoo のサーバーまで行って帰ってきた</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 id="ttl">TTL ― 「何台通ったか」の手がかり</h3>
+  <p><strong>TTL（Time To Live＝生きていられる回数）</strong>は、パケットに付いている「<strong>あと何台まで通っていいか</strong>」の残り回数です。<strong>ルーターを1台通るたびに 1 ずつ減り</strong>、0 になったパケットはそこで捨てられます。道案内のまちがいで同じ所をぐるぐる回ってしまったパケットが、永遠に残らないようにするためです。</p>
+  <p>Yahoo のサーバーは、返事を TTL＝64 で送り出していると考えられます（Linux などの多くのサーバーの初期値）。それが手元に <strong>56</strong> で届いたので、</p>
+<div class="code-frame"><span class="code-name">計算</span>
+<pre><code>64 − 56 ＝ 8    → 帰り道で、ルーターを 8 台くらい通ってきた（推測）</code></pre></div>
+
+  <h3 id="traceroute">traceroute ― 途中のルーターを1台ずつ調べる</h3>
+  <p><code>traceroute</code> は、この TTL をうまく利用したコマンドです。<strong>TTL をわざと 1, 2, 3 … と1つずつ増やしながら</strong>パケットを送ります。TTL が 0 になったルーターは「ここで捨てたよ」と送り主に返事をくれるので、<strong>1台目、2台目、3台目……と、途中のルーターを順番に見つけられる</strong>のです。返事をしないルーターもあり、その時は <code>*</code> と出ます。Ubuntu ではふつう同じ所を3回ずつ測るので、1行に時間が3つ並び、下の先生の例（1回ずつ）とは見た目が少しちがいます。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ traceroute -n yahoo.co.jp
+traceroute: Warning: yahoo.co.jp has multiple addresses; using 182.22.23.124
+traceroute to yahoo.co.jp (182.22.23.124), 20 hops max, 40 byte packets
+ 1  172.16.x.x  3.397 ms             ← 学校に近い1〜3台目は、番号の一部をかくしています
+ 2  106.187.x.x  4.903 ms
+ 3  106.187.x.x  9.824 ms
+ 4  27.85.225.1  68.765 ms
+ 5  27.85.227.137  37.034 ms
+ 6  27.85.227.129  46.705 ms
+ 7  27.86.32.14  49.919 ms
+ 8  111.108.12.174  36.500 ms
+ 9  100.65.3.218  34.276 ms
+10  *
+11  *
+（ここから先は * が続く）</code></pre></div>
+  <p>1行目の Warning は「yahoo.co.jp には住所が複数あるので、182.22.23.124 を使います」という意味です。それぞれのルーターがどこの組織のものかは、<code>whois</code> コマンドで調べられます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>順番</th><th>IP アドレス</th><th>どこ？</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><code>172.16.x.x</code></td><td><strong>学校のネットワークの出口</strong>（デフォルトゲートウェイ）。<code>172.16.</code> で始まるのは、組織の中だけで使う<strong>プライベート IP アドレス</strong></td></tr>
+      <tr><td>2〜8</td><td><code>106.187.x.x</code>／<code>27.85.x.x</code>／<code>27.86.32.14</code>／<code>111.108.12.174</code></td><td><strong>KDDI のネットワーク</strong>（whois で確認）。学校が契約している回線会社の中を、何台ものルーターを通って運ばれていく</td></tr>
+      <tr><td>9</td><td><code>100.65.3.218</code></td><td>通信事業者が中で使うための共有の範囲（<code>100.64.0.0〜100.127.255.255</code>）。<strong>この番号だけでは、どの会社の機械かは分からない</strong></td></tr>
+      <tr><td>10〜</td><td><code>*</code></td><td><strong>時間内に返事がなかった</strong>。traceroute への返事を出さない設定の機械は多く、理由まではこの結果だけでは分からない。ping の返事は来ているので、道が切れているわけではない</td></tr>
+      <tr><td>目的地</td><td><code>182.22.23.124</code></td><td><strong>Yahoo Japan のサーバー</strong>（whois で <code>YAHOO-NET</code>／Yahoo Japan Corporation）。traceroute では出なかったが、ping の返事で届いていることが分かる</td></tr>
+    </tbody>
+  </table></div>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力・抜き出し）</span>
+<pre><code>$ whois -h whois.nic.ad.jp 27.85.225.1/e
+b. [Network Name]               KDDI-NET
+g. [Organization]               KDDI CORPORATION
+
+$ whois -h whois.nic.ad.jp 182.22.23.124/e
+b. [Network Name]               YAHOO-NET
+g. [Organization]               Yahoo Japan Corporation</code></pre></div>
+  <p class="note"><strong>よく見ると、ふしぎな点が2つあります。</strong><br>
+  ① TTL からは「8台くらい」だったのに、traceroute では9台目より先がある → <strong>行きと帰りで通る道が違う</strong>ことがあり、最初の TTL が 64 というのも推測だからです。<br>
+  ② 4台目が 68.8ms で、もっと遠い8台目が 36.5ms → ルーターは<strong>荷物を運ぶ仕事が優先</strong>で、traceroute への返事は後回しにすることがあります。途中の1台だけ遅く見えても、そこが混んでいるとは限りません。</p>
+  <p>まとめると、<strong>PC → 学校の出口 → KDDI の回線の中を数台 → （返事がなくて分からなかった区間） → Yahoo のサーバー</strong>と、住所（IP アドレス）を頼りにバケツリレーで運ばれています。途中のルーターは、最終的な宛先までの道を全部知っているわけではありません。持っているのは「この宛先の住所なら、次はあっちのルーターへ渡す」という<strong>道案内の表（ルーティングテーブル）</strong>だけです。それでも、みんなが次へ次へと渡していくと、ちゃんと目的地に着きます。</p>
+  <p class="note warn"><strong>自分のデータは、知らない人が管理する機械を何台も通っていきます。</strong>HTTP のままだと、フォームに書いた名前やメールアドレスも<strong>そのまま読める状態</strong>で通ります。だから <a href="#https">6章の HTTPS</a> が必要なのです。</p>
+
+  <h3 id="ping-stats">ping の最後の統計を読む</h3>
+<div class="code-frame"><span class="code-name">ping の最後の2行</span>
+<pre><code>8 packets transmitted, 8 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 35.818/39.874/41.899/2.108 ms</code></pre></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>項目</th><th>値</th><th>意味</th></tr></thead>
+    <tbody>
+      <tr><td>packets transmitted / received</td><td>8 / 8</td><td>8個送って、8個返ってきた</td></tr>
+      <tr><td>packet loss</td><td>0.0%</td><td>8回とも返事が届いた。<strong>この8回では、とちゅうで消えたものはなかった</strong></td></tr>
+      <tr><td>min / avg / max</td><td>35.8 / 39.9 / 41.9 ms</td><td>往復時間の最短・平均・最長</td></tr>
+      <tr><td>stddev</td><td>2.1 ms</td><td>ばらつき（標準偏差）。小さいほど安定している</td></tr>
+    </tbody>
+  </table></div>
+  <p>ばらつきが大きかったり、パケットロスがあったりすると、<strong>動画が止まる・オンラインゲームでラグが出る・ビデオ通話がカクカクする</strong>といった症状になります。「なんかネットが遅い」時に、まず ping で調べるのはこのためです。</p>
+
+  <h3 id="light">40ms は速い？ 遅い？</h3>
+  <p>光ファイバーの中の光は、<strong>1ミリ秒で約 200km</strong> 進みます（真空中の光の約3分の2の速さ）。たとえば沖縄から東京までは約 1,500km なので、</p>
+<div class="code-frame"><span class="code-name">計算</span>
+<pre><code>片道 1,500km ÷ 200km/ms ＝ 約 7.5ms
+往復なら 約 15ms ← 光の速さでも、これより速くはならない</code></pre></div>
+  <p>実際の 40ms との差は、ケーブルが一直線ではないことや、途中の機械を通る時間などです（このサーバーの正確な場所は分からないので、「東京あたりだとしたら」という目安です）。<strong>光の速さでも、距離の分だけは待たされる</strong>。だからゲームの会社や大きなサイトは、利用者の近くにサーバーを置くのです（<a href="#cdn">7章の CDN</a>）。</p>
+
+  <h3 id="route-try">やってみよう：自分の PC から道のりをたどる</h3>
+  <p>Ubuntu のターミナルで、そのまま打てます（<code>traceroute</code> と <code>dig</code> が入っていなければ、先に <code>sudo apt install traceroute dnsutils</code>）。</p>
+<div class="code-frame"><span class="code-name">ターミナル</span>
+<pre><code>ping -c 4 yahoo.co.jp          # 4回だけ送って止まる（Ctrl+C がいらない）
+dig +short yahoo.co.jp         # 名前 → IP アドレス
+traceroute -n yahoo.co.jp      # 途中の道のり（-n は名前に変換せず IP で表示）
+ip route | grep default        # 自分の PC の「出口」（デフォルトゲートウェイ）</code></pre></div>
+  <ul>
+    <li><code>itc-kondo.github.io</code> や <code>google.com</code> でもやってみよう。<strong>相手によって、途中の道のりや時間がどう変わる？</strong></li>
+    <li>家の Wi-Fi と学校のネットワークで、1行目（出口の IP）や時間はどう変わる？</li>
+    <li>スマホのテザリングにつなぐと、通る会社（whois で調べられる）は変わる？</li>
+  </ul>
+  <p class="note">ping や traceroute は、ネットワークの調子を調べるための、ふつうの道具です。ただし、<strong>他人のサーバーに何万回も連続で送りつけるのは迷惑行為（攻撃）</strong>になります。数回だけにしましょう。</p>
+
+  <h2 id="http">5. HTTP ― 「ください」と「どうぞ」の決まり文句</h2>
+  <p>つながったら、いよいよ本番です。ブラウザとサーバーは <strong>HTTP</strong> という決まった書き方でやりとりします。のぞいてみると、意外と読める文字です。</p>
+  <div class="two">
+<div class="code-frame"><span class="code-name">リクエスト（ブラウザ → サーバー）</span>
+<pre><code>GET /class-materials/ HTTP/1.1
+Host: itc-kondo.github.io
+                    ← 空の行＝「以上です」</code></pre></div>
+<div class="code-frame"><span class="code-name">レスポンス（サーバー → ブラウザ）</span>
+<pre><code>HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="ja"&gt; …</code></pre></div>
+  </div>
+  <p>1行目が用件、その下の <code>名前: 値</code> が<strong>ヘッダー</strong>（荷物の送り状）、空の行のあとが<strong>本文</strong>（中身）です。今のブラウザは HTTP/2 や HTTP/3 という新しい版を使うことが多く、実際には機械用の詰めた形で送りますが、書いてある内容は同じです。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>頼み方（メソッド）</th><th>意味</th><th>使う場面</th></tr></thead>
+    <tbody>
+      <tr><td><code>GET</code></td><td>これをください</td><td>ページ・画像・CSS を開く、検索</td></tr>
+      <tr><td><code>POST</code></td><td>これを受け取ってください</td><td>お問い合わせ・ログイン・注文（<a href="form-basics.html#get-post">フォームの資料</a>）</td></tr>
+    </tbody>
+  </table></div>
+  <h3 id="status">ステータスコード ― 返事の最初の3けた</h3>
+  <p>返事には、必ず3けたの番号が付きます。<strong>百の位</strong>を見れば、だいたいの意味がわかります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>番号</th><th>意味</th><th>よく会う例</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2</strong>00</td><td>✅ うまくいった</td><td>ふつうにページが開けた</td></tr>
+      <tr><td><strong>3</strong>01</td><td>➡️ 引っ越しました。新しい住所はこちら</td><td><code>http://</code> で開くと <code>https://</code> へ案内される</td></tr>
+      <tr><td><strong>3</strong>04</td><td>♻️ 前に渡したものから変わっていない</td><td>もう一度開いた時。中身は送られず、手元のコピーを使う</td></tr>
+      <tr><td><strong>4</strong>04</td><td>❌ <strong>頼み方の問題</strong>：そのファイルはない</td><td>ファイル名のまちがい、大文字と小文字の違い、push 忘れ</td></tr>
+      <tr><td><strong>5</strong>00</td><td>💥 <strong>サーバー側の問題</strong></td><td>サーバーのプログラムがエラーで止まった</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note warn">課題でいちばん多いのは <strong>404</strong> です。404 が返ってきたということは、<strong>DNS も接続も HTTPS も成功していて、サーバーと話はできている</strong>ということ。疑うのは、ファイル名とフォルダの場所です。GitHub Pages では <code>Index.html</code> と <code>index.html</code> は別のファイルです。</p>
+
+  <h2 id="https">6. HTTPS ― 途中で読まれない・書きかえられない</h2>
+  <p>HTTPS は、<strong>HTTP の会話をまるごと暗号で包んだもの</strong>です。最後の S は Secure（安全な）の S。守ってくれることは3つあります。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>守ること</th><th>HTTP</th><th>HTTPS</th></tr></thead>
+    <tbody>
+      <tr><td><strong>読まれない</strong></td><td>途中の人に中身が全部見える</td><td>暗号なので読めない</td></tr>
+      <tr><td><strong>書きかえられない</strong></td><td>途中で書きかえられても気づけない</td><td>書きかえられたら気づいて、通信を止める</td></tr>
+      <tr><td><strong>相手が本物</strong></td><td>確かめる方法がない</td><td><strong>証明書</strong>で確かめる</td></tr>
+      <tr><td>ポート番号</td><td>80</td><td>443</td></tr>
+      <tr><td>ブラウザの表示</td><td>「保護されていない通信」</td><td>警告なし</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <svg viewBox="0 0 760 290" role="img" aria-label="HTTP では途中の人に送る中身が読めるが、HTTPS では暗号になって読めない" font-size="13">
+      <defs><marker id="fh1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="24" y="28" font-size="15" font-weight="600" class="dg-ink">HTTPS なら、途中の人には暗号しか見えない</text>
+      <text x="24" y="66" font-weight="600" fill="#dc2626">HTTP</text>
+      <rect x="84" y="46" width="120" height="44" rx="8" class="dg-box"/>
+      <text x="144" y="73" text-anchor="middle" class="dg-ink">💻 自分の PC</text>
+      <rect x="300" y="46" width="160" height="44" rx="8" class="dg-box"/>
+      <text x="380" y="73" text-anchor="middle" class="dg-ink">👀 途中（Wi-Fi など）</text>
+      <rect x="556" y="46" width="180" height="44" rx="8" class="dg-box"/>
+      <text x="646" y="73" text-anchor="middle" class="dg-ink">🏢 サーバー</text>
+      <path d="M204 68H300" class="dg-line" marker-end="url(#fh1)"/>
+      <path d="M460 68H556" class="dg-line" marker-end="url(#fh1)"/>
+      <rect x="244" y="100" width="356" height="34" rx="6" fill="#dc2626" fill-opacity="0.1" stroke="#dc2626"/>
+      <text x="422" y="122" text-anchor="middle" font-size="12" font-family="SFMono-Regular, Menlo, monospace" class="dg-ink">name=大本真奈美&amp;email=oomoto@example.com</text>
+      <text x="422" y="152" text-anchor="middle" font-size="11.5" fill="#dc2626">途中の人がそのまま読める・書きかえられる</text>
+      <text x="24" y="196" font-weight="600" fill="#16a34a">HTTPS</text>
+      <rect x="84" y="176" width="120" height="44" rx="8" class="dg-box"/>
+      <text x="144" y="203" text-anchor="middle" class="dg-ink">💻 自分の PC</text>
+      <rect x="300" y="176" width="160" height="44" rx="8" class="dg-box"/>
+      <text x="380" y="203" text-anchor="middle" class="dg-ink">👀 途中（Wi-Fi など）</text>
+      <rect x="556" y="176" width="180" height="44" rx="8" class="dg-main"/>
+      <text x="646" y="203" text-anchor="middle" class="dg-ink">🏢 サーバー（🔒で開ける）</text>
+      <path d="M204 198H300" class="dg-line" marker-end="url(#fh1)"/>
+      <path d="M460 198H556" class="dg-line" marker-end="url(#fh1)"/>
+      <rect x="244" y="230" width="356" height="34" rx="6" fill="#16a34a" fill-opacity="0.1" stroke="#16a34a"/>
+      <text x="422" y="252" text-anchor="middle" font-size="12" font-family="SFMono-Regular, Menlo, monospace" class="dg-ink">🔒 17 03 03 00 4a 8f c2 e9 1d 7b …（暗号のイメージ）</text>
+      <text x="422" y="282" text-anchor="middle" font-size="11.5" fill="#16a34a">中身は読めない（どのサイトと話しているかは分かる）</text>
+    </svg>
+    <figcaption>HTTPS では、パス・クエリ・フォームの中身・返ってきたページが、まとめて暗号になる</figcaption>
+  </figure>
+  <p>「途中」にいるのは、<a href="#route">4章</a>で見た学校や通信会社のルーター、カフェの Wi-Fi などです。HTTPS でも、<strong>どのサイトと通信しているか</strong>（IP アドレスや、多くの場合はホスト名）は途中の人に分かります。隠れるのは、パス・フォームの中身・返ってきたページです。</p>
+
+  <h3 id="tls">「はじめまして」から暗号で話すまで</h3>
+  <p>1章の ③ で起きていることです。ここでは、今の主流の TLS 1.3 で、暗号の準備がふつうの1往復で終わる場合を見ます。</p>
+  <ol>
+    <li><strong>ブラウザ →</strong>「<code>itc-kondo.github.io</code> と話したいです。使える暗号はこれ。<strong>鍵の材料</strong>も送ります」</li>
+    <li><strong>← サーバー</strong>「この暗号にしましょう。こちらの<strong>鍵の材料</strong>です」→ 2人の材料を合わせると、<strong>2人だけが同じ鍵を作れる</strong>（途中で材料を見た人には作れない）</li>
+    <li><strong>← サーバー</strong>「これが私の<strong>証明書</strong>です」→ ここからもう暗号になっている</li>
+    <li><strong>ブラウザが確かめる</strong>：名前は合っている？ 期限は切れていない？ 信頼できる発行元の署名がある？ 1つでもだめなら警告を出して止まる</li>
+    <li><strong>暗号で会話</strong>：ここから HTTP の「ください・どうぞ」が始まる</li>
+  </ol>
+  <h3 id="cert">証明書を見てみよう</h3>
+  <p>この授業資料のサイトの証明書を取り出してみました（2026年12月21日）。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ openssl s_client -connect itc-kondo.github.io:443 -servername itc-kondo.github.io &lt; /dev/null 2&gt; /dev/null \
+    | openssl x509 -noout -subject -issuer -dates -ext subjectAltName
+subject=CN=*.github.io                   ← 証明書の代表の名前
+issuer=C=US, O=Let's Encrypt, CN=YR2     ← 署名した発行元
+notBefore=Nov 28 23:45:45 2026 GMT       ← 有効期間の始まり
+notAfter=Feb 26 23:45:44 2027 GMT        ← 有効期間の終わり（約3か月）
+X509v3 Subject Alternative Name:         ← この証明書を使える名前の一覧
+    DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com,
+    DNS:github.com, DNS:github.io, DNS:githubusercontent.com</code></pre></div>
+  <p>ブラウザは、最後の<strong>名前の一覧</strong>（SAN）に、開いているサイトのホスト名が入っているかを確かめます。<code>*.github.io</code> があるので、<code>itc-kondo.github.io</code> にも <code>h-kondo.github.io</code> にも使える証明書です（<code>*</code> に入るのは1段だけ。<code>a.b.github.io</code> は対象外）。1週間前に見た時は期限が 2026年12月29日の別の証明書でした。<strong>GitHub Pages が自動で新しいものに取りかえてくれています</strong>。</p>
+  <p><code>http://</code>（S なし）で開いても、GitHub が <code>https://</code> へ案内してくれます。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
+<pre><code>$ curl -sI http://itc-kondo.github.io/class-materials/
+HTTP/1.1 301 Moved Permanently                       ← 「引っ越しました」
+Location: https://itc-kondo.github.io/class-materials/   ← 「こっち（https）へどうぞ」</code></pre></div>
+  <h3 id="phishing">HTTPS は「安全なサイト」のしるしではない</h3>
+  <p class="note">昔のブラウザは、HTTPS のページに🔒を出していました。でも「🔒＝安全なサイト」とかんちがいする人が多かったので、Chrome は2023年に<strong>設定のつまみのようなマーク</strong>へ変えました。押すと「この接続は保護されています」と出ます（<a href="https://blog.chromium.org/2023/05/an-update-on-lock-icon.html">Chromium 公式ブログ</a>）。</p>
+  <p>HTTPS が証明するのは「<strong>そのホスト名の相手と、暗号で話している</strong>」ことだけです。にせサイトも HTTPS にできます。見分けるには、<strong>ホスト名を右から読みます</strong>。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>URL</th><th>ホスト名</th><th>だれのもの？</th></tr></thead>
+    <tbody>
+      <tr><td><code>https://github.com/login</code></td><td><code>github.com</code></td><td>GitHub</td></tr>
+      <tr><td><code>https://github.com.example.com/login</code></td><td><code>github.com.<strong>example.com</strong></code></td><td><strong>example.com の持ち主</strong>（GitHub ではない）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="cdn">7. CDN とキャッシュ ― 近くから届ける・使い回す</h2>
+  <p>1章で見たとおり、通信には相手との<strong>往復の時間</strong>がかかります。遠いほど長くなります。それなら、<strong>コピーを世界中に置いて、近くから届ければいい</strong>。これが <strong>CDN</strong>（コンテンツ配信ネットワーク）です。GitHub Pages も、Bootstrap を配っている jsDelivr も CDN を使っています。</p>
+  <figure>
+    <svg viewBox="0 0 760 300" role="img" aria-label="CDNがないと全員が遠い元のサーバーまで取りに行く。CDNがあると、最初の1人の時だけ元のサーバーから取り寄せ、あとの人には近くのサーバーのコピーを渡す" font-size="14">
+      <defs><marker id="cd1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="24" y="30" font-size="15" font-weight="700" class="dg-ink">CDN なし</text><text x="112" y="30" font-size="13" class="dg-quiet">全員が、遠くまで取りに行く</text>
+      <g class="dg-ink" text-anchor="middle"><rect x="24" y="46" width="96" height="32" rx="6" class="dg-box"/><text x="72" y="67">見る人 A</text><rect x="24" y="86" width="96" height="32" rx="6" class="dg-box"/><text x="72" y="107">見る人 B</text>
+      <rect x="600" y="52" width="136" height="60" rx="8" class="dg-main"/><text x="668" y="87" font-weight="700">元のサーバー</text></g>
+      <path d="M120 62H596" class="dg-line" marker-end="url(#cd1)"/><path d="M120 102H596" class="dg-line" marker-end="url(#cd1)"/>
+      <path d="M24 138H736" class="dg-line" stroke-dasharray="3 5"/>
+      <text x="24" y="168" font-size="15" font-weight="700" class="dg-ink">CDN あり</text><text x="112" y="168" font-size="13" class="dg-quiet">近くのサーバーがコピーを持っていて、代わりに渡す</text>
+      <g class="dg-ink" text-anchor="middle"><rect x="24" y="190" width="96" height="32" rx="6" class="dg-box"/><text x="72" y="211">見る人 A</text><rect x="24" y="236" width="96" height="32" rx="6" class="dg-box"/><text x="72" y="257">見る人 B</text>
+      <rect x="236" y="190" width="150" height="78" rx="8" fill="#16a34a" fill-opacity="0.1" stroke="#16a34a"/><text x="311" y="222" font-weight="700">近くのサーバー</text><text x="311" y="246" font-size="13">コピーを保管</text>
+      <rect x="600" y="198" width="136" height="60" rx="8" class="dg-main"/><text x="668" y="233" font-weight="700">元のサーバー</text></g>
+      <path d="M120 206H232" class="dg-line" marker-end="url(#cd1)"/><path d="M120 252H232" class="dg-line" marker-end="url(#cd1)"/>
+      <path d="M386 228H596" class="dg-line" stroke-dasharray="6 5" marker-end="url(#cd1)"/><text x="491" y="216" text-anchor="middle" font-size="13" class="dg-quiet">コピーがない時だけ</text>
+      <text x="180" y="290" text-anchor="middle" font-size="13" class="dg-quiet">近いので速い</text>
+    </svg>
+    <figcaption>点線は、最初の1回やコピーの期限が切れた時だけ。取り寄せたファイルは、次の人のために取っておく</figcaption>
+  </figure>
+  <p>返事のヘッダーを見ると、どこから届いたのかがわかります。</p>
+<div class="code-frame"><span class="code-name">ターミナル（本物の出力から抜き出し・2026年12月21日）</span>
+<pre><code>$ curl -sI https://itc-kondo.github.io/class-materials/
+HTTP/2 200                              ← うまくいった
+server: GitHub.com
+last-modified: Mon, 14 Dec 2026 03:16:17 GMT   ← このファイルが最後に変わった時刻
+cache-control: max-age=600              ← 「10分間は、手元のコピーを使っていいよ」
+via: 1.1 varnish                        ← CDN（Fastly）を通ってきた
+x-served-by: cache-itm1220047-ITM       ← 届けたサーバー。ITM は大阪・伊丹空港の記号
+x-cache: MISS                           ← そこにコピーがなく、元のサーバーから取ってきた（あれば HIT）</code></pre></div>
+  <h3 id="cache">「push したのに変わらない！」の正体</h3>
+  <p>上の <code>cache-control: max-age=600</code> がポイントです。600 は秒、つまり<strong>10分</strong>。ブラウザや CDN は、一度受け取ったファイルを<strong>最大10分ほど使い回します</strong>。だから push した直後は、古いページが見えることがあります。</p>
+  <ol>
+    <li>GitHub のリポジトリの <strong>Actions</strong> タブで、公開の作業が ✅ になっているか見る（ふつう1〜2分）</li>
+    <li>✅ なのに古いままなら、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>（Mac は <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd>）で<strong>手元のコピーを使わずに読み直す</strong></li>
+    <li>それでも変わらなければ、10分ほど待つ。待っても同じなら、ファイル名か push 忘れを疑う</li>
+  </ol>
+  <h3 id="many">1ページを開くと、通信は1回じゃない</h3>
+  <p>HTML が届くと、ブラウザはその中の URL を見つけて、CSS・画像・JavaScript・埋め込みの地図などを<strong>それぞれ取りに行きます</strong>。地図と動画を1つずつ埋め込んだ見本ページでは、1回開くだけで、開発ツールの一覧に <strong>83 件</strong>が並びました。28件はファイルの中に埋めこまれた画像（<code>data:</code>）で、残りの <strong>55 件</strong>が別の URL から読みこむものです（保存済みのコピーが使われると、実際の通信はもっと少なくなります）。くわしくは<a href="media.html#behind">外部メディアの資料の2章</a>で、開発ツールを使って確かめられます。</p>
+
+  <h2 id="trouble">8. つながらない時、どこで止まった？</h2>
+  <p>ここまでの順番がわかると、エラー画面から<strong>どの段階で止まったか</strong>を推理できます。</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Chrome の表示</th><th>止まった段階</th><th>まず疑うこと</th></tr></thead>
+    <tbody>
+      <tr><td><code>ERR_INTERNET_DISCONNECTED</code></td><td>出発前</td><td>Wi-Fi が切れている</td></tr>
+      <tr><td><code>DNS_PROBE_FINISHED_NXDOMAIN</code></td><td>① DNS</td><td>ホスト名の打ちまちがい（<code>github.io</code> を <code>githab.io</code> など）</td></tr>
+      <tr><td><code>ERR_CONNECTION_TIMED_OUT</code></td><td>② 接続</td><td>相手から返事がない。サーバーが止まっている、途中でふさがれている</td></tr>
+      <tr><td><code>ERR_CONNECTION_REFUSED</code></td><td>② 接続</td><td>相手のコンピューターはいるが、その窓口（ポート）が開いていない。<code>localhost</code> なら、サーバーの起動忘れ</td></tr>
+      <tr><td>「この接続ではプライバシーが保護されません」</td><td>③ 暗号</td><td>証明書の期限切れ・名前違い。<strong>無視して進まない</strong>。自分の PC の時計のずれも原因になる</td></tr>
+      <tr><td><code>404</code></td><td>④⑤ HTTP</td><td>ファイル名・フォルダ・push 忘れ</td></tr>
+      <tr><td><code>500</code> <code>503</code></td><td>④⑤ HTTP</td><td>サーバー側の問題。自分が作ったサーバーなら、ログを見る</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="quiz">9. クイズ</h2>
+  <details class="quiz"><summary>Q1. <code>https://itc-kondo.github.io/class-materials/index2.html</code> を開いたら 404 でした。DNS は成功している？</summary><p><strong>成功しています。</strong>404 は、サーバーまでたどり着いて「そのファイルはない」と返事をもらった状態です。</p></details>
+  <details class="quiz"><summary>Q2. お問い合わせフォームを <code>method="post"</code> にしました。ページが <code>http://</code> でも、中身は途中で読まれない？</summary><p><strong>読まれます。</strong>POST は「URL に出さない」だけで、暗号にはなりません。暗号にするのは HTTPS の仕事です。</p></details>
+  <details class="quiz"><summary>Q3. サーバーのコンピューターを2倍速いものに変えたら、上の 0.182 秒は半分になる？</summary><p><strong>半分になるとは限りません。</strong>サーバーの計算が速くなっても、データが行ったり来たりする時間は残ります。速くするには、CDN で距離を縮めたり、往復や通信の回数を減らしたりする方が効きます。</p></details>
+  <details class="quiz"><summary>Q4. HTTPS のサイトなら、パスワードを入れても安全？</summary><p><strong>そうとは限りません。</strong>HTTPS が保証するのは「そのホスト名の相手と、暗号で話している」ことだけ。にせサイトも HTTPS にできるので、ホスト名を確かめましょう。</p></details>
+
+  <h2 id="words">ことばのまとめ</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>ことば</th><th>ひとことで</th></tr></thead>
+    <tbody>
+      <tr><td>クライアント／サーバー</td><td>頼む側（ブラウザ）／答える側</td></tr>
+      <tr><td>IP アドレス</td><td>ネットワークの中で相手を見分ける番号</td></tr>
+      <tr><td>DNS</td><td>名前を IP アドレスに変える電話帳</td></tr>
+      <tr><td>パケット／ルーター</td><td>データを小さく分けた小包／次の行き先へ渡す中継機</td></tr>
+      <tr><td>TCP</td><td>小包が欠けたり順番が入れかわったりしないよう、確かめながら送る決まり</td></tr>
+      <tr><td>HTTP／HTTPS</td><td>「ください・どうぞ」の書き方／それを暗号で包んだもの</td></tr>
+      <tr><td>TLS</td><td>HTTPS の「暗号と本人確認」を受け持つしくみ</td></tr>
+      <tr><td>CDN</td><td>コピーを各地に置いて、近くから届けるしくみ</td></tr>
+      <tr><td>キャッシュ</td><td>一度受け取ったものを、しばらく取っておいて使い回すこと</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="ref">参考</h2>
+  <ul>
+    <li><a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Overview">MDN：HTTP の概要</a> ／ <a href="https://developer.mozilla.org/ja/docs/Web/HTTP/Reference/Status">MDN：HTTP レスポンスステータスコード</a></li>
+    <li><a href="https://www.rfc-editor.org/rfc/rfc8446.html">RFC 8446：TLS 1.3</a>（英語・正式なルール）</li>
+    <li><a href="https://www.nic.ad.jp/ja/basics/">JPNIC：インターネットの基礎</a></li>
+    <li>この授業の資料：<a href="form-basics.html">フォームのしくみ</a> ／ <a href="media.html">外部メディアを利用する</a> ／ <a href="git-basics.html">Git と GitHub とホスティング</a> ／ <a href="hardware.html">PC の中身</a></li>
+  </ul>
+
+</main>
+<aside class="side"><nav class="toc" data-auto aria-label="目次"></nav></aside>
+</div>
+<script>
+  // 「URL 分解ツール」：ブラウザの URL 解析（new URL）で部品に分け、クエリは元の文字に戻して表示する
+  (function () {
+    var f = document.getElementById("url-form");
+    if (!f) return;
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    // 途中で切れた %E5 などがあっても止まらないように、読めない時はそのまま出す
+    var safeDec = function (t) { try { return decodeURIComponent(t); } catch (e) { return t; } };
+    var run = function () {
+      var out = document.getElementById("url-out");
+      var u;
+      try { u = new URL(document.getElementById("url-in").value.trim()); }
+      catch (e) { out.innerHTML = "<tbody><tr><td>URL として読めませんでした（https:// から始まっているか確認してください）</td></tr></tbody>"; return; }
+      var rows = [
+        ["スキーム", u.protocol.replace(":", "")],
+        ["ホスト名", u.hostname],
+        ["ポート番号", u.port || (u.protocol === "https:" ? "443（標準）" : u.protocol === "http:" ? "80（標準）" : "（なし）")],
+        ["パス", u.pathname],
+        ["クエリ", u.search || "（なし）"],
+        ["フラグメント", u.hash || "（なし）"]
+      ];
+      // 日本語のフォルダ名などは %E3… になるので、読める形も別の行に出す
+      if (safeDec(u.pathname) !== u.pathname) rows.splice(4, 0, ["パス（文字に戻した表示）", safeDec(u.pathname)]);
+      var html = "<thead><tr><th>部品</th><th>中身</th></tr></thead><tbody>";
+      rows.forEach(function (r) { html += "<tr><td>" + r[0] + "</td><td><code>" + esc(r[1]) + "</code></td></tr>"; });
+      var n = 0;
+      u.searchParams.forEach(function (v, k) {
+        n++;
+        html += "<tr><td>　└ データ " + n + "</td><td><code>" + esc(k) + "</code> ＝ <strong>" + esc(v) + "</strong></td></tr>";
+      });
+      out.innerHTML = html + "</tbody>";
+    };
+    f.addEventListener("submit", function (e) { e.preventDefault(); run(); });
+    run();
+  })();
+</script>
+</body>
+</html>

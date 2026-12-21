@@ -32,7 +32,7 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>基本書を1冊、最後まで読もう ― 『スッキリわかるJava入門』で「プログラムとは？」から分かるようになる（Python の王道本も）</h1></div>
   <ul class="tags"><li>読書</li><li>Java</li><li>ヒープ</li><li>Python</li><li>オブジェクト指向</li><li>学び方</li></ul>
-  <p class="article-dates"><span>投稿日 2026年12月14日</span><span>授業の小話</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年12月14日</span><span>授業の小話</span></p>
   <p class="note">授業の小話で紹介した本です。<strong>この辺の「基本書」を、1冊でいいので最後まで読んでください。</strong>本の情報は出版社の公開情報をもとにしています。ページ内の Java・Python のコードと実行結果は、授業用に書いて実際に動かしたものです（本からの引用ではありません）。</p>
 
   <h2 id="why">なぜ「基本書」なのか</h2>
@@ -98,10 +98,10 @@
     <tbody>
       <tr><td>1. ソースコード（<code>Main.java</code>）</td><td>人間が読める Java の文章</td><td>人間</td></tr>
       <tr><td>2. バイトコード（<code>Main.class</code>）</td><td>Java 専用の「中間の言葉」</td><td>コンパイラ（<code>javac</code>）が翻訳</td></tr>
-      <tr><td>3. 機械語</td><td>CPU が実行できる 0 と 1</td><td>JVM（Java仮想マシン）が、動かしながら翻訳</td></tr>
+      <tr><td>3. 機械語</td><td>CPU が実行できる 0 と 1</td><td>JVM（Java仮想マシン）が、読みながら実行し、よく使う所は機械語に翻訳して速くする</td></tr>
     </tbody>
   </table></div>
-  <p>JVM は、Windows・Mac・Linux それぞれに用意されています。だから、<strong>同じ <code>.class</code> ファイルが、どの OS でも動きます</strong>。これが Java の「一度書けば、どこでも動く」です。コンピューターの根っこの資料の「<a href="pc-basics.html#layers">OS → ミドルウェア → アプリ</a>」で言うと、JVM はミドルウェアにあたります。</p>
+  <p>JVM は、Windows・Mac・Linux それぞれに用意されています。だから、対応する JVM が入っていれば、<strong>同じ <code>.class</code> ファイルがどの OS でも動きます</strong>。これが Java の「一度書けば、どこでも動く」です。コンピューターの根っこの資料の「<a href="pc-basics.html#layers">OS → ミドルウェア → アプリ</a>」で言うと、JVM はミドルウェアにあたります。</p>
   <p class="note">JavaScript では、この翻訳を<strong>ブラウザ</strong>がやっています。Chrome の中には JavaScript を機械語に翻訳して動かす仕組み（V8）が入っています。書く言葉は違っても、「人間の言葉 → 翻訳 → 機械語」という形は同じです。</p>
 
   <h3 id="thinking">③ 「考え方」― オブジェクト指向</h3>
@@ -116,7 +116,7 @@ Hero h1 = new Hero(); // 設計図から、勇者を1人「作る」</code></pre
   <p>プログラムが何万行にもなった時、全部をバラバラの命令として管理するのは無理です。「モノ」ごとにまとめると、<strong>どこに何が書いてあるか分かり、チームで分担でき、直す時も一部だけ直せばよく</strong>なります。本では、なぜこの考え方が生まれたのか、「継承」「多態性」「カプセル化」が何を楽にするのかを、順番に説明しています。</p>
 
   <h3 id="heap">④ ヒープ領域 ― <code>new</code> した時、メモリの中で何が起きている？</h3>
-  <p><a href="pc-basics.html#regions">コンピューターの根っこ</a>の資料で、プログラムのメモリには<strong>スタック</strong>と<strong>ヒープ</strong>がある、という話をしました。Java では、<code>new</code> で作ったインスタンスは<strong>ヒープ</strong>に置かれます。そして変数に入っているのは、インスタンスそのものではなく、<strong>「ヒープのどこにあるか」という場所の情報（参照）</strong>です。</p>
+  <p><a href="pc-basics.html#regions">コンピューターの根っこ</a>の資料で、プログラムのメモリには<strong>スタック</strong>と<strong>ヒープ</strong>がある、という話をしました。Java では、<code>new</code> で作ったインスタンスは<strong>ヒープ</strong>に置かれます。そして変数に入っているのは、インスタンスそのものではなく、<strong>「どのインスタンスか」を指し示す情報（参照）</strong>です。図にすると、矢印のようなものです。</p>
   <p>これが分かっていないと、こんな「あれ？」が起きます。</p>
   <div class="code-frame"><span class="code-name">Main.java</span><pre><code>class Hero {
     String name;
@@ -145,16 +145,33 @@ public class Main {
 true
 a: 100</code></pre></div>
   <p><code>h2</code> の HP を 0 にしただけなのに、<strong><code>h1</code> の HP まで 0</strong> になりました。理由はこうです。</p>
+  <figure>
+    <svg viewBox="0 0 760 270" role="img" aria-label="スタックの変数 h1 と h2 から、ヒープにいる同じ1人の勇者へ矢印が伸びている。int の a と b は、それぞれ自分の箱に数字が入っている" font-size="14">
+      <defs><marker id="jb1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="20" y="16" width="300" height="238" rx="12" class="dg-zone"/><text x="38" y="42" font-size="15" font-weight="600" class="dg-ink">スタック（変数の置き場所）</text>
+      <rect x="420" y="16" width="320" height="238" rx="12" class="dg-zone"/><text x="438" y="42" font-size="15" font-weight="600" class="dg-ink">ヒープ（new で作った物）</text>
+      <text x="52" y="86" font-weight="600" class="dg-ink">h1</text><rect x="90" y="62" width="120" height="36" rx="6" class="dg-box"/><circle cx="150" cy="80" r="5" class="dg-head"/>
+      <text x="52" y="132" font-weight="600" class="dg-ink">h2</text><rect x="90" y="108" width="120" height="36" rx="6" class="dg-box"/><circle cx="150" cy="126" r="5" class="dg-head"/>
+      <text x="52" y="186" font-weight="600" class="dg-ink">a</text><rect x="90" y="162" width="120" height="36" rx="6" class="dg-box"/><text x="150" y="186" text-anchor="middle" class="dg-ink">100</text>
+      <text x="52" y="230" font-weight="600" class="dg-ink">b</text><rect x="90" y="206" width="120" height="36" rx="6" class="dg-box"/><text x="150" y="230" text-anchor="middle" class="dg-ink">0</text>
+      <path d="M150 80H400L470 94" fill="none" class="dg-line" marker-end="url(#jb1)"/><path d="M150 126H400L470 116" fill="none" class="dg-line" marker-end="url(#jb1)"/>
+      <rect x="474" y="64" width="216" height="96" rx="10" class="dg-main"/>
+      <text x="494" y="90" font-weight="600" class="dg-ink">Hero（1人だけ）</text><text x="494" y="116" class="dg-ink">name = "ミナト"</text><text x="494" y="140" class="dg-ink">hp = 0</text>
+      <text x="582" y="196" text-anchor="middle" font-size="13" class="dg-quiet">h2 から hp を 0 にすると、</text><text x="582" y="216" text-anchor="middle" font-size="13" class="dg-quiet">h1 から見ても 0 になる</text>
+      <text x="222" y="186" font-size="13" class="dg-quiet">数字そのもの</text><text x="222" y="230" font-size="13" class="dg-quiet">別々の箱</text>
+    </svg>
+    <figcaption><code>Hero h2 = h1;</code> でコピーされるのは矢印だけ。<code>int</code> は数字そのものがコピーされる</figcaption>
+  </figure>
   <div class="table-wrap"><table>
     <thead><tr><th>場所</th><th>入っているもの</th></tr></thead>
     <tbody>
-      <tr><td>スタック：変数 <code>h1</code></td><td>「ヒープの○○番地にいる勇者」という<strong>場所</strong></td></tr>
-      <tr><td>スタック：変数 <code>h2</code></td><td><code>h1</code> と<strong>同じ場所</strong>（場所の情報をコピーしただけ）</td></tr>
-      <tr><td>ヒープ：○○番地</td><td>勇者の実物（名前「ミナト」、HP）。<strong>1人しかいない</strong></td></tr>
+      <tr><td>スタック：変数 <code>h1</code></td><td>「ヒープにいる、この勇者」を指す<strong>矢印（参照）</strong></td></tr>
+      <tr><td>スタック：変数 <code>h2</code></td><td><code>h1</code> と<strong>同じ勇者</strong>を指す矢印（矢印をコピーしただけ）</td></tr>
+      <tr><td>ヒープ</td><td>勇者の実物（名前「ミナト」、HP）。<strong>1人しかいない</strong></td></tr>
       <tr><td>スタック：変数 <code>a</code>・<code>b</code></td><td><code>int</code> は<strong>値そのもの</strong>が入っている。<code>b = a</code> で別々の 100 になる</td></tr>
     </tbody>
   </table></div>
-  <p><code>Hero h2 = h1;</code> は、勇者を2人に増やしたのではなく、<strong>同じ1人の勇者を指す「矢印」を2本にした</strong>だけです。だから <code>h1 == h2</code> も <code>true</code>（同じ場所を指している）。<a href="bootstrap.html#docs">Bootstrap の資料の復習</a>で出てきた「<code>==</code> と <code>equals</code> の違い」も、まさにこの話です。<code>==</code> は「同じ場所か」を比べています。</p>
+  <p><code>Hero h2 = h1;</code> は、勇者を2人に増やしたのではなく、<strong>同じ1人の勇者を指す「矢印」を2本にした</strong>だけです。だから <code>h1 == h2</code> も <code>true</code>（同じ勇者を指している）。<a href="bootstrap.html#docs">Bootstrap の資料の復習</a>で出てきた「<code>==</code> と <code>equals</code> の違い」も、まさにこの話です。<code>==</code> は「同じ物を指しているか」を比べています。</p>
   <p class="note">JavaScript でも同じことが起きます。<code>const b = a;</code> でオブジェクトや配列を「コピー」したつもりが、片方を変えたらもう片方も変わった――というのは、Web を作っていてもよくハマるポイントです。</p>
   <p>ヒープには限りがあります。インスタンスを作って、ずっと持ち続けるとどうなるでしょう。Java が使えるヒープを 64MB に絞って、配列をリストに追加し続けてみました。</p>
   <div class="code-frame"><span class="code-name">Loop.java</span><pre><code>public class Loop {
@@ -173,8 +190,8 @@ a: 100</code></pre></div>
     <thead><tr><th>本</th><th>著者・出版</th><th>こんな人に</th></tr></thead>
     <tbody>
       <tr><td><strong>『スッキリわかるPython入門 第2版』</strong></td><td>国本大悟・須藤秋良 著／フレアリンク 監修、インプレス、2023年11月（416ページ・2,750円）</td><td>上の Java の本と<strong>同じシリーズ</strong>。イラストで「なぜ」を説明する作りも同じ。ブラウザで Python を動かせる「dokopy」つき。最後にゲームを作る総合演習もある。<strong>最初の1冊ならこれ</strong></td></tr>
-      <tr><td><strong>『独習Python 第2版』</strong></td><td>山田祥寛 著、翔泳社、2025年5月（607ページ）</td><td>文法を<strong>じっくり・すみずみまで</strong>押さえたい人。型ヒントや非同期処理など、新しい書き方も入っている。調べものの辞書としても長く使える</td></tr>
-      <tr><td><strong>『Pythonチュートリアル 第4版』</strong></td><td>Guido van Rossum 著（鴨澤眞夫 訳）、オライリー・ジャパン、2021年2月（272ページ・1,980円）</td><td><strong>Python を作った本人</strong>が書いた公式の手引き。説明は短めなので、ほかの言語を少し知っている人向け。<a href="https://docs.python.org/ja/3/tutorial/">同じ内容が Web でも無料で読める</a></td></tr>
+      <tr><td><strong>『独習Python 第2版』</strong></td><td>山田祥寛 著、翔泳社、2025年5月（624ページ・3,608円）</td><td>文法を<strong>じっくり・すみずみまで</strong>押さえたい人。型ヒントや非同期処理など、新しい書き方も入っている。調べものの辞書としても長く使える</td></tr>
+      <tr><td><strong>『Pythonチュートリアル 第4版』</strong></td><td>Guido van Rossum 著（鴨澤眞夫 訳）、オライリー・ジャパン、2021年2月（264ページ・2,420円）</td><td><strong>Python を作った本人</strong>が書いた公式の手引き。説明は短めなので、ほかの言語を少し知っている人向け。本は Python 3.9 の時のもの。<a href="https://docs.python.org/ja/3/tutorial/">いちばん新しい版は Web で無料で読める</a></td></tr>
     </tbody>
   </table></div>
   <p>上の ④ の「参照」の話は、Python でもまったく同じです。</p>

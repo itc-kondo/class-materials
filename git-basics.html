@@ -30,9 +30,9 @@
 </aside>
 <main>
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
-  <div class="article-title"><h1>小学生でもわかる Git と GitHub とホスティングのしくみ ― 隠しフォルダ「.git」の正体から、サイトが届くまで</h1></div>
+  <div class="article-title"><h1>Git と GitHub とホスティングのしくみ ― 隠しフォルダ「.git」の正体から、サイトが届くまで</h1></div>
   <ul class="tags"><li>GitHub</li><li>GitHub Pages</li><li>ホスティング</li><li>Tips</li></ul>
-  <p class="article-dates"><span>投稿日 2026年11月09日</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年11月09日</span><span>更新日 2026年12月21日</span></p>
 
   <p class="note">このページでは、いつも打っている <span class="chip">git add</span> <span class="chip">git commit</span> <span class="chip">git push</span> が<strong>パソコンの中で本当は何をしているのか</strong>を、本物のフォルダの中身を見ながら説明します。後半では、作ったページが <strong>GitHub Pages で世界中から見られるしくみ（ホスティング）</strong>も、本物のデータでのぞいてみます。<br>
   ※ このページに出てくるコマンドの結果は、説明のために実際に作ったフォルダで<strong>本当に実行した出力</strong>です（ユーザー名とメールだけ例の <code>h-kondo</code> に置き換え、「←」の説明を書き足しています）。</p>
@@ -40,8 +40,8 @@
   <!-- ===================================================== -->
   <h2 id="version">1. バージョン管理ってなに？</h2>
   <p><strong>バージョン管理</strong>とは、作品の<strong>「その時点の状態」を、何回でもセーブしておけるしくみ</strong>のことです。ゲームのセーブポイントと同じです。</p>
-  <figure>
-    <img src="img/git-basics/g1-save.webp" alt="子どもが作品を作り、その上にセーブした作品の写真が時間の順に並んでいるイラスト" width="1280" height="720" loading="lazy">
+  <figure class="illust">
+    <img src="img/git-basics/g1-save.webp" alt="学生がノートパソコンでページを作っていて、上に同じページの3つの版が古い順に1本の線でつながって並んでいるイラスト" width="1280" height="720" loading="lazy">
     <figcaption>セーブしておけば、いつでも前の状態に戻れる</figcaption>
   </figure>
   <h3>バージョン管理がないと…</h3>
@@ -71,10 +71,6 @@ index_本当に最終_先生に出す用.html   ← どれが最新？ 何を変
   <!-- ===================================================== -->
   <h2 id="folder">3. 本物のフォルダをのぞいてみよう</h2>
   <p>セーブデータは、どこに保存されているのでしょうか？ 答えは、<strong>作業フォルダの中にある「<code>.git</code>」という隠しフォルダ</strong>です。</p>
-  <figure>
-    <img src="img/git-basics/g2-folder.webp" alt="フォルダの奥に隠れた、光る秘密の宝箱を子どもが虫めがねで見つけるイラスト" width="1280" height="720" loading="lazy">
-    <figcaption>フォルダの中に、ふだんは見えない「秘密の記録箱」が隠れている</figcaption>
-  </figure>
 
   <h3>ファイルの画面で見ると</h3>
   <p>Ubuntu の「ファイル」アプリで <code>ch03</code> フォルダを開くと、ふだんは課題のフォルダしか見えません。<strong><code>Ctrl + H</code> を押すと、隠れていた <code>.git</code> が現れます</strong>（もう一度押すと隠れます）。</p>
@@ -133,15 +129,15 @@ drwxr-xr-x  4 h-kondo  staff  128 Nov  9 11:09 03-18</code></pre></div>
 
   <!-- ===================================================== -->
   <h2 id="inside">4. .git の中には何が入っている？</h2>
-<div class="code-frame"><span class="code-name">.git の中身（本物の出力）</span>
+<div class="code-frame"><span class="code-name">.git の中身（本物の出力・一度 git add した後）</span>
 <pre><code>$ ls -F .git
 HEAD          config        description   hooks/        index         info/         objects/      refs/</code></pre></div>
-  <p>名前はむずかしそうですが、役割はシンプルです。まずは<strong>色をつけた4つ</strong>だけ覚えれば十分です。</p>
+  <p>名前はむずかしそうですが、役割はシンプルです。まずは<strong>太字の4つ</strong>だけ覚えれば十分です。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>名前</th><th>たとえると</th><th>中身</th></tr></thead>
     <tbody>
       <tr><td><strong><code>objects/</code></strong></td><td>📸 <strong>写真アルバム</strong></td><td>セーブしたファイルの中身が全部しまってある。<strong>セーブデータの本体</strong></td></tr>
-      <tr><td><strong><code>index</code></strong></td><td>🧺 <strong>買い物カゴ</strong></td><td>「次にセーブするもの」のリスト。<span class="chip">git add</span> すると中身が入る</td></tr>
+      <tr><td><strong><code>index</code></strong></td><td>🧺 <strong>買い物カゴ</strong></td><td>「次にセーブするもの」のリスト。<strong><code>git init</code> の直後はまだ無く</strong>、最初に <span class="chip">git add</span> した時にできる</td></tr>
       <tr><td><strong><code>HEAD</code></strong></td><td>🔖 <strong>しおり</strong></td><td>「今どのセーブのところにいるか」の目印</td></tr>
       <tr><td><strong><code>config</code></strong></td><td>📒 <strong>住所録</strong></td><td>このフォルダの設定と、<strong>GitHub の住所</strong>が書いてある</td></tr>
       <tr><td><code>refs/</code></td><td>付箋</td><td>ブランチ（<code>main</code> など）が、どのセーブを指しているかのメモ</td></tr>
@@ -152,10 +148,6 @@ HEAD          config        description   hooks/        index         info/     
 
   <!-- ===================================================== -->
   <h2 id="add-commit">5. add と commit で、.git の中では何が起きている？</h2>
-  <figure>
-    <img src="img/git-basics/g3-add-commit.webp" alt="作品を買い物カゴに入れ、カメラで撮ってアルバムに貼るまでの3コマのイラスト" width="1280" height="720" loading="lazy">
-    <figcaption>add ＝ カゴに入れる／commit ＝ 写真を撮ってアルバムに貼る</figcaption>
-  </figure>
   <p><span class="chip">git add</span> と <span class="chip">git commit</span> は、<strong>自分のパソコンの中の <code>.git</code> フォルダに書き込んでいる</strong>だけです。インターネットには一切つながっていません。本当にそうなっているか、<code>.git/objects</code> の中のファイルの数を数えて確かめてみます。</p>
   <div class="table-wrap"><table>
     <thead><tr><th>やったこと</th><th><code>.git/objects</code> のファイルの数</th><th>何が起きた？</th></tr></thead>
@@ -172,6 +164,9 @@ HEAD          config        description   hooks/        index         info/     
 .git/objects/74/74a5758ea8852f6a6a6fd433cc52bdc0036562
 .git/objects/a8/b442bba55617f7b1169374a9e6af115565a930   ← これが「セーブ記録」
 .git/objects/ff/a9c076f19fb4ae50fef5cac373f93b0377c053</code></pre></div>
+  <p>表をよく見ると、<strong>ファイルの中身は commit ではなく <code>git add</code> した時点でしまわれています</strong>。だから、add の後でファイルを書きかえても、その変更は次のセーブに入りません。もう一度 <code>git add</code> が必要です。</p>
+  <div class="code-frame"><span class="code-name">やってみよう：ファイルを1行直して、add の前と後で打ちくらべる</span><pre><code>git diff            # まだ add していない変更
+git diff --staged   # add した変更（次の commit に入るもの）</code></pre></div>
   <p>ファイル名がぐちゃぐちゃの英数字なのは、<strong>中身から自動で作られた「指紋」のような番号（ハッシュ）</strong>だからです。中身が1文字でも違えば、まったく違う番号になります。</p>
 
   <h3>セーブ記録の中身をのぞいてみる</h3>
@@ -196,35 +191,26 @@ ref: refs/heads/main                         ← 「main のところを見て�
 $ cat .git/refs/heads/main
 a8b442bba55617f7b1169374a9e6af115565a930     ← main は、さっきのセーブ記録を指している</code></pre></div>
   <figure>
-    <svg viewBox="0 0 760 250" role="img" aria-label="add はカゴ（index）に、commit はアルバム（objects）にセーブ記録を作る" font-size="13">
-      <defs><marker id="gbarrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
-      <text x="24" y="28" font-size="15" font-weight="600" class="dg-ink">add も commit も、自分のPCの .git の中だけで起きている</text>
-      <rect x="24" y="52" width="712" height="176" rx="12" class="dg-zone"/>
-      <text x="40" y="76" font-weight="600" class="dg-ink">自分のパソコン（ch03 フォルダ）</text>
-      <rect x="44" y="104" width="176" height="96" rx="8" class="dg-box"/>
-      <text x="132" y="130" text-anchor="middle" font-weight="600" class="dg-ink">作業フォルダ</text>
-      <text x="132" y="152" text-anchor="middle" font-size="11.5" class="dg-quiet">03-18/index.html</text>
-      <text x="132" y="168" text-anchor="middle" font-size="11.5" class="dg-quiet">03-18/style.css</text>
-      <text x="132" y="184" text-anchor="middle" font-size="11.5" class="dg-quiet">（VS Code で書く所）</text>
-      <rect x="300" y="88" width="420" height="128" rx="10" class="dg-main"/>
-      <text x="316" y="110" font-weight="600" class="dg-ink">.git（隠しフォルダ）</text>
-      <rect x="316" y="122" width="176" height="78" rx="8" class="dg-box"/>
-      <text x="404" y="146" text-anchor="middle" font-weight="600" class="dg-ink">🧺 index</text>
-      <text x="404" y="168" text-anchor="middle" font-size="11.5" class="dg-quiet">次にセーブするもの</text>
-      <text x="404" y="184" text-anchor="middle" font-size="11.5" class="dg-quiet">のリスト</text>
-      <rect x="528" y="122" width="176" height="78" rx="8" class="dg-box"/>
-      <text x="616" y="146" text-anchor="middle" font-weight="600" class="dg-ink">📸 objects</text>
-      <text x="616" y="168" text-anchor="middle" font-size="11.5" class="dg-quiet">ファイルの中身と</text>
-      <text x="616" y="184" text-anchor="middle" font-size="11.5" class="dg-quiet">セーブ記録</text>
-      <path d="M220 160H316" class="dg-line" marker-end="url(#gbarrow2)"/>
-      <path d="M492 160H528" class="dg-line" marker-end="url(#gbarrow2)"/>
-      <rect x="230" y="148" width="76" height="22" rx="11" class="dg-chip"/>
-      <text x="268" y="163" text-anchor="middle" font-size="12" class="dg-chip-text">git add</text>
-      <rect x="470" y="206" width="92" height="22" rx="11" class="dg-chip"/>
-      <text x="516" y="221" text-anchor="middle" font-size="12" class="dg-chip-text">git commit</text>
-      <path d="M516 206V182" class="dg-line"/>
+    <svg viewBox="0 0 760 300" role="img" aria-label="git add でファイルの中身がobjectsにしまわれ、indexのリストに載る。git commit でリストの内容からセーブ記録が作られる" font-size="14">
+      <defs><marker id="gbarrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <text x="20" y="30" font-size="15" font-weight="700" class="dg-ink">作業フォルダ</text>
+      <rect x="20" y="44" width="164" height="190" rx="10" class="dg-box"/>
+      <rect x="36" y="64" width="132" height="40" rx="6" class="dg-zone"/><text x="102" y="89" text-anchor="middle" class="dg-ink">index.html</text>
+      <rect x="36" y="116" width="132" height="40" rx="6" class="dg-zone"/><text x="102" y="141" text-anchor="middle" class="dg-ink">style.css</text>
+      <text x="102" y="188" text-anchor="middle" font-size="13" class="dg-quiet">VS Code で</text><text x="102" y="208" text-anchor="middle" font-size="13" class="dg-quiet">書きかえる場所</text>
+      <text x="300" y="30" font-size="15" font-weight="700" class="dg-ink">.git（隠しフォルダ）</text>
+      <rect x="300" y="44" width="440" height="230" rx="10" class="dg-main"/>
+      <rect x="318" y="60" width="180" height="72" rx="8" class="dg-box"/><text x="408" y="88" text-anchor="middle" font-weight="700" class="dg-ink">index（カゴ）</text><text x="408" y="112" text-anchor="middle" font-size="13" class="dg-quiet">次にセーブするリスト</text>
+      <rect x="318" y="158" width="404" height="100" rx="8" class="dg-box"/><text x="520" y="248" text-anchor="middle" font-weight="700" class="dg-ink">objects（アルバム）</text>
+      <rect x="332" y="172" width="152" height="50" rx="6" class="dg-zone"/><text x="408" y="202" text-anchor="middle" class="dg-ink">ファイルの中身</text>
+      <rect x="556" y="172" width="152" height="50" rx="6" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a"/><text x="632" y="202" text-anchor="middle" class="dg-ink">セーブ記録</text>
+      <path d="M168 84H314" class="dg-line" marker-end="url(#gbarrow2)"/><path d="M168 136H250V196H328" fill="none" class="dg-line" marker-end="url(#gbarrow2)"/>
+      <rect x="200" y="98" width="84" height="26" rx="13" class="dg-chip"/><text x="242" y="116" text-anchor="middle" font-size="13" class="dg-chip-text">git add</text>
+      <path d="M498 96H632V168" fill="none" class="dg-line" marker-end="url(#gbarrow2)"/>
+      <rect x="546" y="83" width="104" height="26" rx="13" class="dg-chip"/><text x="598" y="101" text-anchor="middle" font-size="13" class="dg-chip-text">git commit</text>
+      <path d="M556 197H488" class="dg-line" stroke-dasharray="4 4" marker-end="url(#gbarrow2)"/><text x="520" y="188" text-anchor="middle" font-size="12" class="dg-quiet">指す</text>
     </svg>
-    <figcaption>インターネットは使っていない。だから電車の中でもセーブできる</figcaption>
+    <figcaption>add ＝ 中身をしまって、リストに載せる。commit ＝ リストの内容で「この時の状態」という記録を作る。全部自分の PC の中なので、ネットがなくてもできる</figcaption>
   </figure>
 
   <!-- ===================================================== -->
@@ -236,36 +222,45 @@ $ cat .git/config
 [core]
 	repositoryformatversion = 0
 	...
-[user]
-	name = h-kondo                                  ← git config で登録した名前
-	email = h-kondo@example.com
 [remote "origin"]                                   ← 「origin」という名前の送り先
 	url = https://github.com/h-kondo/ch03.git       ← GitHub の住所！
 	fetch = +refs/heads/*:refs/remotes/origin/*</code></pre></div>
+  <p class="note"><code>git config --global</code> で登録した名前とメールは、ここではなく<strong>自分のホームフォルダの <code>~/.gitconfig</code></strong> に入っています。どこに書いてあるかは <code>git config --show-origin --get user.name</code> で分かります。</p>
   <p><span class="chip">git remote add origin …</span> がやったのは、<strong>この住所録に GitHub の住所を1行書き足しただけ</strong>です。<span class="chip">git remote -v</span> は、この住所を読んで表示しているだけです。</p>
   <p class="note"><strong>ポイント：<code>.git</code> は GitHub と「ずっとつながっている」わけではありません。</strong><br>
   住所がメモしてあるだけで、ふだんは切れています。<strong><span class="chip">git push</span> や <span class="chip">git pull</span> を打った、その瞬間だけ</strong>、住所あてに通信します。</p>
   <figure>
-    <img src="img/git-basics/g4-push.webp" alt="小さな家から光る箱が飛んでいき、雲の上の大きな図書館に届くイラスト" width="1280" height="720" loading="lazy">
-    <figcaption>push ＝ 自分の .git のセーブを、GitHub に届ける</figcaption>
+    <svg viewBox="0 0 760 240" role="img" aria-label="自分のPCにはセーブが3つ、GitHubには2つある。pushすると足りない3つ目だけが送られる。pullはその逆向き" font-size="14">
+      <defs><marker id="gp1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="20" y="20" width="270" height="200" rx="12" class="dg-box"/><text x="40" y="50" font-size="15" font-weight="700" class="dg-ink">自分の PC の .git</text>
+      <rect x="470" y="20" width="270" height="200" rx="12" class="dg-box"/><text x="490" y="50" font-size="15" font-weight="700" class="dg-ink">GitHub</text>
+      <g class="dg-ink"><rect x="40" y="66" width="230" height="38" rx="8" class="dg-zone"/><text x="56" y="90">① ページの骨組み</text><rect x="40" y="114" width="230" height="38" rx="8" class="dg-zone"/><text x="56" y="138">② 写真を入れた</text><rect x="40" y="162" width="230" height="38" rx="8" fill="#16a34a" fill-opacity="0.14" stroke="#16a34a"/><text x="56" y="186" font-weight="700">③ 色を付けた（新しい）</text>
+      <rect x="490" y="66" width="230" height="38" rx="8" class="dg-zone"/><text x="506" y="90">① ページの骨組み</text><rect x="490" y="114" width="230" height="38" rx="8" class="dg-zone"/><text x="506" y="138">② 写真を入れた</text></g>
+      <rect x="490" y="162" width="230" height="38" rx="8" fill="none" stroke="#16a34a" stroke-dasharray="5 4"/><text x="506" y="186" class="dg-quiet">③ が届く</text>
+      <path d="M270 181H486" class="dg-line" marker-end="url(#gp1)"/><rect x="332" y="168" width="94" height="26" rx="13" class="dg-chip"/><text x="379" y="186" text-anchor="middle" font-size="13" class="dg-chip-text">git push</text>
+      <text x="380" y="212" text-anchor="middle" font-size="12" class="dg-quiet">足りない分だけ送る</text>
+      <path d="M486 85H274" class="dg-line" stroke-dasharray="6 4" marker-end="url(#gp1)"/><rect x="332" y="72" width="94" height="26" rx="13" class="dg-chip"/><text x="379" y="90" text-anchor="middle" font-size="13" class="dg-chip-text">git pull</text>
+      <text x="380" y="116" text-anchor="middle" font-size="12" class="dg-quiet">向こうだけにあるものを</text><text x="380" y="132" text-anchor="middle" font-size="12" class="dg-quiet">もらって、混ぜる</text>
+    </svg>
+    <figcaption>push も pull も、相手に足りないセーブだけをやりとりする</figcaption>
   </figure>
   <div class="table-wrap"><table>
     <thead><tr><th>コマンド</th><th>実際にやっていること</th></tr></thead>
     <tbody>
       <tr><td><span class="chip">git push</span></td><td>自分の <code>.git/objects</code> にあって、GitHub にまだ無いセーブを、<strong>住所あてに送る</strong></td></tr>
-      <tr><td><span class="chip">git pull</span></td><td>GitHub にあって、自分の <code>.git</code> にまだ無いセーブを<strong>もらってくる</strong></td></tr>
-      <tr><td><span class="chip">git clone URL</span></td><td>GitHub のセーブを <strong><code>.git</code> ごと丸ごとコピー</strong>してくる（別のパソコンで続きをやる時など）</td></tr>
+      <tr><td><span class="chip">git pull</span></td><td>GitHub にあって、自分の <code>.git</code> にまだ無いセーブを<strong>もらってきて（fetch）、今の作業に取り込む（merge）</strong></td></tr>
+      <tr><td><span class="chip">git clone URL</span></td><td>GitHub の<strong>履歴を全部もらって、新しい作業フォルダを作る</strong>（別のパソコンで続きをやる時など）。送り先の住所も自動で登録される</td></tr>
     </tbody>
   </table></div>
   <p>GitHub の側にも、実は<strong>同じ形のセーブデータ（<code>.git</code> の中身と同じもの）</strong>が置いてあります。push は「自分のアルバムの新しい写真を、図書館のアルバムにも貼ってもらう」ことです。だから、自分のパソコンが壊れても、GitHub から <code>git clone</code> すれば全部の履歴ごと取り戻せます。</p>
-  <p class="note warn">Git の中に Git を作る（すでに <code>.git</code> があるフォルダの中で、さらに <code>git init</code> する）と、どの住所録が使われるか分からなくなって失敗します。くわしくは <a href="vscode.html#nested-git">VS Code 手順書の「親のフォルダがすでに Git につながっていると失敗する」</a>を見てください。</p>
+  <p class="note warn">Git の中に Git を作る（すでに <code>.git</code> があるフォルダの中で、さらに <code>git init</code> する）と、今どちらの Git を操作しているのか、取りちがえやすくなります。くわしくは <a href="vscode.html#nested-git">VS Code 手順書の「親のフォルダがすでに Git につながっている時」</a>を見てください。</p>
 
   <!-- ===================================================== -->
   <h2 id="hosting">7. ホスティングってなに？</h2>
   <p><strong>ホスティング</strong>とは、作ったファイルを<strong>「24時間ずっと電源が入っているパソコン」に置いてもらい、世界中のだれでも見られるようにすること</strong>です。この「ずっと動いているパソコン」を<strong>サーバー</strong>と呼びます。</p>
   <figure>
-    <img src="img/git-basics/g5-datacenter.webp" alt="夜も明かりがついた建物の中に、ランプの光る黒い棚がずらりと並ぶデータセンターを子どもが見学しているイラスト" width="1280" height="720" loading="lazy">
-    <figcaption>サーバーは、データセンターという建物の中に何千台も並んでいる本物のパソコン</figcaption>
+    <img src="img/git-basics/datacenter.webp" alt="黒い棚に、薄い箱の形をしたサーバーが何十台も積まれ、たくさんのケーブルがつながっている写真" width="1280" height="720" loading="lazy">
+    <figcaption>本物のサーバー（Wikipedia を配っているもの）。棚の中の薄い箱1つ1つがコンピューター。写真：<a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_35.jpg">Victor Grigas</a>（<a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a>・切り抜いて WebP に変換）</figcaption>
   </figure>
   <h3>自分のパソコンで開くのと、何がちがう？</h3>
   <div class="table-wrap"><table>
@@ -280,62 +275,22 @@ $ cat .git/config
   <p>クラウドやインターネット上というと、ふわふわしたものに聞こえますが、<strong>実際にはどこかの建物の中に本物のパソコン（サーバー）が置いてあり、電気で24時間動いている</strong>のです。「ホスティングする」とは、そのパソコンの場所を少し借りることです。GitHub Pages は、その場所を<strong>無料で貸してくれるサービス</strong>です。</p>
 
   <!-- ===================================================== -->
-  <h2 id="pages">8. GitHub Pages のうら側を、本物のデータでのぞく</h2>
-  <p>この授業資料のサイト（<code>itc-kondo.github.io</code>）も GitHub Pages で公開しています。ブラウザでアドレスを打ってからページが届くまでに、何が起きているのかを本物のデータで見てみます。</p>
-
-  <h3>① アドレスを「サーバーの番号」に変える（DNS ＝ インターネットの電話帳）</h3>
-  <p>パソコン同士は、名前ではなく<strong>番号（IP アドレス）</strong>で相手を探します。名前から番号を調べるしくみを <strong>DNS</strong> といいます。電話帳で名前から電話番号を調べるのと同じです。</p>
-<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
-<pre><code>$ dig +short itc-kondo.github.io
-185.199.108.153
-185.199.110.153
-185.199.109.153
-185.199.111.153</code></pre></div>
-  <p><code>itc-kondo.github.io</code> の正体は、<code>185.199.108.153</code> などの番号でした。4つあるのは、1つが故障しても他で受け付けられるようにするためです。</p>
-
-  <h3>② 近くの「配達用の倉庫」から届く（CDN）</h3>
-  <p>サイトに来た返事の「送り状」（ヘッダー）を見ると、だれが届けてくれたのかが書いてあります。</p>
-<div class="code-frame"><span class="code-name">ターミナル（本物の出力）</span>
-<pre><code>$ curl -sI https://itc-kondo.github.io/class-materials/
-HTTP/2 200                              ← 「ページあるよ、どうぞ」
-server: GitHub.com                      ← 元の持ち主は GitHub
-via: 1.1 varnish                        ← 途中で配達用のしくみを通った
-x-served-by: cache-itm1220075-ITM       ← 実際に届けたサーバー（ITM ＝ 大阪伊丹空港の記号）</code></pre></div>
-  <figure>
-    <img src="img/git-basics/g6-cdn.webp" alt="地球の上のいくつもの小さな倉庫から、近くの家やスマホへページが届けられているイラスト" width="1280" height="720" loading="lazy">
-    <figcaption>世界中に置かれた「配達用の倉庫」から、いちばん近いところが届けてくれる</figcaption>
-  </figure>
-  <p><code>ITM</code> は空港の記号で、<strong>大阪（伊丹）</strong>のことです。つまりこのページは、アメリカにある GitHub の本部から毎回取ってきているのではなく、<strong>大阪にある配達用のサーバーから届いていた</strong>のです。このしくみを <strong>CDN</strong>（コンテンツ配信ネットワーク）といいます。GitHub Pages は、Fastly という会社の CDN を使っています。<br>
-  ※ どの配達サーバーが届けるかは、<strong>見る人の場所や時間によって変わります</strong>。自分のパソコンで同じ <code>curl</code> を打つと、<code>ITM</code> 以外の記号（東京なら <code>NRT</code> や <code>HND</code> など）が出ることもあります。ぜひ試してみてください。</p>
-  <figure>
-    <svg viewBox="0 0 760 230" role="img" aria-label="ブラウザ、DNS、大阪の配達サーバー、GitHub の順にページが届く" font-size="13">
-      <defs><marker id="gbarrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
-      <text x="24" y="28" font-size="15" font-weight="600" class="dg-ink">アドレスを打ってから、ページが届くまで</text>
-      <rect x="24" y="64" width="150" height="88" rx="8" class="dg-box"/>
-      <text x="99" y="92" text-anchor="middle" font-weight="600" class="dg-ink">💻 ブラウザ</text>
-      <text x="99" y="114" text-anchor="middle" font-size="11.5" class="dg-quiet">アドレスを打つ</text>
-      <text x="99" y="130" text-anchor="middle" font-size="11.5" class="dg-quiet">（自分のPC）</text>
-      <rect x="214" y="64" width="150" height="88" rx="8" class="dg-box"/>
-      <text x="289" y="92" text-anchor="middle" font-weight="600" class="dg-ink">📖 DNS</text>
-      <text x="289" y="114" text-anchor="middle" font-size="11.5" class="dg-quiet">名前 → 番号</text>
-      <text x="289" y="130" text-anchor="middle" font-size="11.5" class="dg-quiet">185.199.108.153</text>
-      <rect x="404" y="64" width="150" height="88" rx="8" class="dg-main"/>
-      <text x="479" y="92" text-anchor="middle" font-weight="600" class="dg-ink">🏬 配達サーバー</text>
-      <text x="479" y="114" text-anchor="middle" font-size="11.5" class="dg-ink">大阪（Fastly の CDN）</text>
-      <text x="479" y="130" text-anchor="middle" font-size="11.5" class="dg-ink">コピーを持っている</text>
-      <rect x="594" y="64" width="142" height="88" rx="8" class="dg-box"/>
-      <text x="665" y="92" text-anchor="middle" font-weight="600" class="dg-ink">🏢 GitHub</text>
-      <text x="665" y="114" text-anchor="middle" font-size="11.5" class="dg-quiet">元のファイル</text>
-      <text x="665" y="130" text-anchor="middle" font-size="11.5" class="dg-quiet">（push した場所）</text>
-      <path d="M174 96H214" class="dg-line" marker-end="url(#gbarrow3)"/>
-      <path d="M364 96H404" class="dg-line" marker-end="url(#gbarrow3)"/>
-      <path d="M554 96H594" class="dg-line" marker-end="url(#gbarrow3)"/>
-      <path d="M479 152V188H99V152" class="dg-line" marker-end="url(#gbarrow3)"/>
-      <text x="289" y="206" text-anchor="middle" font-size="11.5" class="dg-quiet">近くの配達サーバーがページを送り返す（持っていなければ GitHub から取ってくる）</text>
+  <h2 id="pages">8. push したページが、見る人に届くまで</h2>
+  <figure class="wide">
+    <svg viewBox="0 0 760 190" role="img" aria-label="自分のPCからpushするとGitHubに届き、公開の作業をして、CDNのサーバーから見る人へ届く" font-size="14">
+      <defs><marker id="gbarrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
+      <rect x="16" y="50" width="140" height="84" rx="10" class="dg-box"/><text x="86" y="82" text-anchor="middle" font-weight="700" class="dg-ink">💻 自分の PC</text><text x="86" y="108" text-anchor="middle" font-size="12.5" class="dg-quiet">git push</text>
+      <rect x="210" y="50" width="140" height="84" rx="10" class="dg-box"/><text x="280" y="82" text-anchor="middle" font-weight="700" class="dg-ink">🐙 GitHub</text><text x="280" y="108" text-anchor="middle" font-size="12.5" class="dg-quiet">公開の作業（1〜2分）</text>
+      <rect x="404" y="50" width="150" height="84" rx="10" class="dg-main"/><text x="479" y="82" text-anchor="middle" font-weight="700" class="dg-ink">🏬 CDN</text><text x="479" y="108" text-anchor="middle" font-size="12.5" class="dg-ink">見る人の近くのサーバー</text>
+      <rect x="608" y="50" width="136" height="84" rx="10" class="dg-box"/><text x="676" y="82" text-anchor="middle" font-weight="700" class="dg-ink">👀 見る人</text><text x="676" y="108" text-anchor="middle" font-size="12.5" class="dg-quiet">ブラウザ</text>
+      <path d="M156 92H206M350 92H400M554 92H604" class="dg-line" marker-end="url(#gbarrow3)"/><path d="M350 92H400" class="dg-line" marker-end="url(#gbarrow3)"/><path d="M156 92H206" class="dg-line" marker-end="url(#gbarrow3)"/>
+      <text x="380" y="168" text-anchor="middle" font-size="13" class="dg-quiet">見る人のブラウザは、自分の PC には来ない。だから PC を閉じていても見られる</text>
     </svg>
-    <figcaption>①名前を番号に → ②近くの配達サーバーへ → ③ページが届く</figcaption>
+    <figcaption>push したファイルは GitHub に置かれ、近くのサーバーから配られる</figcaption>
   </figure>
-  <p>まとめると、<strong>push したファイルは GitHub のサーバー（どこかの建物の中の本物のパソコン）に置かれ、そのコピーが世界中の配達サーバーに配られて、見る人の近くから届けられている</strong>、ということです。push してから公開ページに反映されるまで少し時間がかかるのは、この配達の準備をしているからです。</p>
+  <p>GitHub Pages は、<strong>リポジトリのフォルダの形を、そのまま URL にして</strong>配ってくれます。<code>ch03</code> リポジトリの <code>03-18/index.html</code> は、<code>https://h-kondo.github.io/ch03/03-18/</code> で見られます。</p>
+  <p class="note"><strong>push したのに変わらない時は</strong>、公開の作業がまだ終わっていないか、ブラウザが古いコピーを見せているかのどちらかがほとんどです。確かめ方は<a href="network.html#cache">「通信のしくみ」の7章</a>にあります。</p>
+  <p>アドレスが番号に変わるしくみ（<a href="network.html#dns">DNS</a>）、近くから届くしくみ（<a href="network.html#cdn">CDN</a>）、ページが届くまでの<a href="network.html#overview">全体図</a>も、「通信のしくみ」で本物のデータを使って説明しています。</p>
 
   <!-- ===================================================== -->
   <h2 id="summary">9. まとめ</h2>
@@ -351,14 +306,14 @@ x-served-by: cache-itm1220075-ITM       ← 実際に届けたサーバー（ITM
       <tr><td><span class="chip">git push</span></td><td>セーブを GitHub に送る。<strong>ここで初めてインターネットを使う</strong></td></tr>
       <tr><td>ホスティング</td><td>24時間動いている本物のパソコン（サーバー）に置いて、みんなに見せること</td></tr>
       <tr><td>GitHub Pages</td><td>GitHub が無料でやってくれるホスティング</td></tr>
-      <tr><td>DNS / CDN</td><td>名前を番号に変える電話帳 ／ 近くから届ける配達用の倉庫</td></tr>
+      <tr><td>DNS / CDN</td><td>名前を番号に変える電話帳 ／ 近くから届ける配達用の倉庫（<a href="network.html">通信のしくみ</a>）</td></tr>
     </tbody>
   </table></div>
 
   <!-- ===================================================== -->
   <h2 id="quiz">10. クイズ</h2>
   <p>答えはクリックすると出てきます。</p>
-  <details class="quiz"><summary>Q1. <code>git commit</code> した時、インターネットは使われている？</summary><p><strong>使われていない。</strong>commit は自分のパソコンの <code>.git</code> の中にセーブ記録を作るだけ。インターネットを使うのは <code>git push</code> や <code>git pull</code> の時だけです。</p></details>
+  <details class="quiz"><summary>Q1. <code>git commit</code> した時、インターネットは使われている？</summary><p><strong>使われていない。</strong>commit は自分のパソコンの <code>.git</code> の中にセーブ記録を作るだけ。インターネットを使うのは <code>git push</code>・<code>git pull</code>・<code>git clone</code> のように、GitHub とやりとりする時だけです。</p></details>
   <details class="quiz"><summary>Q2. ファイルの画面で <code>.git</code> が見えません。どうすればいい？</summary><p>Ubuntu の「ファイル」アプリで <strong><code>Ctrl + H</code></strong>（隠しファイルの表示）。ターミナルなら <code>ls -la</code>。名前が「.」で始まるファイルはふだん隠れています。</p></details>
   <details class="quiz"><summary>Q3. <code>.git</code> フォルダを消すと、どうなる？</summary><p>それまでのセーブ（履歴）と、GitHub の住所のメモが<strong>全部消えます</strong>。作業中のファイル（<code>index.html</code> など）は残りますが、ただのフォルダに戻ります。だから消してはいけません。</p></details>
   <details class="quiz"><summary>Q4. 自分のパソコンの電源を切ったら、GitHub Pages のサイトは見られなくなる？</summary><p><strong>見られます。</strong>サイトは GitHub のサーバー（どこかの建物で24時間動いている別のパソコン）から配られているからです。</p></details>
@@ -382,7 +337,7 @@ x-served-by: cache-itm1220075-ITM       ← 実際に届けたサーバー（ITM
       <li><a href="#add-commit">5. add と commit で起きていること</a></li>
       <li><a href="#github">6. .git と GitHub のつながり<span class="toc-sub">push / pull / clone</span></a></li>
       <li><a href="#hosting">7. ホスティングってなに？</a></li>
-      <li><a href="#pages">8. GitHub Pages のうら側<span class="toc-sub">DNS と CDN を本物のデータで</span></a></li>
+      <li><a href="#pages">8. push したページが、見る人に届くまで</a></li>
       <li><a href="#summary">9. まとめ</a></li>
       <li><a href="#quiz">10. クイズ</a></li>
     </ol>

@@ -32,13 +32,13 @@
   <div class="article-meta"><span class="avatar">K</span><span class="author">@itc-kondo</span></div>
   <div class="article-title"><h1>Three.js 入門 ― ブラウザで3Dを動かそう</h1></div>
   <ul class="tags"><li>Three.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li><li>3D</li></ul>
-  <p class="article-dates"><span>投稿日 2026年10月05日</span></p>
+  <p class="article-dates"><span>最終更新日 2026年12月21日</span><span>投稿日 2026年10月05日</span></p>
 
   <h2>Three.js とは</h2>
   <p>Three.js は、ブラウザの中で3Dを動かすための JavaScript ライブラリです。HTML と CSS で「ページの見た目」を作れるようになったら、次は Three.js で「ページの中に立体の世界」を作れます。</p>
   <ul>
     <li><strong>何ができる？</strong> 回る立体、3Dキャラクター、宇宙や街並み、マウスに反応する背景など</li>
-    <li><strong>必要なもの</strong> ブラウザとテキストエディタだけ。インストールするソフトは不要</li>
+    <li><strong>必要なもの</strong> ブラウザと VS Code。表示の確認には、拡張機能「Live Server」を使います</li>
     <li><strong>料金</strong> 無料（MITライセンスのオープンソース）</li>
     <li><strong>作者</strong> Ricardo Cabello（通称 mrdoob）。2010年に公開され、今も活発に更新中</li>
   </ul>
@@ -58,7 +58,7 @@
   <p>ブラウザで3Dを描く本来の仕組みは <strong>WebGL</strong>（最近は後継の <strong>WebGPU</strong>）です。ただし直接書くと、三角形1枚を出すだけで100行近いコードが必要です。Three.js はこれを包んでくれるので、<strong>数十行で回る立体が作れます</strong>。</p>
 
   <h2>なぜ今流行っているのか</h2>
-  <p>Webサイトは「読むもの」から「体験するもの」へ変わっていて、その中心にいるのが Three.js です。ブラウザで3Dを扱うライブラリとしては世界で最も使われており、GitHub のスター数は10万を超えています。</p>
+  <p>Webサイトは「読むもの」から「体験するもの」へ変わっていて、その中心にいるのが Three.js です。ブラウザで3Dを扱う代表的なライブラリで、GitHub のスター数は10万を超えています。</p>
   <h3>流行っている理由</h3>
   <ol>
     <li><strong>スマホでも動く</strong> ― 最近のスマホは3Dを軽く動かせるので、アプリを入れずに URL を開くだけで3D体験ができる</li>
@@ -85,35 +85,29 @@
   <h2>3Dの基本：「映画の撮影」で考える</h2>
   <p>Three.js のコードは、どれも「舞台を作る → 役者を置く → カメラで撮る」の順番で書きます。この5つの登場人物さえ覚えれば、どのサンプルも読めるようになります。</p>
   <figure>
-    <svg viewBox="0 0 760 368" role="img" aria-label="シーンをカメラで撮り、レンダラーが canvas に描く" font-size="13">
+    <svg viewBox="0 0 760 330" role="img" aria-label="左は舞台。ライトに照らされた立方体を、カメラが正面から撮っている。右は、レンダラーがその絵を canvas に描いた画面" font-size="13">
       <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker></defs>
-      <text x="24" y="34" font-size="15" font-weight="600" class="dg-ink">シーンをカメラで撮り、レンダラーが canvas に描く</text>
-      <rect x="24" y="64" width="300" height="200" rx="8" class="dg-box"/>
-      <text x="40" y="88" font-weight="600" class="dg-ink">シーン（舞台）</text>
-      <rect x="40" y="104" width="268" height="72" rx="8" class="dg-box"/>
-      <text x="56" y="128" font-weight="600" class="dg-ink">メッシュ（役者）</text>
-      <text x="56" y="148" font-size="11.5" class="dg-quiet">ジオメトリ＝形（箱・球など）</text>
-      <text x="56" y="164" font-size="11.5" class="dg-quiet">マテリアル＝色・質感</text>
-      <rect x="40" y="192" width="268" height="56" rx="8" class="dg-box"/>
-      <text x="56" y="216" font-weight="600" class="dg-ink">ライト（照明）</text>
-      <text x="56" y="236" font-size="11.5" class="dg-quiet">光がないと真っ暗に見える</text>
-      <rect x="24" y="288" width="300" height="56" rx="8" class="dg-box"/>
-      <text x="40" y="312" font-weight="600" class="dg-ink">カメラ（視点）</text>
-      <text x="40" y="332" font-size="11.5" class="dg-quiet">どこから・どの角度で見るか</text>
-      <rect x="380" y="168" width="160" height="72" rx="8" class="dg-main"/>
-      <text x="460" y="192" text-anchor="middle" font-weight="600" class="dg-ink">レンダラー</text>
-      <text x="460" y="212" text-anchor="middle" font-size="11.5" class="dg-ink">シーンをカメラで</text>
-      <text x="460" y="228" text-anchor="middle" font-size="11.5" class="dg-ink">撮って絵にする係</text>
-      <rect x="576" y="168" width="160" height="72" rx="8" class="dg-box"/>
-      <text x="656" y="192" text-anchor="middle" font-weight="600" class="dg-ink">canvas 要素</text>
-      <text x="656" y="212" text-anchor="middle" font-size="11.5" class="dg-quiet">HTML のページ上に</text>
-      <text x="656" y="228" text-anchor="middle" font-size="11.5" class="dg-quiet">結果が映る</text>
-      <path d="M324 190H380" class="dg-line" marker-end="url(#arrow)"/>
-      <path d="M324 316H400V240" class="dg-line" marker-end="url(#arrow)"/>
-      <path d="M540 204H576" class="dg-line" marker-end="url(#arrow)"/>
-      <text x="352" y="180" text-anchor="middle" font-size="11.5" class="dg-quiet">何を</text>
-      <text x="408" y="284" font-size="11.5" class="dg-quiet">どこから</text>
-      <text x="476" y="284" font-size="11.5" class="dg-quiet">これを毎秒約60回くり返して動かす</text>
+      <rect x="20" y="20" width="440" height="290" rx="12" class="dg-zone"/>
+      <text x="38" y="46" font-size="15" font-weight="600" class="dg-ink">シーン（舞台）</text>
+      <g stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"><circle cx="70" cy="98" r="13" fill="#fbbf24" stroke="none"/><path d="M70 76v-8M70 128v-8M48 98h-8M100 98h-8M54 82l-6-6M86 114l6 6M54 114l-6 6M86 82l6-6"/></g>
+      <text x="70" y="152" text-anchor="middle" font-weight="600" class="dg-ink">ライト（照明）</text>
+      <path d="M104 106L158 128M100 116L150 152" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 5"/>
+      <path d="M176 126L236 104L296 126L236 150Z" fill="#7da2f5"/><path d="M176 126L236 150V222L176 196Z" fill="#3b6be0"/><path d="M296 126L236 150V222L296 196Z" fill="#1d3f9e"/>
+      <text x="236" y="250" text-anchor="middle" font-weight="600" class="dg-ink">メッシュ（役者）</text>
+      <text x="236" y="270" text-anchor="middle" font-size="12" class="dg-quiet">形（ジオメトリ）＋</text>
+      <text x="236" y="287" text-anchor="middle" font-size="12" class="dg-quiet">質感（マテリアル）</text>
+      <path d="M390 164L300 106M390 164L300 222" class="dg-line" stroke-dasharray="4 4"/>
+      <path d="M390 164l-18 -13v26z" class="dg-head"/><rect x="386" y="144" width="54" height="40" rx="6" class="dg-main"/><circle cx="400" cy="136" r="9" class="dg-main"/><circle cx="424" cy="134" r="11" class="dg-main"/>
+      <text x="410" y="210" text-anchor="middle" font-weight="600" class="dg-ink">カメラ</text>
+      <text x="410" y="228" text-anchor="middle" font-size="12" class="dg-quiet">どこから見るか</text>
+      <path d="M460 164H540" class="dg-line" marker-end="url(#arrow)"/>
+      <text x="500" y="132" text-anchor="middle" font-weight="600" class="dg-ink">レンダラー</text>
+      <text x="500" y="150" text-anchor="middle" font-size="12" class="dg-quiet">撮って描く</text>
+      <rect x="548" y="76" width="192" height="150" rx="8" class="dg-box"/><path d="M548 98H740" class="dg-line"/>
+      <circle cx="562" cy="87" r="3.5" class="dg-head"/><circle cx="574" cy="87" r="3.5" class="dg-head"/><circle cx="586" cy="87" r="3.5" class="dg-head"/>
+      <path d="M608 140L644 126L680 140L644 154Z" fill="#7da2f5"/><path d="M608 140L644 154V198L608 182Z" fill="#3b6be0"/><path d="M680 140L644 154V198L680 182Z" fill="#1d3f9e"/>
+      <text x="644" y="250" text-anchor="middle" font-weight="600" class="dg-ink">canvas（ページの中の画面）</text>
+      <text x="644" y="270" text-anchor="middle" font-size="12" class="dg-quiet">1秒に何十回も描き直すと、動いて見える</text>
     </svg>
     <figcaption>Three.js の登場人物 · シーン・カメラ・レンダラー</figcaption>
   </figure>
@@ -130,12 +124,13 @@
   <p>座標は <strong>x（左右）・y（上下）・z（手前と奥）</strong> の3つ。CSS の <code>top</code> / <code>left</code> に奥行き z が加わったもの、と考えると分かりやすいです。</p>
 
   <h2>やってみよう：HTML 1枚で回る立方体</h2>
-  <p>下のコードを <code>index.html</code> として保存し、VS Code の拡張機能「Live Server」で開くと、青い立方体が回ります。インストールは不要で、Three.js はネット（CDN）から読み込みます。</p>
+  <p>下のコードを <code>index.html</code> として保存し、VS Code の拡張機能「Live Server」で開くと、青い立方体が回ります。Three.js 本体は、ネット（<a href="network.html#cdn">CDN</a>）から読み込みます。</p>
   <p><a class="btn" href="demo/cube.html">完成形を見る ▶</a></p>
   <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="ja"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
   &lt;title&gt;はじめての Three.js&lt;/title&gt;
   &lt;style&gt;
     body { margin: 0; }          /* 余白を消して全画面に */
@@ -173,13 +168,21 @@
     light.position.set(2, 3, 4);
     scene.add(light);
 
-    // ⑥ 毎フレーム少しずつ回して撮り直す
-    function animate() {
-      cube.rotation.x += 0.01;
-      cube.rotation.y += 0.01;
+    // ⑥ 1コマごとに、経った時間に合わせて回して、撮り直す
+    function animate(time) {
+      const seconds = time / 1000;      // time はミリ秒。1000 で割って秒にする
+      cube.rotation.x = seconds * 0.6;  // 1秒に 0.6 ラジアン（約34度）
+      cube.rotation.y = seconds * 0.6;
       renderer.render(scene, camera);
     }
     renderer.setAnimationLoop(animate);
+
+    // ⑦ ウィンドウの大きさが変わったら、縦横比と描く大きさを直す
+    window.addEventListener("resize", () =&gt; {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
   &lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
@@ -188,12 +191,13 @@
     <li><code>&lt;style&gt;</code> は普通の CSS。余白を消して canvas を画面いっぱいにしている</li>
     <li><code>importmap</code> で「three と書いたらこの URL から読む」と決めている</li>
     <li>①〜⑤は上の図の登場人物を、そのまま順番に作っているだけ</li>
-    <li>⑥ <code>setAnimationLoop</code> が毎秒約60回 <code>animate</code> を呼ぶ。少し回す → 撮る、のくり返しがアニメーションになる</li>
+    <li>⑥ <code>setAnimationLoop</code> が、画面が更新されるたびに（ふつうは毎秒60回、速い画面なら120回など）<code>animate</code> を呼ぶ。少し回す → 撮る、のくり返しがアニメーションになる。<strong>経った時間から角度を計算している</strong>ので、画面の速さがちがっても同じ速さで回る</li>
+    <li>⑦ ウィンドウの大きさを変えても、立方体がつぶれないようにしている</li>
   </ol>
   <h3>つまずきやすい点</h3>
   <ul>
     <li><strong>ファイルをダブルクリックで開くと動かないことがある</strong> → Live Server などのローカルサーバーで開く</li>
-    <li><strong>真っ黒な画面</strong> → ライトを入れ忘れていないか、カメラが物体の中に埋まっていないか（<code>camera.position.z</code>）</li>
+    <li><strong>真っ黒な画面</strong> → ライトを入れ忘れていないか（ここで使っている <code>MeshStandardMaterial</code> は、光が当たって初めて見える質感）、カメラが物体の中に埋まっていないか（<code>camera.position.z</code>）</li>
     <li><strong>何も出ない</strong> → ブラウザで F12 を押して Console の赤いエラーを読む</li>
   </ul>
 
@@ -202,7 +206,7 @@
   <ol>
     <li><strong>色を変える</strong> ― <code>0x1d4ed8</code> を別の色に。CSS の <code>#1d4ed8</code> と同じ考え方</li>
     <li><strong>形を変える</strong> ― <code>BoxGeometry</code> を <code>SphereGeometry(0.8, 32, 16)</code> や <code>TorusGeometry(0.6, 0.25, 16, 64)</code> に</li>
-    <li><strong>回転の速さ・向きを変える</strong> ― <code>0.01</code> を変える、片方の軸だけ回す</li>
+    <li><strong>回転の速さ・向きを変える</strong> ― <code>0.6</code> を変える、片方の軸だけ回す</li>
     <li><strong>背景色を付ける</strong> ― <code>scene.background = new THREE.Color(0xf0f4ff);</code></li>
     <li><strong>立方体をもう1個置く</strong> ― <code>position.x</code> で左右に並べる</li>
     <li><strong>上に文字を重ねる（CSS の復習）</strong> ― <code>&lt;h1&gt;</code> を <code>position: absolute</code> で canvas の上に置き、「3D背景のトップページ」に仕上げる</li>
@@ -211,7 +215,6 @@
   <ul>
     <li><strong>マウスで回せるようにする</strong> ― <code>OrbitControls</code>（ドラッグで視点を回せる部品）</li>
     <li><strong>3Dモデルを読み込む</strong> ― Blender や無料素材の <code>.glb</code> ファイルを <code>GLTFLoader</code> で表示</li>
-    <li><strong>画面サイズに合わせる</strong> ― <code>resize</code> イベントでカメラとレンダラーを更新（レスポンシブの3D版）</li>
     <li>公式の入門ページ: <a href="https://threejs.org/manual/#en/creating-a-scene">Creating a scene</a>（英語。ブラウザの翻訳で読める）</li>
   </ul>
 
