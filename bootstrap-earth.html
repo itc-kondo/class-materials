@@ -34,7 +34,8 @@
   <ul class="tags"><li>Bootstrap</li><li>JavaScript</li><li>JSON</li><li>データ</li><li>課題</li></ul>
   <p class="article-dates"><span>投稿日 2026年12月21日</span></p>
 
-  <p class="note"><strong>課題① <a href="bootstrap.html#task">bootstrap-spot</a> が終わった人向けの、課題②です。</strong>今度のページは、開くたびに<strong>地球から届いた本物のデータ</strong>で中身が変わります。新しいリポジトリ <code>bootstrap-earth</code> に作ります。</p>
+  <p class="note"><strong>課題① <a href="bootstrap.html#task">bootstrap-spot</a> が終わった人向けの、課題②です。</strong>今度のページは、開くたびに<strong>地球から届いた本物のデータ</strong>で中身が変わります。<br>
+  先生が作ったスターターの<strong>★の行を、1行ずつ直すだけ</strong>で完成します。</p>
 
   <h2 id="start">1. <code>=</code> を1文字足すと、地震は何件増える？</h2>
   <p>アメリカ地質調査所（USGS）は、世界で起きた地震のデータを公開しています。先生が2026年12月21日に取った時は、30日間で <strong>499件</strong>（マグニチュード4.5以上）ありました。</p>
@@ -48,69 +49,65 @@
     <p class="say" id="eq-say" aria-live="polite"></p>
   </div>
   <p>増えた分は、<strong>全部「ちょうど10km」</strong>の地震です。10.1km でも 9.9km でもなく、ちょうど10。</p>
-  <p><strong>地球の地下10kmには、いったい何があるのでしょう？</strong>　これが今回の1つ目の謎です。答えは、自分で調べたあとに<a href="#answer">9章</a>で開いてください。</p>
+  <p><strong>地球の地下10kmには、いったい何があるのでしょう？</strong>　これが今回の1つ目の謎です。答えは、自分で調べたあとに<a href="#answer">答え合わせ</a>で開いてください。</p>
 
   <h2 id="goal">2. 作るもの</h2>
-  <figure>
-    <img src="img/earth/top.webp" alt="見本の地球観測室の上の部分。黒い画面に、地震の件数・最大のマグニチュード・最も深い地震のカードが並んでいる" width="1280" height="300">
-    <figcaption>先生の見本の、上の部分。この下に何が出るかは、予想を書いてからのお楽しみ</figcaption>
-  </figure>
-  <details class="yodan"><summary>🌏 STEP 1 で予想を書いてから、見本の全部を見る</summary>
-  <figure><img src="img/earth/sample.webp" alt="見本の全体。地震の場所へ打った点が、線のように並んでいる" width="1280" height="960" loading="lazy"><figcaption>地図の画像は使っていない。点を打っただけ</figcaption></figure>
-  <p>▶ <a href="demo/earth-sample/" target="_blank" rel="noopener">見本を開く（demo/earth-sample/）</a>　いま届いたデータで動きます。タブを切りかえたり、点を押したりしてみてください。</p>
-  </details>
-
-  <h3 id="rules">必ず入れるもの</h3>
+  <div class="two">
+    <figure><img src="img/earth/start.webp" alt="スターターを開いたところ。名前は〇〇観測室、件数は0、マグニチュードも0、点は横一直線" width="720" height="890"><figcaption>はじめ：0件・M0・点は一直線</figcaption></figure>
+    <figure><img src="img/earth/goal.webp" alt="完成した観測室の上の部分。9個の★が全部光り、件数とマグニチュードが入り、カードが横に3枚並んでいる" width="720" height="420"><figcaption>完成：★が9個光る。この下の「点の図」がどうなるかは、お楽しみ</figcaption></figure>
+  </div>
+  <p>スターターは、<strong>最初からちゃんと動きます</strong>。でも、数字が 0 だったり、点が一直線だったり、どこか変です。★の行を直すたびに画面が変わり、上の<strong>クリア表</strong>の★が光ります。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th></th><th>内容</th></tr></thead>
+    <thead><tr><th>★</th><th>やること</th><th>ファイル</th></tr></thead>
     <tbody>
-      <tr><td>予想</td><td><code>README.md</code> に調べる前の予想を書き、<strong>コードを書く前にコミット</strong>する</td></tr>
-      <tr><td>データ</td><td>USGS の JSON を <code>fetch</code> で読みこんで、件数を表示する</td></tr>
-      <tr><td>地図</td><td>地震の場所に点を打った図（STEP 3）</td></tr>
-      <tr><td>1文字の謎</td><td>「未満」と「以下」の件数を、プログレスバーで見くらべられる（STEP 4・5）</td></tr>
-      <tr><td>Bootstrap</td><td>カード・バッジ・タブ・プログレスバー・アコーディオンの5つ</td></tr>
-      <tr><td>自分の謎</td><td>自分で決めた問いを1つ調べて、ページに書く（STEP 6）。<strong>ここが今回のメイン</strong></td></tr>
-      <tr><td>提出</td><td>Classroom に <strong>URL を2つ</strong>（リポジトリ・公開ページ）</td></tr>
+      <tr><td>1〜3</td><td>名前・カードの並び・色を変える（Bootstrap の復習）</td><td><code>index.html</code></td></tr>
+      <tr><td>4・5</td><td>JSON から、件数と大きさを取り出す</td><td><code>script.js</code></td></tr>
+      <tr><td>6</td><td>点を、地球の形に広げる</td><td><code>script.js</code></td></tr>
+      <tr><td>7</td><td>1文字の謎</td><td><code>script.js</code></td></tr>
+      <tr><td>8</td><td>先生のデータから、<strong>いまの地球のデータ</strong>へ</td><td><code>script.js</code></td></tr>
+      <tr><td>9</td><td>気になったことを1つ調べて、文章で書く</td><td><code>index.html</code></td></tr>
     </tbody>
   </table></div>
-  <div class="code-frame"><span class="code-name">フォルダの形</span><pre><code>bootstrap-earth/
-├── README.md             ← 最初に書く（予想）
-├── index.html
+
+  <h2 id="step1">3. STEP 1：スターターを開いて、予想を書く</h2>
+  <ol>
+    <li><a href="demo/bootstrap-earth.zip" download><strong>スターターをダウンロード（bootstrap-earth.zip）</strong></a>して、展開（解凍）する</li>
+    <li>VS Code の「ファイル → フォルダーを開く」で、<code>bootstrap-earth</code> フォルダを開く。左に <code>index.html</code> が見えれば OK（見えない時は、もう1つ中の <code>bootstrap-earth</code> を開く）</li>
+    <li><code>index.html</code> を <strong>Live Server</strong> で開く（ダブルクリックだと、データが読めません）</li>
+  </ol>
+  <div class="code-frame"><span class="code-name">フォルダの中身</span><pre><code>bootstrap-earth/
+├── README.md      ← 予想を書く
+├── index.html     ← ★1・2・3・9
+├── script.js      ← ★4・5・6・7・8
 ├── style.css
-├── script.js
-└── data/
-    └── observation.json  ← 調べた日のデータ（STEP 6 で保存）</code></pre></div>
-
-  <h2 id="step1">3. STEP 1：調べる前に、予想を書く</h2>
-  <p>GitHub で新しいリポジトリ <code>bootstrap-earth</code> を作ります（Public。README などは足さず、空のまま）。手元の準備は課題①と同じです。</p>
-  <div class="code-frame"><span class="code-name">ターミナル（「自分のユーザー名」は書きかえる）</span><pre><code>cd ~
-mkdir bootstrap-earth
-cd bootstrap-earth
-git init
+├── check.js       ← ★の答え合わせ（さわらない）
+└── data/          ← 先生が保存した、地震のデータ</code></pre></div>
+  <p>コードを直す前に、<code>README.md</code> の「予想：」のあとに、自分の予想を1文ずつ書きます。<strong>はずれても減点しません。</strong>書けたら GitHub に新しいリポジトリ <code>bootstrap-earth</code>（Public・中身は空）を作って、最初のコミットをします。</p>
+  <div class="code-frame"><span class="code-name">VS Code のターミナル（「自分のユーザー名」は書きかえる）</span><pre><code>git init
 git remote add origin https://github.com/自分のユーザー名/bootstrap-earth.git
-git remote -v        # 自分の bootstrap-earth になっていれば OK
-code .</code></pre></div>
-  <p>最初に作るのは、HTML ではなく <code>README.md</code> です。下の質問を写して、「予想：」のあとに<strong>自分の予想を1文ずつ</strong>書いてください。</p>
-  <div class="code-frame"><span class="code-name">README.md</span><pre><code># わたしの地球観測室
-
-## 調べる前の予想
-
-1. 深さが「ちょうど10km」の地震が、234件もあるのはなぜ？
-   - 予想：
-2. 世界地図を描かずに、地震の場所へ点だけ打ったら、何が見える？
-   - 予想：
-3. 地震のデータで、自分が調べたいことは？（〇〇を調べたい。たぶん△△だと思う）
-   - 予想：</code></pre></div>
-  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>git add README.md
+git add .
 git commit -m "調べる前の予想を書いた"</code></pre></div>
-  <p>3つとも書いて、保存してからコミットしましたか？　はずれても減点しません。<strong>予想がはずれた時が、いちばん面白い発見です。</strong>先にコミットしておくと、「調べる前にこう考えていた」という証拠が Git に残ります。</p>
-  <p class="note"><strong>ここまでできたらOK：</strong><code>git log</code> で、予想のコミットが1つ見える。</p>
 
-  <h2 id="step2">4. STEP 2：地球からデータをもらう</h2>
-  <h3 id="look">まず、データをそのまま見る</h3>
-  <p>この URL をブラウザで開いてみてください。</p>
-  <p>▶ <a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson" target="_blank" rel="noopener">世界の地震（M4.5以上・過去30日間）</a></p>
-  <p>文字がびっしり出てきます。これが <a href="form-basics.html">フォームのしくみ</a>で出てきた <strong>JSON</strong> です。長く見えますが、<strong>同じ形の「地震1件」が、何百個も並んでいるだけ</strong>。1件を取り出すと、こうなっています。</p>
+  <h2 id="step2">4. STEP 2：観測室に名前を付ける（★1〜3）</h2>
+  <p><code>index.html</code> の中を <code>★</code> で検索（Ctrl + F／Mac は ⌘ + F）すると、直す場所がすぐ見つかります。</p>
+  <h3 id="s1">★1　名前を付ける</h3>
+  <p><code>〇〇観測室</code> の <code>〇〇</code> を、好きな言葉に変えます。保存すると、クリア表の★1が光ります。</p>
+  <h3 id="s2">★2　カードを横に並べる</h3>
+  <p>いまはカードが縦に3枚並んでいます。スマホでは縦のまま、<strong>PC の幅では横に3枚</strong>並べましょう。直すのは <code>col-12</code> の所。3枚とも同じように直します。</p>
+  <div class="code-frame"><span class="code-name">index.html（穴埋め）</span><pre><code>&lt;div class="col-md-____"&gt;</code></pre></div>
+  <p>ヒント：横は12マス。3枚で分けると、1枚は何マス？（<a href="bootstrap.html#grid">グリッドの復習</a>）</p>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>&lt;div class="col-md-4"&gt;</code></pre></div>
+  </details>
+  <h3 id="s3">★3　バーの色を変える</h3>
+  <p>「1文字の謎」のタブを開くと、2本目のバーが灰色です。<code>bg-secondary</code> を、好きな色のクラスに変えます。どんな名前があるかは、<a href="https://getbootstrap.com/docs/5.3/components/progress/#backgrounds">公式の Progress のページ</a>で調べてみてください。</p>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>&lt;div class="progress-bar bg-danger" id="upto-bar" style="width: 0%"&gt;&lt;/div&gt;</code></pre></div>
+  <p><code>bg-danger</code>（赤）は一例です。<code>bg-success</code>（緑）・<code>bg-warning</code>（黄）など、好きな色で OK。</p>
+  </details>
+
+  <h2 id="step3">5. STEP 3：JSON から取り出す（★4・5）</h2>
+  <p>データは <code>data/observation.json</code> に入っています。長い文字の列ですが、<strong>同じ形の「地震1件」が、499個並んでいるだけ</strong>です。1件の中身は、こうなっています。</p>
   <figure>
     <svg viewBox="0 0 760 330" role="img" aria-label="データの形。dataの中のfeaturesという配列に地震が並ぶ。1件の中に、propertiesのmagとplaceとtime、geometryのcoordinates、idが入っている。coordinatesは経度、緯度、深さの順" font-size="15">
       <text x="20" y="28" class="dg-ink" font-weight="700">data.features（地震が並んだ配列）</text>
@@ -132,63 +129,26 @@ git commit -m "調べる前の予想を書いた"</code></pre></div>
     </svg>
     <figcaption>今回使うのは、この5つくらい。ほかの項目は、気になった時に見ればいい</figcaption>
   </figure>
-
-  <h3 id="fetch">ページに件数を出す</h3>
-  <p>3つのファイルを作ります。HTML の2行目の <code>data-bs-theme="dark"</code> は、Bootstrap の部品をまとめて夜の色に変える指定です。</p>
-  <div class="code-frame"><span class="code-name">index.html</span><pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="ja" data-bs-theme="dark"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;わたしの地球観測室&lt;/title&gt;
-  &lt;link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous"&gt;
-  &lt;link rel="stylesheet" href="style.css"&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;main class="container my-4"&gt;
-    &lt;h1&gt;わたしの地球観測室&lt;/h1&gt;
-    &lt;p&gt;この30日間に起きた地震は、&lt;span id="count"&gt;---&lt;/span&gt; 件。&lt;/p&gt;
-    &lt;svg id="map" class="board" viewBox="0 0 360 180" role="img" aria-label="地震の場所に点を打った図"&gt;&lt;/svg&gt;
-  &lt;/main&gt;
-
-  &lt;script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"&gt;&lt;/script&gt;
-  &lt;script src="script.js"&gt;&lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre></div>
-  <div class="code-frame"><span class="code-name">style.css</span><pre><code>.board { display: block; width: 100%; background: #071521; border-radius: 8px; }
-.board circle { fill: #ffb84d; fill-opacity: .75; }</code></pre></div>
-  <div class="code-frame"><span class="code-name">script.js</span><pre><code>const LIVE_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson";
-let quakes = [];   // 地震の一覧。ほかの関数からも使う
-
-async function load(url) {
-  const res = await fetch(url);                         // 返事が届くまで待つ
-  if (!res.ok) throw new Error("HTTP " + res.status);   // 404 や 500 なら、ここで止める
-  return res.json();
-}
-
-async function start() {
-  const data = await load(LIVE_URL);
-  quakes = data.features.filter((q) =&gt; q.properties.type === "earthquake");
-  document.getElementById("count").textContent = quakes.length;
-  console.log(quakes[0]);   // 1件目の中身を見る
-}
-
-start();</code></pre></div>
-  <p>Live Server で開くと、<code>---</code> だった所が本物の件数に変わります。F12 → <strong>Console</strong> に出た <code>Object</code> の ▶ を押して、上の図と見くらべてください。</p>
-  <details class="yodan"><summary>🔍 async と await ってなに？ .then とどう違う？</summary>
-  <p>データはアメリカから届くので、少し時間がかかります。<code>await</code> は「<strong>届くまで、この関数の続きを待つ</strong>」という印です。<code>await</code> を使う関数には、頭に <code>async</code> を付けます。</p>
-  <p>フォームの資料で使った <code>.then(…)</code> と、やっていることは同じです。上から順番に読めるので、処理が長くなると <code>await</code> の方が読みやすくなります。待っている間も、ページのほかの部分は止まりません。</p>
+  <p>スターターでは、地震の配列に <code>quakes</code>、地震1件に <code>q</code> という名前を付けてあります。</p>
+  <h3 id="s4">★4　地震の件数</h3>
+  <p>件数が <code>0</code> のままなのは、いつも 0 を返しているから。配列の<strong>長さ</strong>を返すように直します。</p>
+  <div class="code-frame"><span class="code-name">script.js（穴埋め）</span><pre><code>return quakes.____;</code></pre></div>
+  <p>ヒント：「JavaScript 配列 長さ」で調べてみよう。</p>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>return quakes.length;</code></pre></div>
+  <p>画面の「0件」が「499件」に変わります。</p>
   </details>
-  <details class="yodan"><summary>🔧 USGS につながらない人へ（先生の保存データで進める）</summary>
-  <p><a href="demo/earth-sample/data/observation.json" download="observation.json">先生の保存データをダウンロード</a>して、<code>index.html</code> と同じ場所に作った <code>data</code> フォルダに入れます。そして、<code>start()</code> の最初の1行を、次のように変えてください。</p>
-  <div class="code-frame"><span class="code-name">start() の最初の1行</span><pre><code>  const data = await load("data/observation.json");</code></pre></div>
-  <p>Live Server で開いて、499件と出たら成功です。STEP 6 では、このファイルをそのまま使えます。</p>
+  <h3 id="s5">★5　地震の大きさ</h3>
+  <p>すぐ上に、場所を取り出す<strong>見本の行</strong>があります。上の図を見ながら、マネして書いてみましょう。</p>
+  <div class="code-frame"><span class="code-name">script.js（穴埋め）</span><pre><code>return q.properties.place;     // 見本：場所
+return q.properties.____;      // ★5 大きさ</code></pre></div>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>return q.properties.mag;</code></pre></div>
+  <p>「M0」が「M7.4」に変わり、場所も入れかわります。本当にいちばん大きい地震を、選べるようになったからです。</p>
   </details>
-  <p class="note"><strong>ここまでできたらOK：</strong>自分のページに件数が出る。Console で1件目の中身が見える。</p>
 
-  <h2 id="step3">5. STEP 3：地図を描かずに、点だけ打つ</h2>
-  <p>地震の場所に点を打ちます。使うのは、経度と緯度の<strong>2つの数字だけ</strong>。地図の画像も、地図のライブラリも使いません。</p>
-  <p>経度と緯度は、ほとんどそのまま画面の x と y になります。直すのは2か所です。</p>
+  <h2 id="step4">6. STEP 4：点を、地球の形に広げる（★6）</h2>
+  <p>「地図のない地図」のタブを見てください。499個の点が、<strong>横一直線</strong>に並んでいます。横の位置（経度）は合っているのに、たての位置が全部 90 になっているからです。</p>
   <figure>
     <svg viewBox="0 0 760 330" role="img" aria-label="横360、たて180の画面に、那覇とロサンゼルスの点を打つ例。那覇は経度127.7、緯度26.2なので、x127.7、y63.8。ロサンゼルスは経度マイナス118.2、緯度34.1なので、x241.8、y55.9" font-size="14">
       <rect x="40" y="36" width="480" height="240" rx="4" class="dg-zone"/>
@@ -207,191 +167,65 @@ start();</code></pre></div>
     </svg>
     <figcaption><code>% 360</code> は「360で割ったあまり」。これで太平洋がまん中に来る</figcaption>
   </figure>
-  <p><code>script.js</code> のいちばん下に、この関数を足します。</p>
-  <div class="code-frame"><span class="code-name">script.js に足す</span><pre><code>function drawMap() {
-  let dots = "";
-  for (const q of quakes) {
-    const [lon, lat] = q.geometry.coordinates;   // 経度, 緯度 の順番！
-    const x = (lon + 360) % 360;
-    const y = 90 - lat;
-    dots += `&lt;circle cx="${x}" cy="${y}" r="1"&gt;&lt;/circle&gt;`;
-  }
-  document.getElementById("map").innerHTML = dots;
-}</code></pre></div>
-  <div class="code-frame"><span class="code-name">start() の中、console.log の次の行に足す</span><pre><code>  drawMap();</code></pre></div>
-  <p>保存して、画面を見てください。<strong>点は、ばらばらに散らばっていますか？　それとも、何かの形に見えますか？</strong></p>
-  <p>README に書いた予想と見くらべて、見えたものをメモしておきましょう（答え合わせは<a href="#answer">9章</a>）。</p>
-  <p class="note"><strong>ここまでできたらOK：</strong>黒い板の上に、オレンジの点がたくさん出る。</p>
+  <p>画面のたて（y）は、<strong>上が 0、下が 180</strong>。緯度は、北極が 90、赤道が 0、南極が −90。向きが逆なので、引き算でひっくり返します。</p>
+  <div class="code-frame"><span class="code-name">script.js（穴埋め）</span><pre><code>return 90 - ____;</code></pre></div>
+  <p>ヒント：<code>getY(lat)</code> の <code>lat</code> には、緯度が入っています。</p>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>return 90 - lat;</code></pre></div>
+  </details>
+  <p><strong>保存したら、画面を見てください。</strong>点は、ばらばらに散らばりましたか？　それとも、何かの形に見えますか？　README の予想とくらべて、見えたものをメモしておきましょう。</p>
 
-  <h2 id="step4">6. STEP 4：1文字の謎を、自分のコードで確かめる</h2>
-  <p>1章の「5件 → 239件」を、自分で数えます。</p>
-  <div class="code-frame"><span class="code-name">script.js に足す</span><pre><code>function countDepth(limit) {
-  let under = 0;   // 未満
-  let upto = 0;    // 以下
-  for (const q of quakes) {
-    const depth = q.geometry.coordinates[2];
-    if (depth &lt; limit) under++;
-    if (depth &lt;= limit) upto++;
-  }
-  return { under, upto, diff: upto - under };
-}</code></pre></div>
-  <div class="code-frame"><span class="code-name">start() の中、drawMap(); の次の行に足す</span><pre><code>  console.log(countDepth(10));</code></pre></div>
-  <p>Console に <code>{under: …, upto: …, diff: …}</code> と出ます。次に、ファイルは変えずに、<strong>Console に直接</strong>打ってみてください。10 をほかの数字に変えます。</p>
-  <div class="code-frame"><span class="code-name">Console に1行ずつ打つ</span><pre><code>countDepth(20)
-countDepth(33)
-countDepth(35)</code></pre></div>
-  <p>差が出る深さと、出ない深さがあります。表にして README に残しましょう。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>深さの境目</th><th>未満</th><th>以下</th><th>差</th></tr></thead>
-    <tbody><tr><td>10km</td><td></td><td></td><td></td></tr><tr><td>自分で選んだ数字 ①</td><td></td><td></td><td></td></tr><tr><td>自分で選んだ数字 ②</td><td></td><td></td><td></td></tr></tbody>
-  </table></div>
-  <p class="note"><strong>先生の数字と少し違っても、正解です。</strong>データは増えたり、見直されたりします。先生が499件のデータを取った4分後にもう一度開いたら、498件に変わっていました。</p>
-  <p class="note"><strong>ここまでできたらOK：</strong>差が大きい深さと、差が0の深さを、1つずつ見つけた。</p>
+  <h2 id="step5">7. STEP 5：1文字の謎を、自分で起こす（★7）</h2>
+  <p>「1文字の謎」のタブでは、「未満」と「以下」のバーが同じ長さです。2つ目のコードも「未満」のままだから。<strong>1文字だけ</strong>足して、「以下」に直します。</p>
+  <div class="code-frame"><span class="code-name">script.js（穴埋め）</span><pre><code>return depth &lt; LIMIT;       // 見本：未満
+return depth &lt;_ LIMIT;      // ★7 以下</code></pre></div>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>return depth &lt;= LIMIT;</code></pre></div>
+  <p>バーがぐんと伸びて、差が 234件になります。1章で見たことを、自分のコードで起こせました。</p>
+  </details>
+  <p>なぜ 10km ちょうどの地震が、こんなに多いのでしょう？　もう一度、予想してから<a href="#answer">答え合わせ</a>へ。</p>
 
-  <h2 id="step5">7. STEP 5：Bootstrap で「観測室」にする</h2>
-  <p>数字は出ました。でも Console を開かないと見えません。<strong>はじめて見た人にも、ふしぎさが伝わる画面</strong>にします。部品は、伝えたいことに合わせて選びます。</p>
+  <h2 id="step6">8. STEP 6：いま、この瞬間の地球につなぐ（★8）</h2>
+  <p>ここまでは、先生が保存した12月21日のデータでした。<strong>1行変えるだけで、いまの地球のデータに切りかわります。</strong><code>"data/observation.json"</code> の中身を、次の URL に置きかえてください。両はしの <code>" "</code> は残します。</p>
+  <div class="code-frame"><span class="code-name">この URL をコピー</span><pre><code>https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson</code></pre></div>
+  <details class="quiz" style="margin-bottom:1.6em"><summary>答えを見る（先に自分で書いてみよう）</summary>
+  <div class="code-frame"><span class="code-name">答え</span><pre><code>const DATA_URL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson";</code></pre></div>
+  </details>
+  <p>黄色の「保存データ」が、緑の「<strong>いまのデータ</strong>」に変われば成功です。件数も少し変わります。ページを開くたびに、アメリカ地質調査所（USGS）から最新のデータが届いています。</p>
+  <p>F12 → <strong>Network</strong> を開いて再読みこみし、<code>4.5_month.geojson</code> を押すと、届いたデータの本体が見られます。</p>
+  <p class="note">USGS につながらない日は、自動で保存データに戻ります。そのまま★9へ進んで OK です。</p>
+
+  <h2 id="step7">9. STEP 7：気になったことを1つ調べる（★9）</h2>
+  <p>次の中から<strong>1つ</strong>選びます。自分で考えた謎でも、もちろん OK。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>伝えたいこと</th><th>使う部品</th></tr></thead>
+    <thead><tr><th>謎</th><th>調べ方</th></tr></thead>
     <tbody>
-      <tr><td>いちばん大事な数字を、先に見せたい</td><td><a href="https://getbootstrap.com/docs/5.3/components/card/">カード</a>：件数・最大のマグニチュード・最も深い地震など</td></tr>
-      <tr><td>いま届いたデータか、保存したデータか</td><td><a href="https://getbootstrap.com/docs/5.3/components/badge/">バッジ</a>（STEP 6 で使う）</td></tr>
-      <tr><td>「地図」「1文字の謎」「自分の謎」を切りかえたい</td><td><a href="https://getbootstrap.com/docs/5.3/components/navs-tabs/#javascript-behavior">タブ</a>：<code>data-bs-target</code> と <code>id</code> をそろえるのは、課題①の ☰ と同じ</td></tr>
-      <tr><td>全体のうち、どれくらいか</td><td><a href="https://getbootstrap.com/docs/5.3/components/progress/">プログレスバー</a></td></tr>
-      <tr><td>予想してから、結果を開いてほしい</td><td><a href="https://getbootstrap.com/docs/5.3/components/accordion/">アコーディオン</a></td></tr>
+      <tr><td><strong>A. ふしぎな深さは、10km だけ？</strong></td><td><code>script.js</code> の <code>const LIMIT = 10;</code> を 20、35、36 などに変えて、「差」を見る</td></tr>
+      <tr><td><strong>B. 大きい地震は、どれくらいめずらしい？</strong></td><td>Console に下の①を打つ。<code>____</code> を 5、6、7 に変えて、件数をくらべる</td></tr>
+      <tr><td><strong>C. すごく深い地震は、何件ある？</strong></td><td>Console に下の②を打つ。<code>____</code> を 100、300、500 に変える</td></tr>
+      <tr><td><strong>D. 「揺れを感じましたか？」の回答がいちばん多い地震は、いちばん大きい地震？</strong></td><td>Console に下の③をそのまま打つ。出てきた場所と大きさを、カードの「いちばん大きい」とくらべる</td></tr>
     </tbody>
   </table></div>
-  <h3 id="bar">例：プログレスバーを、データで動かす</h3>
-  <p>プログレスバーの長さは、<code>style</code> の <code>width</code> で決まります。つまり、<strong>JavaScript で width を書きかえれば、データの分だけ伸びます</strong>。</p>
-  <div class="code-frame"><span class="code-name">index.html の &lt;svg&gt; の下に足す</span><pre><code>&lt;p class="mb-1" id="under-text"&gt;&lt;/p&gt;
-&lt;div class="progress mb-3" id="under-progress" role="progressbar" aria-label="未満の割合"
-     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"&gt;
-  &lt;div class="progress-bar bg-info" id="under-bar" style="width: 0%"&gt;&lt;/div&gt;
-&lt;/div&gt;
-&lt;p class="mb-1" id="upto-text"&gt;&lt;/p&gt;
-&lt;div class="progress mb-3" id="upto-progress" role="progressbar" aria-label="以下の割合"
-     aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"&gt;
-  &lt;div class="progress-bar bg-warning" id="upto-bar" style="width: 0%"&gt;&lt;/div&gt;
-&lt;/div&gt;</code></pre></div>
-  <div class="code-frame"><span class="code-name">script.js に足す</span><pre><code>function setBar(name, label, n) {
-  const percent = n / quakes.length * 100;   // 分母は、全部の件数
-  document.getElementById(name + "-text").textContent = label + "：" + n + "件（" + percent.toFixed(1) + "%）";
-  document.getElementById(name + "-bar").style.width = percent + "%";
-  document.getElementById(name + "-progress").setAttribute("aria-valuenow", percent.toFixed(1));
-}
+  <div class="code-frame"><span class="code-name">F12 → Console に打つ</span><pre><code>// ① 大きさが ____ 以上の地震は何件？
+quakes.filter((q) =&gt; getMag(q) &gt;= ____).length
 
-function showBorder() {
-  const limit = 10;
-  const result = countDepth(limit);
-  setBar("under", "深さ " + limit + "km 未満", result.under);
-  setBar("upto", "深さ " + limit + "km 以下", result.upto);
-}</code></pre></div>
-  <div class="code-frame"><span class="code-name">start() の中、console.log(countDepth(10)); と入れかえる</span><pre><code>  showBorder();</code></pre></div>
-  <p>2本のバーの長さが大きく変わったら成功です。<strong>「何に対する何%か」</strong>が分かるように、分母（全部の件数）も近くに書いておきましょう。</p>
-  <h3 id="move">今まで作ったものを、部品の中へ引っこしする</h3>
-  <p>次に、カード・タブ・アコーディオンの3つを足します（バッジは STEP 6）。上の表の公式ページから見本をコピーして、中身を入れかえます。</p>
-  <ul>
-    <li><strong>カード</strong>に、STEP 2 で作った件数を移す</li>
-    <li><strong>「地図」のタブ</strong>に、STEP 3 の <code>&lt;svg&gt;</code> を移す</li>
-    <li><strong>「1文字の謎」のタブ</strong>に、さっき作った2本のバーを移す</li>
-    <li><strong>「自分の謎」のタブ</strong>に、アコーディオンを置く。中身は STEP 6 で書く</li>
-  </ul>
-  <p class="note warn"><strong>移したものは、元の場所から消してください。</strong>同じ <code>id</code> は、1ページに1つだけです。2つあると、1つ目だけが動いて、2つ目は動きません。</p>
-  <p><strong>名前・色・見出し</strong>も自分で決めてください（例：「震源の謎を追う観測所」「地球の数字、おかしくない？」）。</p>
-  <p class="note"><strong>ここまでできたらOK：</strong>スマホの幅でもはみ出さず、タブで画面が切りかわる。</p>
+// ② 深さが ____ km より深い地震は何件？
+quakes.filter((q) =&gt; getDepth(q) &gt; ____).length
 
-  <h2 id="step6">8. STEP 6：自分だけの謎を調べる</h2>
-  <p>ここからが本番です。<strong>まだ答えを知らないこと</strong>を1つ選んで、データに聞いてみます。</p>
-  <h3 id="save">調べる日のデータを保存する</h3>
-  <p>最新のデータは、明日には変わります。「239件だった」と書いても、あとで見た人は確かめられません。そこで、<strong>調べた日のデータを取っておきます</strong>。</p>
-  <ol>
-    <li><a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_month.geojson" target="_blank" rel="noopener">STEP 2 の URL</a>を開いて、Ctrl + S（Mac は ⌘ + S）で保存する</li>
-    <li>名前を <code>observation.json</code> に変えて、<code>data</code> フォルダに入れる</li>
-    <li>HTML にバッジを足して、<code>script.js</code> の <code>start()</code> を下のものに<strong>まるごと入れかえる</strong></li>
-  </ol>
-  <div class="code-frame"><span class="code-name">index.html の &lt;h1&gt; のすぐ下（タブの外）に足す</span><pre><code>&lt;p&gt;
-  &lt;span id="status" class="badge text-bg-secondary"&gt;準備中&lt;/span&gt;
-  &lt;span id="generated"&gt;&lt;/span&gt; のデータ
-&lt;/p&gt;</code></pre></div>
-  <div class="code-frame"><span class="code-name">script.js の start() と入れかえる（その下の start(); は残す）</span><pre><code>const SAVED_URL = "data/observation.json";
-
-async function start() {
-  let data;
-  let saved = false;
-  try {
-    data = await load(LIVE_URL);
-  } catch (error) {
-    console.warn("取れなかったので、保存データを使います", error);
-    data = await load(SAVED_URL);
-    saved = true;
-  }
-
-  const badge = document.getElementById("status");
-  badge.textContent = saved ? "保存データ" : "最新データ";
-  badge.className = "badge " + (saved ? "text-bg-warning" : "text-bg-success");
-  document.getElementById("generated").textContent =
-    new Date(data.metadata.generated).toLocaleString("ja-JP");
-
-  quakes = data.features.filter((q) =&gt; q.properties.type === "earthquake");
-  document.getElementById("count").textContent = quakes.length;
-  drawMap();
-  showBorder();
-}</code></pre></div>
-  <p><code>try</code> は「やってみる」、<code>catch</code> は「だめだった時はこちら」。Java の例外処理と同じ形です。これで、<strong>USGS につながらない日でも、保存したデータで動きます</strong>。</p>
-  <p>試すには、<code>LIVE_URL</code> の中の <code>month</code> を1文字消して保存します。バッジが黄色の「保存データ」になれば成功。確かめたら元に戻します。</p>
-  <p>調べている間は、数字が動かないように、保存データを使います。<code>try</code> の中の <code>data = await load(LIVE_URL);</code> を、次の2行に置きかえてください。</p>
-  <div class="code-frame"><span class="code-name">調べている間だけ、try の中をこれにする</span><pre><code>    data = await load(SAVED_URL);
-    saved = true;</code></pre></div>
-  <p>黄色の「保存データ」が出たら、調査を始めます。まず、<strong>STEP 4 で調べた3つの深さを、もう一度 <code>countDepth()</code> で数えて</strong>、README の表を新しい結果に直してください。画面に出ているデータの日時も書きます。これで、だれでも同じ結果を確かめられます。</p>
-  <p class="note">調査が全部終わったら、この2行を元の1行 <code>data = await load(LIVE_URL);</code> に戻します。</p>
-
-  <h3 id="ask">Console で、データに質問する</h3>
-  <p>ページを開いたまま、Console に1行打つだけで答えが返ってきます。右の答えは、先生が保存したデータの場合です。</p>
+// ③ アンケートの回答（felt）が、いちばん多い地震
+quakes.toSorted((a, b) =&gt; b.properties.felt - a.properties.felt)[0].properties</code></pre></div>
+  <p>調べたら、<code>index.html</code> の<strong>（ここに書く）を3つとも</strong>、自分の文章に変えます。長くなくて OK です。</p>
   <div class="table-wrap"><table>
-    <thead><tr><th>質問</th><th>Console に打つもの</th><th>先生の答え</th></tr></thead>
+    <thead><tr><th>書く所</th><th>例（ほかの謎の場合）</th></tr></thead>
     <tbody>
-      <tr><td>深さが500km より深い地震は？</td><td><code>quakes.filter((q) =&gt; q.geometry.coordinates[2] &gt; 500).length</code></td><td>23件</td></tr>
-      <tr><td>M6以上は何件？</td><td><code>quakes.filter((q) =&gt; q.properties.mag &gt;= 6).length</code></td><td>10件</td></tr>
-      <tr><td>いちばん大きい地震は？</td><td><code>quakes.toSorted((a, b) =&gt; b.properties.mag - a.properties.mag)[0]</code></td><td>M7.4 アラスカの島の近く</td></tr>
+      <tr><td>① 調べたいこと と 予想</td><td>いちばん大きい地震は、いちばん深い？　深い所ほど大きいと思う</td></tr>
+      <tr><td>② 調べて分かったこと</td><td>12月21日のデータでは、最大は M7.4 で深さ10km。最も深いのは652km で M4.5。予想ははずれた</td></tr>
+      <tr><td>③ まだ分からないこと</td><td>1か月分しか見ていないので、いつもそうなのかは分からない</td></tr>
     </tbody>
   </table></div>
-  <p><code>filter</code> は「条件に合うものだけ残す」、<code>toSorted</code> は「並べかえた新しい配列を作る」。条件の所を変えれば、ちがう質問になります。</p>
+  <p>★が9個光ったら、<strong>観測室の完成です 🎉</strong></p>
 
-  <h3 id="ideas">気になる謎が見つからない人へ</h3>
-  <p>先生のデータで見つけた、本当にあったふしぎです。ヒントだけ書きます。</p>
-  <div class="table-wrap"><table>
-    <thead><tr><th>謎</th><th>見る所</th></tr></thead>
-    <tbody>
-      <tr><td><strong>「揺れを感じましたか？」というアンケートの回答が、M7.4 の地震では29件。M5.01 の地震では29,161件。</strong>なぜ、小さい方が約1,000倍も多い？</td><td><code>properties.felt</code> と <code>properties.place</code></td></tr>
-      <tr><td>499件のうち440件は、<code>felt</code> が <code>null</code>。これは「だれも感じなかった」という意味？　<code>0</code> とは何が違う？</td><td><code>properties.felt</code></td></tr>
-      <tr><td>いちばん大きい地震は、いちばん深い地震でもある？</td><td><code>mag</code> と <code>coordinates[2]</code></td></tr>
-      <tr><td>深さ「35km ちょうど」も24件ある。10km だけの話ではない？</td><td><code>countDepth(35)</code></td></tr>
-      <tr><td>M5以上は153件、M6以上は10件、M7以上は2件。大きくなると、どんなペースで減る？</td><td><code>properties.mag</code></td></tr>
-      <tr><td>地下600km より深い地震は、世界のどこで起きている？　場所はかたよっている？</td><td><code>coordinates</code>（全部）</td></tr>
-      <tr><td>地震が起きた時刻と、情報が更新された時刻がちがう。あとから何が変わる？</td><td><code>properties.time</code> と <code>properties.updated</code>（<code>new Date(…)</code> に入れると読める）</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3 id="record">調べたことを、ページに書く</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>書くこと</th><th>見本の例</th></tr></thead>
-    <tbody>
-      <tr><td>① 問い</td><td>いちばん大きい地震は、いちばん深い？</td></tr>
-      <tr><td>② 予想</td><td>深い所ほど力がたまりそうなので、大きい地震は深いと思う</td></tr>
-      <tr><td>③ 観測（いつのデータを、どんな条件で）</td><td>2026年12月21日 11:21 のデータ、499件</td></tr>
-      <tr><td>④ 証拠（数字と、地震の ID）</td><td>最大は M7.4・深さ10km（us6000uee5）。最深は652km・M4.5（us6000ucxy）</td></tr>
-      <tr><td>⑤ 分かったこと</td><td>予想ははずれ。ただし1回ずつしか見ていないので、「大きい地震はいつも浅い」とは言えない</td></tr>
-      <tr><td>⑥ 次の疑問</td><td>M7.4 の深さも「ちょうど10km」。この10km は、本当に測った数字？</td></tr>
-    </tbody>
-  </table></div>
-  <p>④の証拠は、調べた内容によって書き方が変わります。</p>
-  <ul>
-    <li><strong>1件の地震</strong>を調べた → その地震の数字と ID</li>
-    <li><strong>何件あるか</strong>を調べた → 数えた条件と件数。例として、1件の ID</li>
-    <li><strong>0件だった</strong> → Console に打った式と、その結果。ID はなくてOK</li>
-  </ul>
-  <p><strong>⑤で「分からなかったこと」まで正直に書けたら、とても良い調査です。</strong>差が0件でも、予想どおりでも、立派な結果です。</p>
-
-  <h2 id="answer">9. 答え合わせ（自分で調べてから開く）</h2>
+  <h2 id="answer">10. 答え合わせ（自分で調べてから開く）</h2>
   <details class="quiz"><summary>謎1：地下10kmには、何がある？</summary>
   <p>10km に、特別なものがあるわけではありません。<strong>「仮に10km と決めて入れた数字」</strong>が、たくさんまざっています。</p>
   <p>データが足りなくて、深さを正確に計算できないことがあります。そういう時、USGS は深さを10km と決めて記録します。世界の多くの場所で、信頼できる深さの平均が10km に近いからです。以前は33km を使っていたそうです。</p>
@@ -408,69 +242,49 @@ async function start() {
   <p>M7.4 はアラスカの島から約295km はなれた海、M5.01 はロサンゼルスの近くで起きました。<code>felt</code> は、USGS がインターネットで集めているアンケートに<strong>届いた報告の数</strong>です。近くに住んでいる人が多いほど、報告も増えそうです。つまりこの数字には、地震の強さだけでなく、<strong>人がどこに住んでいるか</strong>も表れていると考えられます。</p>
   <p>ただし、この2件だけでは、理由を1つに決められません。ほかの地震でもくらべてみてください。</p></details>
 
-  <h2 id="submit">10. STEP 7：公開して、提出する</h2>
-  <div class="code-frame"><span class="code-name">ターミナル</span><pre><code>git add .
-git commit -m "地球観測室を作って、自分の謎を調べた"
+<h2 id="submit">11. 公開して、提出する</h2>
+  <div class="code-frame"><span class="code-name">VS Code のターミナル</span><pre><code>git add .
+git commit -m "地球観測室を完成させた"
 git branch -M main
 git push -u origin main</code></pre></div>
   <ol>
     <li>GitHub の <code>bootstrap-earth</code> → <strong>Settings → Pages</strong> → <code>main</code> / <code>/(root)</code> → <strong>Save</strong></li>
-    <li>数分待って <code>https://自分のユーザー名.github.io/bootstrap-earth/</code> を開き、スマホでも確かめる</li>
+    <li>数分待って <code>https://自分のユーザー名.github.io/bootstrap-earth/</code> を開き、★が光っているか確かめる</li>
     <li>Classroom に、<strong>リポジトリの URL</strong>と<strong>公開ページの URL</strong>の2つを提出</li>
   </ol>
   <h3 id="check">提出前のチェックリスト</h3>
   <ul>
-    <li>予想のコミットが、コードのコミットより<strong>先</strong>にある（<code>git log</code>）</li>
-    <li>件数やバーの長さが、手で書いた数字ではなく、JSON から計算されている</li>
-    <li>「最新データ」か「保存データ」かと、データの日時が出ている</li>
-    <li>スマホの幅ではみ出さず、タブとアコーディオンが動く</li>
-    <li>自分の謎に、調べた条件と結果が書いてある。当てはまる地震があれば、その ID も書いてある</li>
-    <li>ページの下に「データ：U.S. Geological Survey」と書いてある</li>
-    <li>となりの人に「<code>&lt;</code> と <code>&lt;=</code> で、なぜ件数が変わるの？」と聞かれて、<strong>自分の言葉で</strong>答えられる</li>
-    <li>「深さの境目を35km から36km に変えると、<strong>未満・以下・差</strong>の3つは、それぞれどうなる？」と聞かれて、予想してから、その場で変えて見せられる（境目を大きくしたのに、<strong>小さくなる数字</strong>がある。なぜ？）</li>
+    <li>★が9個光っている（USGS につながらなかった人は、★8以外の8個）</li>
+    <li>README に、自分の予想が書いてある</li>
+    <li><code>&lt;</code> と <code>&lt;=</code> で件数が変わる理由を、となりの人に説明できる</li>
   </ul>
-
-  <h3 id="level">レベル</h3>
-  <div class="table-wrap"><table>
-    <thead><tr><th>レベル</th><th>できていること</th></tr></thead>
-    <tbody>
-      <tr><td>合格</td><td>「必ず入れるもの」がそろい、自分の調査を説明できる</td></tr>
-      <tr><td>よくできた</td><td>くらべ方に工夫があり、数字から結論までの流れが分かる</td></tr>
-      <tr><td>すごい</td><td>新しい数え方を自分で考え、「このデータでは分からないこと」まで書いている</td></tr>
-    </tbody>
-  </table></div>
 
   <h3 id="extra">もっとできた人は挑戦</h3>
   <ol>
-    <li><strong>深さをつまみで変える</strong>（★）：Bootstrap の <a href="https://getbootstrap.com/docs/5.3/forms/range/">Range</a> を動かすと、2本のバーが伸び縮みする</li>
-    <li><strong>点を押すと、くわしい情報が開く</strong>（★★）：<a href="https://getbootstrap.com/docs/5.3/components/modal/">モーダル</a>に、大きさ・深さ・時刻・ID を出す。場所の名前のように<strong>よそから来た文字</strong>は、<code>innerHTML</code> ではなく <code>textContent</code> で入れる（<code>&lt;</code> などがタグとして動くのを防ぐため）</li>
-    <li><strong>地下をのぞく</strong>（★★）：横は経度のまま、たてを<strong>深さ</strong>に変える。700km がいちばん下に来るように、<code>const y = depth / 700 * 180;</code> で計算する。700 を 40 に変えると、浅い所が拡大される（<code>depth</code> が40より大きい点は打たない）</li>
-    <li><strong>エネルギーくらべ</strong>（★★★）：マグニチュードが1大きいと、エネルギーは<a href="https://earthquake.usgs.gov/education/how_much_bigger.php">約32倍</a>。<code>10 ** (1.5 * mag)</code> で全部の地震をくらべると、<strong>先生のデータでは、最大の1件だけで全体の約51%</strong>になった。残り498件を足しても、1件に勝てない</li>
-    <li><strong>昨日と今日の JSON をくらべる</strong>（★★★）：ID を手がかりに、増えた地震・消えた地震・数字が変わった地震を見つける</li>
-    <li><strong>丸い地球にする</strong>（★★★★）：<a href="threejs.html">Three.js</a> で、地球の<strong>中</strong>に点を打つ。深い地震が、地球の内側へならぶ</li>
+    <li><strong>色を変える</strong>（★）：<code>style.css</code> の <code>#ffb84d</code>（点の色）と <code>#071521</code>（背景）を変える</li>
+    <li><strong>見る地震を変える</strong>（★）：★8の URL の <code>4.5_month</code> を <code>2.5_week</code>（M2.5以上・7日間）に変える。点の数や場所は、どう変わる？</li>
+    <li><strong>大きい地震の点を大きくする</strong>（★★）：<code>drawMap</code> の <code>r="1.2"</code> を、<code>getMag(q)</code> を使った式に変える</li>
+    <li><strong>深さをつまみで変える</strong>（★★★）：Bootstrap の <a href="https://getbootstrap.com/docs/5.3/forms/range/">Range</a> を使う。完成形は<a href="demo/earth-sample/" target="_blank" rel="noopener">先生の発展見本</a>で見られる（地下をのぞく図や、点を押すと開く小窓もあります）</li>
   </ol>
 
-  <h2 id="trouble">11. うまくいかない時は</h2>
+  <h2 id="trouble">12. うまくいかない時は</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>こうなった</th><th>見る所</th></tr></thead>
     <tbody>
-      <tr><td>件数が <code>---</code> のまま</td><td>F12 → Console の赤い文字。<code>script.js</code> の名前と、<code>&lt;script&gt;</code> の行を確かめる</td></tr>
-      <tr><td><code>drawMap is not defined</code></td><td>関数を足し忘れている。または、別の関数の <code>{ }</code> の中に入れてしまっている</td></tr>
-      <tr><td>点が変な所に出る・上下が逆</td><td>経度と緯度の順番、<code>90 - lat</code> を確かめる</td></tr>
-      <tr><td><code>SyntaxError: Unexpected non-whitespace character after JSON…</code></td><td>URL の打ちまちがい。USGS は、URL がまちがっていても番号は 200（成功）で、中身に「404」と書いた短い文を返してくる。だから <code>res.ok</code> では止まらず、JSON として読む所で止まる。Network の Response を見ると分かる</td></tr>
-      <tr><td>保存データが読めない</td><td><code>index.html</code> をダブルクリックで開くと、<code>file://</code> になって読めない。<strong>Live Server</strong> で開く。<code>data/observation.json</code> の名前も確かめる</td></tr>
-      <tr><td>手元では動くのに、公開ページで動かない</td><td><code>data</code> フォルダも <code>git add</code> したか。大文字・小文字がちがわないか</td></tr>
+      <tr><td>赤い箱に「<strong>🔧 script.js の〇行目あたりを見直そう</strong>」</td><td>その行と、1つ上の行を見る。<code>;</code> や <code>)</code> や <code>"</code> を消していない？　Ctrl + Z で、動いていた所まで戻るのが早い</td></tr>
+      <tr><td>「読みこみ中…」のまま、または「止まりました」</td><td><code>index.html</code> をダブルクリックで開いていない？　<strong>Live Server</strong> で開く</td></tr>
+      <tr><td>直したのに★が光らない</td><td>保存した？　<code>____</code> が残っていない？　大文字・小文字はちがわない？</td></tr>
+      <tr><td>Console に貼り付けられない</td><td>Chrome の安全のためのしくみ。Console に出た案内の言葉（<code>allow pasting</code> など）を、自分で打ってから貼り付ける</td></tr>
+      <tr><td>★8で黄色い箱が出る</td><td>URL を全部コピーできているか、ネットにつながっているか</td></tr>
     </tbody>
   </table></div>
 
-  <h2 id="care">12. データを使う時の約束</h2>
+  <h2 id="care">13. データを使う時の約束</h2>
   <ul>
     <li><strong>点の1つ1つは、本当に起きた地震です。</strong>被害にあった人がいるかもしれません。ふざけた見せ方はしないでください</li>
-    <li><strong>地震の予知はできません。</strong>「次はここ」のような表示は作らないでください。防災の情報は<a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map">気象庁</a>で確かめます</li>
-    <li>データの出典を書く：<a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">U.S. Geological Survey（USGS）</a></li>
-    <li>データは1分ごとに更新されますが、くり返し取りに行く必要はありません。ページを開いた時の1回で十分です</li>
+    <li><strong>地震の予知はできません。</strong>防災の情報は<a href="https://www.jma.go.jp/bosai/map.html#contents=earthquake_map">気象庁</a>で確かめます</li>
+    <li>ページの下の「データ：U.S. Geological Survey」は、消さずに残してください</li>
   </ul>
-  <p>完成した人のコードの書き方が気になったら、<a href="https://github.com/itc-kondo/class-materials/tree/main/demo/earth-sample">見本のコード</a>も読んでみてください。★の印とコメントを付けてあります。</p>
 
   <script>
   (() => {

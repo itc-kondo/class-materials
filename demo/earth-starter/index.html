@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>わたしの地球観測室</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container my-4">
+
+    <!-- クリア表（★が光る所） -->
+    <div class="border rounded p-2 mb-4"><strong id="stars-text">読みこみ中…</strong> <span id="stars"></span></div>
+    <div id="code-error" class="alert alert-danger d-none"></div>
+    <div id="load-error" class="alert alert-warning d-none">データが取れなかったので、保存データを表示しています。★8 の URL と、ネットのつながりを確かめよう。</div>
+
+    <!-- ★1 観測室の名前を付ける（〇〇 を書きかえる） -->
+    <h1 id="title">〇〇観測室</h1>
+    <p><span id="status" class="badge text-bg-secondary">準備中</span> <span id="generated"></span> のデータ（世界・M4.5以上・30日間）</p>
+
+    <!-- ★2 カード3枚を、PC では横に並べる（col-12 を3つとも書きかえる） -->
+    <div class="row g-3 mb-4" id="cards">
+      <div class="col-12"><div class="card h-100"><div class="card-body">
+        <div class="small">地震の数</div>
+        <div class="fs-2 fw-bold"><span id="count"></span> 件</div>
+        <div class="small">M4.5以上・30日間</div>
+      </div></div></div>
+      <div class="col-12"><div class="card h-100"><div class="card-body">
+        <div class="small">いちばん大きい</div>
+        <div class="fs-2 fw-bold"><span id="biggest"></span></div>
+        <div class="small" id="biggest-place"></div>
+      </div></div></div>
+      <div class="col-12"><div class="card h-100"><div class="card-body">
+        <div class="small">いちばん深い</div>
+        <div class="fs-2 fw-bold"><span id="deepest"></span></div>
+        <div class="small" id="deepest-place"></div>
+      </div></div></div>
+    </div>
+
+    <!-- タブ -->
+    <ul class="nav nav-tabs">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab1" type="button">地図のない地図</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab2" type="button">1文字の謎</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab3" type="button">わたしの調査</button></li>
+    </ul>
+
+    <div class="tab-content border border-top-0 rounded-bottom p-3 mb-4">
+      <div class="tab-pane show active" id="tab1">
+        <h2 class="h5">地震の場所に、点を打っただけ</h2>
+        <svg id="map" class="board" viewBox="0 0 360 180" role="img" aria-label="地震の場所に点を打った図"></svg>
+      </div>
+
+      <div class="tab-pane" id="tab2">
+        <h2 class="h5">「未満」と「以下」で、どれだけ違う？</h2>
+        <p class="mb-1" id="under-text"></p>
+        <div class="progress mb-3" id="under-progress" role="progressbar" aria-label="未満の割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar bg-info" id="under-bar" style="width: 0%"></div>
+        </div>
+        <p class="mb-1" id="upto-text"></p>
+        <div class="progress mb-3" id="upto-progress" role="progressbar" aria-label="以下の割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+          <!-- ★3 灰色（bg-secondary）を、好きな色に変える -->
+          <div class="progress-bar bg-secondary" id="upto-bar" style="width: 0%"></div>
+        </div>
+        <p class="fs-5 mb-0">差は <strong id="diff"></strong> 件</p>
+      </div>
+
+      <div class="tab-pane" id="tab3">
+        <!-- ★9（ここに書く）を3つとも、自分の文章に書きかえる -->
+        <h2 class="h5">わたしの調査</h2>
+        <div class="accordion" id="log">
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#log1">① 調べたいこと と 予想</button></h3>
+          <div id="log1" class="accordion-collapse collapse show"><div class="accordion-body">
+            （ここに書く）
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#log2">② 調べて分かったこと（数字も書く）</button></h3>
+          <div id="log2" class="accordion-collapse collapse"><div class="accordion-body">
+            （ここに書く）
+          </div></div>
+        </div>
+        <div class="accordion-item">
+          <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#log3">③ まだ分からないこと</button></h3>
+          <div id="log3" class="accordion-collapse collapse"><div class="accordion-body">
+            （ここに書く）
+          </div></div>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="small">データ：<a href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php">U.S. Geological Survey（アメリカ地質調査所）</a></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  <script src="check.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
